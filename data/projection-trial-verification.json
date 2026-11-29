@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-11-29T10:35:17.506Z",
+  "testedAt": "2026-11-29T11:03:32.727Z",
   "version": "trial-verifier-20261007",
   "mode": "Saved-data UI checks and live homepage diagnostics; isolated unavailable/stale fixtures tested separately",
   "trialForecasts": 600,
@@ -13,32 +13,61 @@
   "trialMobileOverflow": false,
   "homepage": {
     "feedStatus": {
-      "available": false,
-      "analysisCurrent": false,
-      "mode": "unavailable",
-      "gamesCheckedAt": null,
-      "analysisGeneratedAt": "2026-11-29T02:42:08.696Z",
-      "modelRecordAsOf": "2026-11-29T02:42:08.696Z"
+      "available": true,
+      "analysisCurrent": true,
+      "mode": "agent",
+      "gamesCheckedAt": "2026-11-29T11:01:50.404Z",
+      "analysisGeneratedAt": "2026-11-29T11:01:50.404Z",
+      "modelRecordAsOf": "2026-11-29T11:01:50.404Z",
+      "scoreSource": "analysis-agent"
     },
-    "gameCount": 0,
+    "gameCount": 16,
     "forecastCount": 1082,
-    "statusText": "Game schedule source unavailable | Player Edge awaiting refresh; last analysis Nov 28, 9:42 PM"
+    "statusText": "2026 Regular Season - Week 12 | Game data checked Nov 29, 6:01 AM | Analysis generated Nov 29, 6:01 AM"
   },
   "homepageModes": [
     {
       "model": "workload-trial-1",
-      "expected": [],
-      "actual": [],
-      "edgeCards": 0,
-      "analysisCurrent": false,
+      "expected": [
+        "401873087|3915511|workload-trial-1",
+        "401873087|4360689|workload-trial-1",
+        "401873087|4361370|workload-trial-1",
+        "401873087|4362628|workload-trial-1",
+        "401873088|4433970|workload-trial-1",
+        "401873088|4595348|workload-trial-1"
+      ],
+      "actual": [
+        "401873087|3915511|workload-trial-1",
+        "401873087|4360689|workload-trial-1",
+        "401873087|4361370|workload-trial-1",
+        "401873087|4362628|workload-trial-1",
+        "401873088|4433970|workload-trial-1",
+        "401873088|4595348|workload-trial-1"
+      ],
+      "edgeCards": 6,
+      "analysisCurrent": true,
       "values": true
     },
     {
       "model": "v2.1-tracked-1",
-      "expected": [],
-      "actual": [],
-      "edgeCards": 0,
-      "analysisCurrent": false,
+      "expected": [
+        "401873087|3915511|v2.1-tracked-1",
+        "401873087|4360689|v2.1-tracked-1",
+        "401873087|4361370|v2.1-tracked-1",
+        "401873087|4362628|v2.1-tracked-1",
+        "401873088|4433970|v2.1-tracked-1",
+        "401873088|4595348|v2.1-tracked-1"
+      ],
+      "actual": [
+        "401873087|3915511|v2.1-tracked-1",
+        "401873087|4360689|v2.1-tracked-1",
+        "401873087|4361370|v2.1-tracked-1",
+        "401873087|4362628|v2.1-tracked-1",
+        "401873088|4433970|v2.1-tracked-1",
+        "401873088|4595348|v2.1-tracked-1"
+      ],
+      "edgeCards": 6,
+      "analysisCurrent": true,
       "values": true
     }
   ],
