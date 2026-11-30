@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-11-30T11:47:29.564Z",
+  "testedAt": "2026-11-30T12:08:04.624Z",
   "version": "trial-verifier-20261007",
   "mode": "Saved-data UI checks and live homepage diagnostics; isolated unavailable/stale fixtures tested separately",
   "trialForecasts": 600,
@@ -13,57 +13,32 @@
   "trialMobileOverflow": false,
   "homepage": {
     "feedStatus": {
-      "available": true,
-      "analysisCurrent": true,
-      "mode": "agent",
-      "gamesCheckedAt": "2026-11-30T10:35:01.070Z",
+      "available": false,
+      "analysisCurrent": false,
+      "mode": "unavailable",
+      "gamesCheckedAt": null,
       "analysisGeneratedAt": "2026-11-30T10:35:01.070Z",
-      "modelRecordAsOf": "2026-11-30T10:35:01.070Z",
-      "scoreSource": "analysis-agent"
+      "modelRecordAsOf": "2026-11-30T10:35:01.070Z"
     },
-    "gameCount": 16,
+    "gameCount": 0,
     "forecastCount": 1082,
-    "statusText": "2026 Regular Season - Week 12 | Game data checked Nov 30, 5:35 AM | Analysis generated Nov 30, 5:35 AM"
+    "statusText": "Game schedule source unavailable | Player Edge awaiting refresh; last analysis Nov 30, 5:35 AM"
   },
   "homepageModes": [
     {
       "model": "workload-trial-1",
-      "expected": [
-        "401873079|12483|workload-trial-1",
-        "401873079|4036378|workload-trial-1",
-        "401873094|3052587|workload-trial-1",
-        "401873094|4596448|workload-trial-1",
-        "401873094|4685472|workload-trial-1",
-        "401873094|4685720|workload-trial-1"
-      ],
-      "actual": [
-        "401873079|12483|workload-trial-1",
-        "401873079|4036378|workload-trial-1",
-        "401873094|3052587|workload-trial-1",
-        "401873094|4596448|workload-trial-1",
-        "401873094|4685472|workload-trial-1",
-        "401873094|4685720|workload-trial-1"
-      ],
-      "edgeCards": 6,
-      "analysisCurrent": true,
+      "expected": [],
+      "actual": [],
+      "edgeCards": 0,
+      "analysisCurrent": false,
       "values": true
     },
     {
       "model": "v2.1-tracked-1",
-      "expected": [
-        "401873094|3052587|v2.1-tracked-1",
-        "401873094|4596448|v2.1-tracked-1",
-        "401873094|4685472|v2.1-tracked-1",
-        "401873094|4685720|v2.1-tracked-1"
-      ],
-      "actual": [
-        "401873094|3052587|v2.1-tracked-1",
-        "401873094|4596448|v2.1-tracked-1",
-        "401873094|4685472|v2.1-tracked-1",
-        "401873094|4685720|v2.1-tracked-1"
-      ],
-      "edgeCards": 6,
-      "analysisCurrent": true,
+      "expected": [],
+      "actual": [],
+      "edgeCards": 0,
+      "analysisCurrent": false,
       "values": true
     }
   ],
