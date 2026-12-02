@@ -1,21 +1,55 @@
 {
-  "checkedAt": "2026-12-01T12:10:32.889088+00:00",
-  "workflowRun": "46643472888",
+  "checkedAt": "2026-12-02T10:45:57.533183+00:00",
+  "workflowRun": "46864413496",
   "ok": true,
   "refreshed": true,
   "refreshPasses": [
     {
-      "generatedAt": "2026-12-01T12:10:33.510Z",
+      "generatedAt": "2026-12-02T10:45:57.966Z",
       "teamsWithHistory": 0,
       "teamsMeetingSampleTarget": 0,
-      "fallbackSignalCount": 0,
+      "fallbackSignalCount": 172,
+      "warnings": [
+        "Current rosters were refreshed. Multi-game form and position history will warm up on scheduled refreshes."
+      ]
+    },
+    {
+      "generatedAt": "2026-12-02T10:47:07.971Z",
+      "teamsWithHistory": 28,
+      "teamsMeetingSampleTarget": 0,
+      "fallbackSignalCount": 2,
+      "warnings": [
+        "Multi-game form is warming up for 28 team(s); another scheduled refresh will add the next prior slate."
+      ]
+    },
+    {
+      "generatedAt": "2026-12-02T10:48:18.953Z",
+      "teamsWithHistory": 28,
+      "teamsMeetingSampleTarget": 0,
+      "fallbackSignalCount": 2,
+      "warnings": [
+        "Multi-game form is warming up for 28 team(s); another scheduled refresh will add the next prior slate."
+      ]
+    },
+    {
+      "generatedAt": "2026-12-02T10:49:30.440Z",
+      "teamsWithHistory": 28,
+      "teamsMeetingSampleTarget": 18,
+      "fallbackSignalCount": 2,
+      "warnings": []
+    },
+    {
+      "generatedAt": "2026-12-02T10:50:41.924Z",
+      "teamsWithHistory": 28,
+      "teamsMeetingSampleTarget": 18,
+      "fallbackSignalCount": 2,
       "warnings": []
     }
   ],
   "expectedSeason": 2026,
   "expectedSeasonType": 2,
-  "expectedWeek": 12,
-  "previousGeneratedAt": "2026-11-30T23:41:35.108Z",
+  "expectedWeek": 13,
+  "previousGeneratedAt": "2026-12-01T12:10:33.510Z",
   "previousSeason": {
     "year": 2026,
     "type": 2,
@@ -24,39 +58,8 @@
     "week": 12,
     "label": "2026 Regular Season \u00b7 Week 12"
   },
-  "previousResultCount": 56,
+  "previousResultCount": 60,
   "previousAnalysisInputs": {
-    "historyReady": false,
-    "targetRecentGamesPerTeam": 3,
-    "pregameTeams": 2,
-    "teamsWithHistory": 2,
-    "teamsMeetingSampleTarget": 1,
-    "teamSamples": {
-      "CAR": 3,
-      "TB": 2
-    },
-    "playerPicks": 4,
-    "picksWithGameHistory": 4,
-    "playersWithoutGameHistory": [],
-    "signalCount": 16,
-    "fallbackSignalCount": 0,
-    "sampleSeasons": [
-      "2026"
-    ],
-    "note": "Small samples remain small samples. A missing player history is not evidence of zero production. Sample counts can include prior-season games under the existing agent policy."
-  },
-  "generatedAt": "2026-12-01T12:10:33.510Z",
-  "season": {
-    "year": 2026,
-    "type": 2,
-    "typeName": "Regular Season",
-    "slug": "regular-season",
-    "week": 12,
-    "label": "2026 Regular Season \u00b7 Week 12"
-  },
-  "gameCount": 16,
-  "resultCount": 60,
-  "analysisInputs": {
     "historyReady": true,
     "targetRecentGamesPerTeam": 3,
     "pregameTeams": 0,
@@ -71,14 +74,81 @@
     "sampleSeasons": [],
     "note": "Small samples remain small samples. A missing player history is not evidence of zero production. Sample counts can include prior-season games under the existing agent policy."
   },
+  "generatedAt": "2026-12-02T10:50:41.924Z",
+  "season": {
+    "year": 2026,
+    "type": 2,
+    "typeName": "Regular Season",
+    "slug": "regular-season",
+    "week": 13,
+    "label": "2026 Regular Season \u00b7 Week 13"
+  },
+  "gameCount": 14,
+  "resultCount": 0,
+  "analysisInputs": {
+    "historyReady": false,
+    "targetRecentGamesPerTeam": 3,
+    "pregameTeams": 28,
+    "teamsWithHistory": 28,
+    "teamsMeetingSampleTarget": 18,
+    "teamSamples": {
+      "KC": 3,
+      "LAR": 2,
+      "DET": 3,
+      "ATL": 2,
+      "JAX": 3,
+      "CHI": 2,
+      "CIN": 3,
+      "CLE": 2,
+      "WSH": 3,
+      "TEN": 3,
+      "GB": 2,
+      "NO": 3,
+      "SF": 3,
+      "NYG": 3,
+      "LAC": 3,
+      "TB": 2,
+      "MIA": 3,
+      "DEN": 2,
+      "PHI": 2,
+      "ARI": 3,
+      "CAR": 3,
+      "MIN": 3,
+      "BUF": 3,
+      "NE": 2,
+      "HOU": 3,
+      "PIT": 3,
+      "DAL": 3,
+      "SEA": 2
+    },
+    "playerPicks": 54,
+    "picksWithGameHistory": 54,
+    "playersWithoutGameHistory": [],
+    "signalCount": 216,
+    "fallbackSignalCount": 2,
+    "sampleSeasons": [
+      "2026"
+    ],
+    "note": "Small samples remain small samples. A missing player history is not evidence of zero production. Sample counts can include prior-season games under the existing agent policy."
+  },
   "sampleSignals": [
     {
       "name": "Patrick Mahomes",
       "team": "KC",
       "position": "QB",
-      "score": 83,
+      "score": 78,
       "baselineAvailable": true,
       "recentGames": [
+        {
+          "gameId": "401873082",
+          "date": "2026-11-27T01:20Z",
+          "opponent": "BUF",
+          "headline": "16/29 C/ATT \u00b7 174 YDS \u00b7 0 TD",
+          "productionScore": 44.166666666666664,
+          "seasonYear": 2026,
+          "seasonType": 2,
+          "seasonWeek": 12
+        },
         {
           "gameId": "401873067",
           "date": "2026-11-22T18:00Z",
@@ -98,34 +168,24 @@
           "seasonYear": 2026,
           "seasonType": 2,
           "seasonWeek": 10
-        },
-        {
-          "gameId": "401873045",
-          "date": "2026-11-08T18:00Z",
-          "opponent": "NYJ",
-          "headline": "23/31 C/ATT \u00b7 242 YDS \u00b7 2 TD",
-          "productionScore": 87.16666666666667,
-          "seasonYear": 2026,
-          "seasonType": 2,
-          "seasonWeek": 9
         }
       ],
       "signals": [
         {
           "label": "Opponent defense",
-          "detail": "BUF has allowed 160 net passing yards per game across 3 recent samples."
+          "detail": "LAR has allowed 139 net passing yards per game across 2 recent samples."
         },
         {
           "label": "Current form",
-          "detail": "3-game form is steady; latest vs ARI: 27/39 C/ATT \u00b7 324 YDS \u00b7 3 TD."
+          "detail": "3-game form is cooling; latest vs BUF: 16/29 C/ATT \u00b7 174 YDS \u00b7 0 TD."
         },
         {
           "label": "Team scheme",
-          "detail": "KC's recent yardage mix is 69% passing and 31% rushing. The strongest recent non-QB production has come from RB."
+          "detail": "KC's recent yardage mix is 72% passing and 28% rushing. The strongest recent non-QB production has come from RB."
         },
         {
           "label": "Position history",
-          "detail": "Opposing QBs averaged 175.3 passing yards, 0 passing TD and 1.3 INT across 3 recent games vs BUF."
+          "detail": "Opposing QBs averaged 153 passing yards, 0.5 passing TD and 2 INT across 2 recent games vs LAR."
         }
       ]
     },
@@ -133,9 +193,19 @@
       "name": "Travis Kelce",
       "team": "KC",
       "position": "TE",
-      "score": 79,
+      "score": 76,
       "baselineAvailable": true,
       "recentGames": [
+        {
+          "gameId": "401873082",
+          "date": "2026-11-27T01:20Z",
+          "opponent": "BUF",
+          "headline": "4 REC \u00b7 71 YDS \u00b7 0 TD",
+          "productionScore": 47.5,
+          "seasonYear": 2026,
+          "seasonType": 2,
+          "seasonWeek": 12
+        },
         {
           "gameId": "401873067",
           "date": "2026-11-22T18:00Z",
@@ -155,37 +225,28 @@
           "seasonYear": 2026,
           "seasonType": 2,
           "seasonWeek": 10
-        },
-        {
-          "gameId": "401873045",
-          "date": "2026-11-08T18:00Z",
-          "opponent": "NYJ",
-          "headline": "1 CAR \u00b7 1 YDS \u00b7 1 TD",
-          "productionScore": 44.5,
-          "seasonYear": 2026,
-          "seasonType": 2,
-          "seasonWeek": 9
         }
       ],
       "signals": [
         {
           "label": "Opponent defense",
-          "detail": "BUF has allowed 160 net passing yards per game across 3 recent samples."
+          "detail": "LAR has allowed 139 net passing yards per game across 2 recent samples."
         },
         {
           "label": "Current form",
-          "detail": "3-game form is rising; latest vs ARI: 6 REC \u00b7 74 YDS \u00b7 2 TD."
+          "detail": "3-game form is steady; latest vs BUF: 4 REC \u00b7 71 YDS \u00b7 0 TD."
         },
         {
           "label": "Team scheme",
-          "detail": "KC's recent yardage mix is 69% passing and 31% rushing. The strongest recent non-QB production has come from RB."
+          "detail": "KC's recent yardage mix is 72% passing and 28% rushing. The strongest recent non-QB production has come from RB."
         },
         {
           "label": "Position history",
-          "detail": "BUF's recent results against comparable TE roles are still being established."
+          "detail": "LAR's recent results against comparable TE roles are still being established."
         }
       ]
     }
   ],
-  "warnings": []
+  "warnings": [],
+  "analysisWarning": "History warm-up is incomplete; a fresh timestamp alone does not mean complete analysis."
 }
