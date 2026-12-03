@@ -1,8 +1,8 @@
 {
-  "testedAt": "2026-12-02T16:20:10.601Z",
+  "testedAt": "2026-12-03T14:39:42.846Z",
   "version": "trial-verifier-20261007",
   "mode": "Saved-data UI checks and live homepage diagnostics; isolated unavailable/stale fixtures tested separately",
-  "trialForecasts": 653,
+  "trialForecasts": 656,
   "baselineForecasts": 482,
   "noBackfill": true,
   "positionFilter": true,
@@ -13,32 +13,47 @@
   "trialMobileOverflow": false,
   "homepage": {
     "feedStatus": {
-      "available": false,
-      "analysisCurrent": false,
-      "mode": "unavailable",
-      "gamesCheckedAt": null,
-      "analysisGeneratedAt": "2026-12-02T10:50:41.924Z",
-      "modelRecordAsOf": "2026-12-02T10:50:41.924Z"
+      "available": true,
+      "analysisCurrent": true,
+      "mode": "agent",
+      "gamesCheckedAt": "2026-12-03T13:18:00.771Z",
+      "analysisGeneratedAt": "2026-12-03T13:18:00.771Z",
+      "modelRecordAsOf": "2026-12-03T13:18:00.771Z",
+      "scoreSource": "analysis-agent"
     },
-    "gameCount": 0,
-    "forecastCount": 1135,
-    "statusText": "Game schedule source unavailable | Player Edge awaiting refresh; last analysis Dec 2, 5:50 AM"
+    "gameCount": 14,
+    "forecastCount": 1138,
+    "statusText": "2026 Regular Season - Week 13 | Game data checked Dec 3, 8:18 AM | Analysis generated Dec 3, 8:18 AM"
   },
   "homepageModes": [
     {
       "model": "workload-trial-1",
-      "expected": [],
-      "actual": [],
-      "edgeCards": 0,
-      "analysisCurrent": false,
+      "expected": [
+        "401873096|12483|workload-trial-1",
+        "401873096|15847|workload-trial-1",
+        "401873096|3139477|workload-trial-1",
+        "401873096|4429096|workload-trial-1",
+        "401873098|3046779|workload-trial-1",
+        "401873098|4360423|workload-trial-1"
+      ],
+      "actual": [
+        "401873096|12483|workload-trial-1",
+        "401873096|15847|workload-trial-1",
+        "401873096|3139477|workload-trial-1",
+        "401873096|4429096|workload-trial-1",
+        "401873098|3046779|workload-trial-1",
+        "401873098|4360423|workload-trial-1"
+      ],
+      "edgeCards": 6,
+      "analysisCurrent": true,
       "values": true
     },
     {
       "model": "v2.1-tracked-1",
       "expected": [],
       "actual": [],
-      "edgeCards": 0,
-      "analysisCurrent": false,
+      "edgeCards": 6,
+      "analysisCurrent": true,
       "values": true
     }
   ],
