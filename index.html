@@ -2026,6 +2026,23 @@
       text-transform: uppercase;
     }
 
+    .model-record-explanation {
+      margin: 0 0 16px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    #model-record .model-overview {
+      margin-bottom: 12px;
+    }
+
+    #model-record .model-stat span {
+      display: block;
+      line-height: 1.4;
+    }
+
     .model-table {
       width: 100%;
       border-collapse: collapse;
@@ -2903,26 +2920,28 @@
       <div class="shell">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Locked-pick accountability</p>
+            <p class="eyebrow">Pregame pick performance</p>
             <h2>Model Record</h2>
           </div>
 
           <p>
-            Only Player Edge calls saved before kickoff are graded. Unavailable
-            player lines are shown separately instead of being counted as misses.
+            The overall record measures the original Player Edge picks saved before kickoff.
+            Hit rate is hits divided by graded picks (hits + misses). Unavailable player results are excluded.
           </p>
         </div>
 
-        <p class="gp-exact-legacy-note" id="gp-exact-legacy-note"><b>Legacy performance thresholds.</b> These HIT/MISS results do not measure numerical projection accuracy. The original record is unchanged. <a href="projection-trial.html">See exact-stat errors and the workload trial</a>.</p>
+        <p class="gp-exact-legacy-note" id="gp-exact-legacy-note"><b>What counts as a hit?</b> The original locked-pick model assigns HIT or MISS using its performance criteria. The saved feed does not expose the exact grading thresholds. These grades are not a test of whether a numerical yardage projection was reached. <a href="projection-trial.html">View exact-stat projection accuracy separately</a>.</p>
 <div id="model-feed-status"></div>
         <div class="model-overview" id="model-overview"></div>
+        <p id="model-record-summary" class="model-record-explanation" aria-live="polite"></p>
 
-        <div class="toolbar">
-          <button class="active" data-model="bands">Edge bands</button>
-          <button data-model="roles">Roles</button>
-          <button data-model="positions">Positions</button>
-          <button data-model="weeks">Weeks</button>
+        <div class="toolbar" aria-label="Model record breakdown">
+          <button class="active" data-model="positions" aria-pressed="true">By Position</button>
+          <button data-model="bands" aria-pressed="false">By Pregame Score</button>
+          <button data-model="roles" aria-pressed="false">By Pick Role</button>
+          <button data-model="weeks" aria-pressed="false">By Week</button>
         </div>
+        <p id="model-breakdown-help" class="model-record-explanation">Breakdown by player position. The overall record above includes every graded pick, regardless of the selected view.</p>
 
         <div id="model-table"></div>
       </div>
@@ -3044,7 +3063,7 @@
       powerOrder: "hot",
       powerMetric: "overall",
       powerPosition: "",
-      modelView: "bands",
+      modelView: "positions",
       searchType: "all",
       refreshTimer: null,
       seasonRefreshTimer: null,
@@ -6188,18 +6207,18 @@
           overall.hitRate == null
             ? "—"
             : overall.hitRate + "%",
-          "Hit rate"
+          "Overall pick hit rate"
         ],
         [
-          number(overall.graded),
-          "Graded calls"
+          overall.graded == null ? "—" : number(overall.graded),
+          "Graded picks"
         ],
         [
-          number(overall.hits),
+          overall.hits == null ? "—" : number(overall.hits),
           "Hits"
         ],
         [
-          number(overall.misses),
+          overall.misses == null ? "—" : number(overall.misses),
           "Misses"
         ]
       ];
@@ -6218,6 +6237,39 @@
         })
         .join("");
 
+      var summary = document.getElementById("model-record-summary");
+      if (summary) {
+        if (overall.graded != null && overall.hits != null && overall.misses != null) {
+          var total = number(overall.graded);
+          var explanation = total > 0 && overall.hitRate != null
+            ? number(overall.hits) + " hits ÷ " + total + " graded picks = " + overall.hitRate + "% overall hit rate."
+            : "No hit rate until at least one pick is graded.";
+          if (overall.noData != null) {
+            explanation += " " + number(overall.noData) + " unavailable player results excluded.";
+          }
+          summary.textContent = explanation;
+        } else {
+          summary.textContent = "The saved pick record is currently unavailable.";
+        }
+      }
+
+      var headings = {
+        positions: "Position",
+        bands: "Pregame score / 100",
+        roles: "Pick role",
+        weeks: "Week"
+      };
+      var descriptions = {
+        positions: "Performance by player position (QB, RB, WR, TE and others).",
+        bands: "Picks grouped by their original 0–100 Player Edge score, which summarizes matchup signals such as opponent defense, current form, team scheme and comparable-position history. These are score ranges, not predicted yards or calibrated win probabilities.",
+        roles: "Performance by the original pick role, such as QB IMPACT or TEAM STAR.",
+        weeks: "Performance by regular-season or postseason week in the saved record."
+      };
+      var breakdownHelp = document.getElementById("model-breakdown-help");
+      if (breakdownHelp) {
+        breakdownHelp.textContent = (descriptions[state.modelView] || descriptions.positions) + " The overall record above does not change when you switch views.";
+      }
+
       var rows =
         state.modelView === "roles"
           ? list(model && model.byRole)
@@ -6233,11 +6285,11 @@
         ? (
             '<table class="model-table">' +
             "<thead><tr>" +
-            "<th>Group</th>" +
+            "<th>" + escapeHtml(headings[state.modelView] || "Position") + "</th>" +
             "<th>Graded</th>" +
             "<th>Hits</th>" +
             "<th>Misses</th>" +
-            "<th>Rate</th>" +
+            "<th>Hit rate</th>" +
             "</tr></thead><tbody>" +
             rows
               .map(function(row) {
@@ -7260,6 +7312,7 @@
               "active",
               button === model
             );
+            button.setAttribute("aria-pressed", String(button === model));
           });
 
         renderModel();
