@@ -1,4 +1,5 @@
-/* Descriptive comparisons only. No changes to forecasts, favorites or grading. */
+/* Historical comparisons with the shared upcoming yardage estimate.
+   No changes to forecast calculations, favorites or grading. */
 (function (root) {
   'use strict';
   if (root.GPMatchupComparisons) return;
@@ -217,8 +218,8 @@
         defenseValue:allowedStat(defenseGame,position,metric,defense)};
     });
   }
-  function renderTripleChart(rows, seasonValue, h2hValue, metricLabel, code, compatible) {
-    if (root.GPWeeklyChart) return root.GPWeeklyChart.render(rows, seasonValue, h2hValue, metricLabel, code, compatible);
+  function renderTripleChart(rows, seasonValue, h2hValue, metricLabel, code, compatible, forecast) {
+    if (root.GPWeeklyChart) return root.GPWeeklyChart.render(rows, seasonValue, h2hValue, metricLabel, code, compatible, forecast);
     var entries=[seasonValue,h2hValue];
     rows.forEach(function(row){entries.push(row.playerValue,row.defenseValue);});
     var present=entries.filter(function(v){return num(v)!==null;});
@@ -311,6 +312,10 @@
         var seasonAvg=stat(season),last5Avg=stat(recent);
         var aligned=availableDefenseStat(position,metric,defense);
         var slots=weeklyTripleRows(player,opponentTeam,opponent,position,metric,defense);
+        var yardageMetric=/Yards$/.test(metric);
+        var forecast=yardageMetric?{status:root.GPYardageOutlook?'loading':'unavailable',metric:metric,label:label,
+          opponent:code,week:opponent&&opponent.week,date:opponent&&opponent.date,
+          reason:root.GPYardageOutlook?'':'Yardage estimates are temporarily unavailable.'}:null;
         var defValues=slots.map(function(row){return row.defenseValue;}).filter(function(v){return v!==null;});
         var defAvg=defValues.length?defValues.reduce(function(a,b){return a+b;},0)/defValues.length:null;
         var selectOptions=playerOptions[position].map(function(key){
@@ -333,7 +338,7 @@
             '<div><small>Defense last '+slots.length+' avg</small><strong data-gc-summary="defense">'+esc(fmt(defAvg))+'</strong><span>Entire opposing '+esc(position)+' group</span></div>'+
           '</div><p class="gc-note">The chart H2H marker uses available verified box scores and the playoff setting below. '+
           'The four yardage-history cards use regular-season career records.</p></details>'+
-          renderTripleChart(slots,seasonAvg,h2hAvg,label,code,aligned)+
+          renderTripleChart(slots,seasonAvg,h2hAvg,label,code,aligned,forecast)+
           '<label class="gc-playoff-toggle"><input type="checkbox" data-gc-playoffs'+(pref.post?' checked':'')+'> Include playoff games in H2H</label>'+
           '<p class="gc-note">'+esc(data.season)+' data through '+esc(date(data.through))+' (player) and '+esc(date(defense.through))+' (defense). '+
           'Head-to-head covers available verified meetings across seasons; the weekly graph uses current regular-season records only.</p>';
@@ -354,10 +359,25 @@
           markup+='<p class="gc-note">Some older H2H seasons could not be loaded. The H2H sample is partial.</p>';
         if(code)markup+='<a class="gc-page-link" href="team.html?team='+encodeURIComponent(code)+'">View full '+esc(code)+' defense profile ↗</a>';
         host.innerHTML=markup;
+        var graph=host.querySelector('.gc-unified-graph');
         // The outlook is a shared profile feature, independent of daily picks.
         if(root.GPYardageOutlook)root.GPYardageOutlook.mount(host,d,opponent,{
           metric:metric,focusMetric:focusYardage===true,
-          onMetricChange:function(next){pref.metric=next;paint(true);}
+          onMetricChange:function(next){pref.metric=next;paint(true);},
+          onEstimateChange:function(next){
+            // A delayed response for a different metric/profile must never update this graph.
+            if(!yardageMetric||!graph||!graph.isConnected||pref.metric!==metric||next.metric!==metric)return;
+            var nextForecast=next,kickoff=Date.parse(opponent&&opponent.date);
+            if(opponent&&(opponent.completed||Number.isFinite(kickoff)&&kickoff<=Date.now()))
+              nextForecast=Object.assign({},next,{status:'unavailable',center:null,low:null,high:null,
+                reason:'This game has already started; an upcoming-game estimate is not shown.'});
+            var scroll=graph.querySelector('.gc-wide-chart-scroll'),left=scroll?scroll.scrollLeft:0;
+            var table=graph.querySelector('.gc-wide-data'),tableOpen=Boolean(table&&table.open);
+            graph.outerHTML=renderTripleChart(slots,seasonAvg,h2hAvg,label,code,aligned,nextForecast);
+            graph=host.querySelector('.gc-unified-graph');
+            var newScroll=graph&&graph.querySelector('.gc-wide-chart-scroll');if(newScroll)newScroll.scrollLeft=left;
+            var newTable=graph&&graph.querySelector('.gc-wide-data');if(newTable&&tableOpen)newTable.open=true;
+          }
         });
         host.querySelectorAll('[data-gc-metric]').forEach(function(button){
           button.addEventListener('click',function(){
@@ -387,7 +407,9 @@
     var t=data.teams[team(d.team)];if(!t)return null;
     var schedule=t.schedule||[],selected=d.gameId&&schedule.find(function(g){return String(g.id)===String(d.gameId)||String(g.espnId)===String(d.gameId);});
     var g=selected||schedule.find(function(g){return !g.completed&&Date.parse(g.date)>Date.now()-12*3600000;});
-    return g?{team:g.opponent,name:data.teams[g.opponent]?data.teams[g.opponent].name:g.opponent,gameId:g.espnId||g.id,date:g.date}:null;
+    var week=g&&/^\d{4}_(\d+)_/.exec(String(g.id||''));
+    return g?{team:g.opponent,name:data.teams[g.opponent]?data.teams[g.opponent].name:g.opponent,
+      gameId:g.espnId||g.id,date:g.date,week:week?Number(week[1]):null,completed:!!g.completed}:null;
   }
   async function initPage() {
     var host=document.getElementById('team-defense-dashboard');if(!host)return;

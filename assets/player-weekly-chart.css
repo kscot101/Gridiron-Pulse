@@ -29,5 +29,28 @@
 .gp-h2h-root .gc-wide-data table{min-width:420px;width:100%;border-collapse:collapse}
 .gp-h2h-root .gc-wide-data caption{text-align:left;padding:8px 0;color:#e2f1e5}
 .gp-h2h-root .gc-wide-data td,.gp-h2h-root .gc-wide-data th{padding:10px 8px;border-bottom:1px solid #3b5c47;font-variant-numeric:tabular-nums}
+.gp-h2h-root .gc-weekly-large .gc-wide-has-forecast{min-width:1100px}
+.gp-h2h-root .gc-wide-forecast-summary{display:grid;gap:4px;max-width:100%;padding:11px 16px;border:1px dashed #64d7c7;border-radius:9px;background:#12352d;color:#e2fbf5;box-sizing:border-box;overflow-wrap:anywhere}
+.gp-h2h-root .gc-wide-forecast-summary>span{font:650 14px/1.4 system-ui,sans-serif}
+.gp-h2h-root .gc-wide-forecast-summary strong{font:850 25px/1.2 ui-monospace,Consolas,monospace;color:#b2f7e9;font-variant-numeric:tabular-nums}
+.gp-h2h-root .gc-wide-forecast-summary strong small{font:650 14px/1.3 system-ui,sans-serif;color:#d1ebe3}
+.gp-h2h-root .gc-wide-forecast-summary .gc-wide-forecast-kind{font-size:12px;font-weight:500;color:#b9d8ce}
+.gp-h2h-root .gc-legend-forecast::before{background:#64d7c726!important;border:2px dashed #7ae9d8;box-sizing:border-box;width:14px!important;height:14px!important}
+.gp-h2h-root .gc-wide-forecast-panel{fill:#69e1cd;fill-opacity:.055;stroke:none}
+.gp-h2h-root .gc-wide-forecast-divider{stroke:#81b4a1;stroke-width:1;stroke-dasharray:3 5;vector-effect:non-scaling-stroke}
+.gp-h2h-root .gc-wide-forecast-bar{fill:#69e1cd;fill-opacity:.18;stroke:#82f0df;stroke-width:2.5;stroke-dasharray:6 4;vector-effect:non-scaling-stroke}
+.gp-h2h-root .gc-wide-forecast-zero{stroke:#82f0df;stroke-width:4;stroke-dasharray:6 3;vector-effect:non-scaling-stroke}
+.gp-h2h-root .gc-wide-forecast-interval line{stroke:#b2f7e9;stroke-width:2;vector-effect:non-scaling-stroke}
+.gp-h2h-root .gc-wide-forecast .gc-wide-forecast-number{fill:#b2f7e9;font-size:20px}
+.gp-h2h-root .gc-wide-forecast .gc-wide-context{font-size:14px}
+.gp-h2h-root .gc-wide-forecast .gc-wide-date{font-size:13px}
+.gp-h2h-root .gc-wide-forecast{outline:none}
+.gp-h2h-root .gc-wide-forecast:focus .gc-wide-forecast-bar,.gp-h2h-root .gc-wide-forecast:hover .gc-wide-forecast-bar,.gp-h2h-root .gc-wide-forecast:focus .gc-wide-forecast-zero{stroke:#fff;stroke-width:3}
+.gp-h2h-root .gc-wide-forecast:focus .gc-wide-forecast-number{fill:#fff;text-decoration:underline}
+.gp-h2h-root .gc-wide-forecast-row{background:#69e1cd0d}
+.gp-h2h-root .gc-wide-forecast-row td:last-child{color:#b2f7e9;font-weight:750}
+.gp-h2h-root .gc-wide-forecast-row small{font-size:12px;font-weight:500}
+.gp-h2h-root .gc-weekly-large .gc-wide-forecast-status,.gp-h2h-root .gc-weekly-large .gc-wide-forecast-note{margin:12px 0 0;color:#cce5db;font:400 14px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
 @media(max-width:1120px){.gp-h2h-root .gc-wide-swipe{display:block}.gp-h2h-root .gc-weekly-large{padding:16px 12px}}
 @media(max-width:620px){.gp-h2h-root .gc-weekly-large{padding:13px 10px}.gp-h2h-root .gc-weekly-large .gc-triple-legend{font-size:11px;gap:9px 12px}}
+@media(max-width:620px){.gp-h2h-root .gc-wide-forecast-summary{width:100%}.gp-h2h-root .gc-weekly-large .gc-legend-forecast{font-size:13px}}

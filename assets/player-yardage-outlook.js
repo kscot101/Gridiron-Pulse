@@ -95,6 +95,17 @@
     return '<div class="gp-yards-stat"><small>'+esc(label)+'</small><strong>'+esc(info&&n(info.value)!==null?fmt(info.value):'—')+'</strong>'+
       '<span>'+esc(info&&info.n?info.n+' recorded appearance'+(info.n===1?'':'s'):'No recorded appearances')+'</span></div>';
   }
+  function publishEstimate(view,metric,label,opponent,estimate,reason){
+    if(!view||typeof view.onEstimateChange!=='function')return;
+    view.onEstimateChange({
+      status:estimate?'ready':'unavailable',metric:metric,label:label,
+      center:estimate?estimate.center:null,
+      low:estimate?(metric==='rushingYards'?estimate.low:Math.max(0,estimate.low)):null,
+      high:estimate?estimate.high:null,
+      opponent:tm(opponent&&opponent.team),week:opponent&&opponent.week,date:opponent&&opponent.date,
+      reason:reason||''
+    });
+  }
   function matchingRecord(record,source,key){
     if(!record||record.modelVersion!==source.model.version||!record.calibration||!record.configuration)return null;
     var current=source.model.calibration&&source.model.calibration[key],tested=record.calibration[key];
@@ -177,6 +188,9 @@
     support.dataset.metric=chosen;
     support.innerHTML=supporting+'<section class="gp-yards-model-record" aria-label="Historical model record">'+
       '<p class="gp-yards-footnote" role="status">Loading historical model record…</p></section>';
+    // Share the already-tested estimate with the chart; never calculate a second forecast.
+    publishEstimate(view,chosen,subheading[1],opponent,estimate,
+      estimate?'':(reasons.join('; ')||'a tested estimate is not currently available'));
     var recordHost=support.querySelector('.gp-yards-model-record');
     fetchRecord().then(function(record){
       if(recordHost.isConnected)recordHost.innerHTML=modelRecord(record,source,key,player.position+' '+subheading[1].toLowerCase());
@@ -205,12 +219,18 @@
       if(!host.isConnected)return;
       var player=resolve(d,source);
       if(!player||!METRICS[player.position]){
-        host.innerHTML='<p class="gp-yards-limited">Limited data: verified career yardage records are not available for this player.</p>';return;
+        host.innerHTML='<p class="gp-yards-limited">Limited data: verified career yardage records are not available for this player.</p>';
+        publishEstimate(view,view&&view.metric||METRICS[d.position][0][0],'Yards',opponent,null,
+          'verified career yardage records are not available for this player');return;
       }
       render(host,support,d,opponent,source,player,view&&view.metric||METRICS[player.position][0][0],view);
       if(view&&view.focusMetric){var control=host.querySelector('[data-gp-yards-metric]');if(control)control.focus({preventScroll:true});}
     }).catch(function(){
-      if(host.isConnected)host.innerHTML='<p class="gp-yards-limited">Yardage outlook temporarily unavailable. Verified game logs and the weekly comparison remain below.</p>';
+      if(host.isConnected){
+        host.innerHTML='<p class="gp-yards-limited">Yardage outlook temporarily unavailable. Verified game logs and the weekly comparison remain below.</p>';
+        publishEstimate(view,view&&view.metric||METRICS[d.position][0][0],'Yards',opponent,null,
+          'yardage estimates are temporarily unavailable');
+      }
     });
   }
   root.GPYardageOutlook={mount:mount,compute:compute,predict:predict,normalCDF:normalCDF};

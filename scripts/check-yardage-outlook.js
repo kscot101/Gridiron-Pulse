@@ -25,6 +25,8 @@ const {chromium}=require('playwright');
        return route.fulfill({status:503,body:'Record temporarily unavailable'});
      if(rel==='data/yardage-model-record.json'&&options.recordMismatch)
        return route.fulfill({contentType:'application/json',body:JSON.stringify({...record,modelVersion:'different-model-version'})});
+     if(rel==='data/player-yardage-outlook.json'&&options.feedStale)
+       return route.fulfill({contentType:'application/json',body:JSON.stringify({...feed,generatedAt:new Date(Date.now()-96*3600000).toISOString()})});
      const filepath=path.resolve(rel);
      if(filepath.startsWith(process.cwd()+path.sep)&&fs.existsSync(filepath)&&fs.statSync(filepath).isFile())return route.fulfill({path:filepath});
      return route.fulfill({status:404,body:'Not available'});
@@ -34,7 +36,7 @@ const {chromium}=require('playwright');
  async function startPage(context){
    const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
    await page.goto(base,{waitUntil:'domcontentloaded'});
-   await page.waitForFunction(()=>window.GPYardageOutlook&&window.GPMatchupComparisons&&window.GPPlayerStats,null,{timeout:30000});
+   await page.waitForFunction(()=>window.GPYardageOutlook&&window.GPMatchupComparisons&&window.GPPlayerStats&&window.GPWeeklyChart,null,{timeout:30000});
    return page;
  }
  async function mountSmoke(page,player,metric){
@@ -42,7 +44,12 @@ const {chromium}=require('playwright');
      document.querySelectorAll('.gp-yardage-smoke').forEach(el=>el.remove());
      const host=document.createElement('div');host.className='gp-h2h-root gp-yardage-smoke';
      host.innerHTML='<div class="gc-player-intro">Recent games</div><section class="gc-unified-graph" aria-label="Test chart anchor">Weekly chart</section>';
-     document.body.appendChild(host);GPYardageOutlook.mount(host,player,{team:'BUF'},metric?{metric}:undefined);
+     document.body.appendChild(host);
+     const opponent={team:'BUF',week:14,date:new Date(Date.now()+7*86400000).toISOString()};
+     GPYardageOutlook.mount(host,player,opponent,{metric,onEstimateChange:forecast=>{
+       const graph=host.querySelector('.gc-unified-graph');if(!graph||!host.isConnected)return;
+       graph.outerHTML=GPWeeklyChart.render([],null,null,forecast.label||'Yards',forecast.opponent||'BUF',true,forecast);
+     }});
    },{player,metric});
    const host=page.locator('.gp-yardage-smoke');
    await host.locator('.gp-yards-stat').first().waitFor({timeout:30000});return host;
@@ -57,6 +64,29 @@ const {chromium}=require('playwright');
    assert.equal(await host.locator('.gc-unified-graph').count(),1,'Weekly graph must remain one full-width section');
    assert.equal(await host.locator('.gp-yards-prob-grid,.gp-yards-prob,[role="meter"]').count(),0,'Probability badges/meters must not be rendered');
    assert.ok(!/Chance above (season|career) average/.test(await host.innerText()),'Old probability labels remain visible');
+ }
+ async function assertChartEstimate(host,allowStarted=false){
+   const point=host.locator('[data-yards-projected]'),graph=host.locator('.gc-unified-graph');
+   await graph.locator('[data-gc-forecast-status]:not([data-gc-forecast-status="loading"])').waitFor({state:'attached',timeout:30000});
+   const state=await graph.locator('[data-gc-forecast-status]').getAttribute('data-gc-forecast-status');
+   if(allowStarted&&state==='unavailable'&&(await graph.innerText()).includes('This game has already started')){
+     assert.equal(await graph.locator('.gc-wide-forecast').count(),0,'A started matchup must not look like an upcoming forecast');return false;
+   }
+   if(await point.count()){
+     await graph.locator('.gc-wide-forecast').waitFor({state:'attached',timeout:30000});
+     const forecast=graph.locator('.gc-wide-forecast');
+     assert.equal(await forecast.count(),1,'Exactly one upcoming-game estimate');
+     for(const [source,attribute] of [['projected','value'],['low','low'],['high','high']]){
+       const value=await forecast.getAttribute('data-gc-forecast-'+attribute);assert.notEqual(value,null,'Chart forecast '+attribute+' must be supplied');
+       const raw=Number(value);
+       assert.ok(Number.isFinite(raw),'Chart forecast '+attribute+' must be finite');
+       assert.equal(format(raw),await host.locator('[data-yards-'+source+']').innerText(),'Chart '+attribute+' must equal the experimental estimate below');
+     }
+     assert.equal(await graph.locator('[data-gc-forecast-summary]').innerText(),await point.innerText()+' yd','The mobile-visible expected-yards label matches the graph');
+     return true;
+   }
+   await graph.locator('[data-gc-forecast-status="unavailable"]').waitFor({state:'attached',timeout:30000});
+   assert.equal(await graph.locator('.gc-wide-forecast').count(),0,'Withheld estimates never create a zero forecast');return false;
  }
  function matchingRecord(key){
    return record.modelVersion===feed.model.version&&record.calibration[key]?.bias===feed.model.calibration[key]?.bias&&
@@ -92,14 +122,16 @@ const {chromium}=require('playwright');
      assert.equal(await host.locator('.gp-yards-stat').first().locator('strong').innerText(),format(p.metrics[chosen].career.value),'Career card must use verified source');
      const hasRange=await host.locator('[data-yards-projected]').count()===1;
      if(!hasRange)assert.equal(await host.locator('.gp-yards-support .gp-yards-limited').count(),1,'Unavailable estimate must explain why');
-     await assertOrder(host);const hasRecord=await assertRecord(host,position+'_'+chosen);
-     results.positions[position]={id:p.id,name:p.name,metric:chosen,withRange:hasRange,withRecord:hasRecord};
+     await assertOrder(host);const hasRecord=await assertRecord(host,position+'_'+chosen),hasChartForecast=await assertChartEstimate(host);
+     assert.equal(hasChartForecast,hasRange);
+     results.positions[position]={id:p.id,name:p.name,metric:chosen,withRange:hasRange,withRecord:hasRecord,withChartForecast:hasChartForecast};
      const alternateMetrics=await host.locator('[data-gp-yards-metric] option').evaluateAll(options=>options.map(option=>option.value));
      for(const metric of alternateMetrics.filter(metric=>metric!==chosen)){
        await host.locator('[data-gp-yards-metric]').selectOption(metric);
        assert.equal(await host.locator('[data-gp-yards-metric]').inputValue(),metric);
        assert.equal(await host.locator('.gp-yards-support').getAttribute('data-metric'),metric);
        await assertRecord(host,position+'_'+metric);
+       await assertChartEstimate(host);
      }
    }
    const guards=await page.evaluate(()=>{
@@ -113,7 +145,7 @@ const {chromium}=require('playwright');
    results.gatesPassed=true;
    for(const width of [390,320]){
      await page.setViewportSize({width,height:870});
-     for(const section of ['.gp-yards-outlook','.gp-yards-support']){
+     for(const section of ['.gp-yards-outlook','.gc-unified-graph','.gp-yards-support']){
        const size=await page.locator('.gp-yardage-smoke '+section).evaluate(el=>({client:el.clientWidth,scroll:el.scrollWidth}));
        assert.ok(size.scroll<=size.client+3,'Section overflow at '+width+' '+section+': '+JSON.stringify(size));results.sampled.push({width,section,...size});
      }
@@ -123,6 +155,7 @@ const {chromium}=require('playwright');
    const limitedHost=await mountSmoke(page,limited);assert.equal(await limitedHost.locator('.gp-yards-stat').count(),4,'Short histories must still show historical inputs');
    assert.equal(await limitedHost.locator('[data-yards-projected]').count(),0,'Short histories must not receive a range');
    assert.ok((await limitedHost.locator('.gp-yards-support .gp-yards-limited').innerText()).includes('fewer than five recorded appearances'));
+   assert.equal(await assertChartEstimate(limitedHost),false);
    results.limitedHistoryPlayer={id:limited.id,name:limited.name};
    // Exercise the actual profile and both directions of yardage/chart selection.
    await page.setViewportSize({width:1440,height:960});
@@ -132,16 +165,24 @@ const {chromium}=require('playwright');
    await profile.locator('.gc-unified-graph').waitFor({timeout:30000});await profile.locator('.gp-yards-stat').first().waitFor({timeout:30000});await assertOrder(profile);
    assert.equal(await profile.locator('.gc-chart-reference').getAttribute('open'),null,'Duplicate chart reference values should start collapsed');
    assert.equal(await profile.locator('.gc-chart-reference [data-gc-summary]').count(),4,'Chart reference values must remain accessible');
+   await assertChartEstimate(profile,true);
    await profile.locator('[data-gp-yards-metric]').selectOption('rushingYards');
    await page.waitForFunction(()=>document.querySelector('#detail-overlay.open [data-gc-player-stat]')?.value==='rushingYards'&&document.querySelector('#detail-overlay.open .gp-yards-support')?.dataset.metric==='rushingYards');
-   await assertRecord(profile,'QB_rushingYards');assert.equal(await profile.locator('[data-gc-metric="rushingYards"]').getAttribute('aria-pressed'),'true');
+   await assertRecord(profile,'QB_rushingYards');await assertChartEstimate(profile,true);assert.equal(await profile.locator('[data-gc-metric="rushingYards"]').getAttribute('aria-pressed'),'true');
    await profile.locator('[data-gc-metric="passingYards"]').click();
    await page.waitForFunction(()=>document.querySelector('#detail-overlay.open [data-gp-yards-metric]')?.value==='passingYards'&&document.querySelector('#detail-overlay.open .gp-yards-support')?.dataset.metric==='passingYards');
-   await assertRecord(profile,'QB_passingYards');await assertOrder(profile);results.profileIntegrated=true;results.metricSelectionSynced=true;
+   await assertRecord(profile,'QB_passingYards');await assertChartEstimate(profile,true);await assertOrder(profile);results.profileIntegrated=true;results.metricSelectionSynced=true;
+   await profile.locator('[data-gc-metric="passingTD"]').click();
+   await page.waitForFunction(()=>document.querySelector('#detail-overlay.open [data-gc-player-stat]')?.value==='passingTD'&&document.querySelector('#detail-overlay.open .gp-yards-support')?.dataset.metric==='passingYards');
+   await assertRecord(profile,'QB_passingYards');
+   assert.equal(await profile.locator('.gc-unified-graph .gc-wide-forecast,.gc-unified-graph [data-gc-forecast-status]').count(),0,'Yardage estimates must not appear on touchdown axes');
+   await profile.locator('[data-gc-metric="passingYards"]').click();
+   await page.waitForFunction(()=>document.querySelector('#detail-overlay.open [data-gc-player-stat]')?.value==='passingYards'&&document.querySelector('#detail-overlay.open .gp-yards-support')?.dataset.metric==='passingYards');
+   await assertChartEstimate(profile,true);results.nonYardageClearsForecast=true;
    await page.screenshot({path:'yardage-outlook-desktop.png'});
    for(const width of [390,320]){
      await page.setViewportSize({width,height:870});
-     for(const section of ['.gp-yards-outlook','.gp-yards-support']){
+     for(const section of ['.gp-yards-outlook','.gc-unified-graph','.gp-yards-support']){
        const size=await profile.locator(section).evaluate(el=>({client:el.clientWidth,scroll:el.scrollWidth}));
        assert.ok(size.scroll<=size.client+3,'Profile overflow at '+width+' '+section+': '+JSON.stringify(size));results.sampled.push({width,section,profile:true,...size});
      }
@@ -154,15 +195,17 @@ const {chromium}=require('playwright');
    await page.waitForFunction(()=>document.querySelector('#detail-overlay.open .gp-yards-support')?.dataset.metric==='receivingYards'&&
      !document.querySelector('#detail-overlay.open [data-gp-yards-metric] option[value="passingYards"]'));
    await assertRecord(profile,'WR_receivingYards');
+   await assertChartEstimate(profile,true);
    await profile.locator('[data-gp-yards-metric]').selectOption('rushingYards');
    await page.waitForFunction(()=>document.querySelector('#detail-overlay.open [data-gc-player-stat]')?.value==='rushingYards'&&
      document.querySelector('#detail-overlay.open .gp-yards-support')?.dataset.metric==='rushingYards');
    await assertRecord(profile,'WR_rushingYards');
+   await assertChartEstimate(profile,true);
    assert.equal(await profile.locator('[data-gc-metric="rushingYards"]').getAttribute('aria-pressed'),'true');
    await profile.locator('[data-gc-metric="receivingYards"]').click();
    await page.waitForFunction(()=>document.querySelector('#detail-overlay.open [data-gp-yards-metric]')?.value==='receivingYards'&&
      document.querySelector('#detail-overlay.open .gp-yards-support')?.dataset.metric==='receivingYards');
-   await assertOrder(profile);results.wrRushingSynced=true;
+   await assertOrder(profile);await assertChartEstimate(profile,true);results.wrRushingSynced=true;
    await context.close();
    // Optional evidence availability must not gate the history or valid estimate.
    for(const scenario of ['recordUnavailable','recordMismatch']){
@@ -170,8 +213,12 @@ const {chromium}=require('playwright');
      const expected=scenario==='recordUnavailable'?'Historical model record temporarily unavailable.':'A matching historical model record is not currently available.';
      await host.locator('.gp-yards-model-record').getByText(expected).waitFor();assert.equal(await host.locator('.gp-yards-stat').count(),4);
      assert.equal(await host.locator('[data-yards-projected]').count(),1,'Record availability must not gate a valid estimate');
-     await assertOrder(host);results[scenario]=true;await optionalContext.close();
+     await assertOrder(host);await assertChartEstimate(host);results[scenario]=true;await optionalContext.close();
    }
+   const staleContext=await contextFor({feedStale:true}),stalePage=await startPage(staleContext),staleHost=await mountSmoke(stalePage,qb);
+   assert.equal(await staleHost.locator('[data-yards-projected]').count(),0);
+   assert.match(await staleHost.locator('.gp-yards-support .gp-yards-limited').innerText(),/not fresh/);
+   assert.equal(await assertChartEstimate(staleHost),false);results.staleForecastWithheld=true;await staleContext.close();
    assert.equal(errors.filter(e=>/SyntaxError|ReferenceError|TypeError/.test(e)).length,0,errors.join('\n'));
    results.passed=true;results.errors=errors;fs.writeFileSync('yardage-outlook-verification.json',JSON.stringify(results,null,2));console.log(JSON.stringify(results,null,2));
  }catch(e){fs.writeFileSync('yardage-outlook-verification.json',JSON.stringify({passed:false,error:String(e),...results,errors},null,2));throw e;}
