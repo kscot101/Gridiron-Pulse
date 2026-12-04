@@ -1,0 +1,38 @@
+name: Inspect season source reconciliation
+on:
+  push:
+    branches: ['fix/season-source-diagnostics-20261204']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Capture public schedule and standings
+        run: |
+          python - <<'PY'
+          import base64, gzip, json, urllib.request
+          from pathlib import Path
+          from datetime import datetime, timezone
+          urls = {
+            'schedule': 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20260801-20270220&limit=400',
+            'standings': 'https://site.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2',
+          }
+          out=Path('season-source-capture')
+          out.mkdir()
+          for name,url in urls.items():
+              req=urllib.request.Request(url,headers={'User-Agent':'GridironPulse-ConsistencyAudit/1','Accept':'application/json','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=30) as response:
+                  data=json.load(response)
+              captured={'fetchedAt':datetime.now(timezone.utc).isoformat(),'url':url,'data':data}
+              raw=json.dumps(captured,separators=(',',':')).encode()
+              (out/(name+'.json')).write_bytes(raw)
+              print('GP_CAPTURE_'+name.upper()+'='+base64.b64encode(gzip.compress(raw)).decode(),flush=True)
+              print('CAPTURE',name,'events',len(data.get('events',[])),'children',len(data.get('children',[])),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: season-source-capture
+          path: season-source-capture
+          retention-days: 3
