@@ -17,14 +17,24 @@ jobs:
           from datetime import datetime, timezone
           urls = {
             'schedule': 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20260801-20270220&limit=400',
+            'season': 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&limit=1000',
+            'week': 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=1000',
+            'month': 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20260901-20260930&limit=1000',
             'standings': 'https://site.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2',
           }
           out=Path('season-source-capture')
           out.mkdir()
           for name,url in urls.items():
               req=urllib.request.Request(url,headers={'User-Agent':'GridironPulse-ConsistencyAudit/1','Accept':'application/json','Cache-Control':'no-cache'})
-              with urllib.request.urlopen(req,timeout=30) as response:
-                  data=json.load(response)
+              try:
+                  with urllib.request.urlopen(req,timeout=30) as response:
+                      data=json.load(response)
+              except urllib.error.HTTPError as exc:
+                  print('SOURCE_ERROR',name,exc.code,exc.read().decode(errors='replace')[:3000],flush=True)
+                  continue
+              except Exception as exc:
+                  print('SOURCE_ERROR',name,str(exc),flush=True)
+                  continue
               captured={'fetchedAt':datetime.now(timezone.utc).isoformat(),'url':url,'data':data}
               raw=json.dumps(captured,separators=(',',':')).encode()
               (out/(name+'.json')).write_bytes(raw)
