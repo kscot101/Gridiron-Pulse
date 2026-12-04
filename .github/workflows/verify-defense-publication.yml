@@ -35,7 +35,27 @@ jobs:
           import hashlib,json,time,urllib.request
           from pathlib import Path
           from datetime import datetime,timezone
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
           base='https://kscot101.github.io/Gridiron-Pulse/'
+          required_assets=['assets/matchup-comparisons.js','assets/player-game-log.js','assets/player-comparison-v2.css','assets/player-weekly-chart.js','assets/player-weekly-chart.css','assets/player-yardage-outlook.js','assets/player-yardage-outlook.css']
+          class AssetReferences(HTMLParser):
+              def __init__(self):
+                  super().__init__();self.assets={}
+              def handle_starttag(self,tag,attrs):
+                  attribute='src' if tag=='script' else 'href' if tag=='link' else None
+                  if attribute is None:return
+                  value=dict(attrs).get(attribute) or ''
+                  asset=urlsplit(value).path.removeprefix('./')
+                  if asset in required_assets:self.assets.setdefault(asset,[]).append((tag,attribute,value))
+          def references(html):
+              parser=AssetReferences();parser.feed(html);return parser.assets
+          def check_references(path,html):
+              expected=references(Path(path).read_text())
+              published=references(html)
+              for asset in required_assets:
+                  assert len(expected.get(asset,[]))==1,path+' must declare exactly one '+asset+' reference'
+                  assert published.get(asset,[])==expected[asset],path+' has not published the checked-out '+asset+' reference'
           def get(path):
               req=urllib.request.Request(base+path+'?releasecheck='+str(time.time_ns()),headers={'Cache-Control':'no-cache','User-Agent':'GridironReleaseVerifier'})
               with urllib.request.urlopen(req,timeout=25) as r:return r.read()
@@ -49,13 +69,7 @@ jobs:
                       hashes[path]=hashlib.sha256(published).hexdigest()
                   for path in ['index.html','projections-2026.html','projection-trial.html','pick-tracker.html']:
                       html=get(path).decode()
-                      assert 'matchup-comparisons.js?v=20261203-expected1' in html,path
-                      assert 'player-game-log.js?v=20261026-bars1' in html,path
-                      assert 'player-comparison-v2.css?v=20261113-unified1' in html,path
-                      assert 'player-weekly-chart.js?v=20261203-expected1' in html,path
-                      assert 'player-weekly-chart.css?v=20261203-expected1' in html,path
-                      assert 'player-yardage-outlook.js?v=20261203-expected1' in html,path
-                      assert 'player-yardage-outlook.css?v=20261119-history1' in html,path
+                      check_references(path,html)
                   d=json.loads(get('data/team-defense.json'));p=json.loads(get('data/defense-players.json'))
                   assert d['ok'] and len(d['teams'])==32 and d['through']
                   assert p['ok'] and len(p['players'])>0
