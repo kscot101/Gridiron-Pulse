@@ -49,7 +49,7 @@ if marker not in page:
     if page.count(anchor) != 1:
         raise RuntimeError('Homepage render hook is ambiguous')
     page = page.replace(anchor, anchor+'\n      GPHomepageFeed.paint(state.snapshot);', 1)
-    page = page.replace('</head>', marker+'\n<script src="./assets/homepage-feed.js?v=20260924a"></script>\n<style>\n#homepage-feed-status{margin:0 0 18px;padding:12px 14px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(5,13,10,.9);color:#e9f1ed;font-size:12px;line-height:1.6;overflow-wrap:anywhere}#homepage-feed-status[data-mode="scores-only"],#homepage-feed-status[data-mode="unavailable"]{border-left:3px solid #ffaf70}#model-feed-status{color:rgba(255,255,255,.7);line-height:1.6;font-size:12px;margin-bottom:16px}#results-list details summary{padding:14px 0}#results-list>.result-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}@media(max-width:600px){#results-list>.result-row{grid-template-columns:1fr}#results-list .actual{overflow-wrap:anywhere}}\n</style>\n</head>',1)
+    page = page.replace('</head>', marker+'\n<script src="./assets/homepage-feed.js?v=20261204-consistency1"></script>\n<style>\n#homepage-feed-status{margin:0 0 18px;padding:12px 14px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(5,13,10,.9);color:#e9f1ed;font-size:12px;line-height:1.6;overflow-wrap:anywhere}#homepage-feed-status[data-mode="scores-only"],#homepage-feed-status[data-mode="unavailable"]{border-left:3px solid #ffaf70}#model-feed-status{color:rgba(255,255,255,.7);line-height:1.6;font-size:12px;margin-bottom:16px}#results-list details summary{padding:14px 0}#results-list>.result-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}@media(max-width:600px){#results-list>.result-row{grid-template-columns:1fr}#results-list .actual{overflow-wrap:anywhere}}\n</style>\n</head>',1)
     hero = '<div class="shell hero-inner">'
     if page.count(hero) != 1:
         raise RuntimeError('Missing unique hero container')
@@ -61,8 +61,18 @@ if marker not in page:
     page = page.replace('Final scores and locked Player Edge outcomes post automatically\n            after each game.', 'Recent final scores and originally locked Player Edge outcomes are\n            shown separately. Older model results stay in the history section.',1)
     page = page.replace('No active Player Edge spotlight is attached to this profile.', 'No current Player Edge spotlight is attached to this profile.',1)
 
-transport = '<script src="./assets/homepage-score-source.js?v=20260924a"></script>'
-if transport not in page:
+transport = '<script src="./assets/homepage-score-source.js?v=20261204-consistency1"></script>'
+transport_pattern = r'<script\b[^>]*\bsrc=[\"\']\./assets/homepage-score-source\.js(?:\?[^\"\']*)?[\"\'][^>]*>\s*</script>'
+if re.search(transport_pattern, page):
+    seen_transport = False
+    def canonical_transport(match):
+        global seen_transport
+        if seen_transport:
+            return ''
+        seen_transport = True
+        return transport
+    page = re.sub(transport_pattern, canonical_transport, page)
+else:
     page = page.replace('</head>', transport+'\n</head>',1)
 responsive = '<link rel="stylesheet" href="./assets/homepage-responsive.css?v=20260924a">'
 if responsive not in page:
