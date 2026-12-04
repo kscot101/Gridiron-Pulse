@@ -2,10 +2,14 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
+// Match the browser's dependency chain so expectations include the shared
+// schedule validation rather than the selector's standalone fallback.
+require('../assets/homepage-feed.js');
+require('../assets/homepage-score-source.js');
 const {select}=require('../assets/saved-picks.js');
 const H=3600000,N=Date.parse('2026-10-28T20:00:00Z');
 const fixture={trialOnly:true,forecasts:[{id:'123|456|v2.1-tracked-1',gameId:'123',athleteId:'456',team:'CAR',opponent:'GB',position:'QB',playerName:'Test Player',model:'v2.1-tracked-1',season:2026,week:8,kickoff:new Date(N+28*H).toISOString(),recordedAt:new Date(N-4*H).toISOString(),sourceGeneratedAt:new Date(N-4.1*H).toISOString(),forecastHash:'a'.repeat(64),predictions:{passing_yards:210.5,passing_tds:1.2}}]};
-const mirror={ok:true,fetchedAt:new Date(N-4*H).toISOString(),scoreboard:{season:{year:2026,type:2},week:{number:8},events:[{id:'123',date:fixture.forecasts[0].kickoff,name:'CAR at GB',shortName:'CAR @ GB',status:{type:{state:'pre',completed:false,name:'STATUS_SCHEDULED'}},competitions:[{competitors:[{team:{abbreviation:'CAR'}},{team:{abbreviation:'GB'}}]}]}]}};
+const mirror={ok:true,fetchedAt:new Date(N-4*H).toISOString(),scoreboard:{season:{year:2026,type:2},week:{number:8},events:[{id:'123',date:fixture.forecasts[0].kickoff,name:'CAR at GB',shortName:'CAR @ GB',status:{type:{state:'pre',completed:false,name:'STATUS_SCHEDULED'}},competitions:[{competitors:[{homeAway:'away',team:{id:'fixture-car',abbreviation:'CAR'}},{homeAway:'home',team:{id:'fixture-gb',abbreviation:'GB'}}]}]}]}};
 const clone=x=>JSON.parse(JSON.stringify(x));
 let tests=0;
 function expect(data,board,time,count){assert.equal(select(data,board,time,'v2.1-tracked-1').length,count);tests++;}
@@ -16,6 +20,7 @@ for(const [field,value] of [['gameId','999'],['opponent','DAL'],['week',7],['sea
 for(const state of ['post','in']){let m=clone(mirror);m.scoreboard.events[0].status.type.state=state;expect(fixture,m,N,0);}
 {let m=clone(mirror);m.scoreboard.events[0].status.type.name='STATUS_POSTPONED';expect(fixture,m,N,0);}
 {let m=clone(mirror);m.scoreboard.events[0].date='invalid';expect(fixture,m,N,0);}
+{let m=clone(mirror);delete m.scoreboard.events[0].competitions[0].competitors[0].homeAway;expect(fixture,m,N,0);}
 {let d=clone(fixture);d.forecasts.push(clone(d.forecasts[0]));expect(d,mirror,N,1);}
 {let d=clone(fixture);d.forecasts[0].model='workload-trial-1';d.forecasts[0].id='123|456|workload-trial-1';let r=select(d,mirror,N,'v2.1-tracked-1');assert.equal(r[0].modelFallback,true);tests++;}
 {let d=clone(fixture);d.outcomes={[d.forecasts[0].id]:{status:'INVALID_CAPTURE'}};expect(d,mirror,N,0);}
