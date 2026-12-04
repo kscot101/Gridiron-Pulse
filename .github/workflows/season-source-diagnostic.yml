@@ -16,11 +16,9 @@ jobs:
           from pathlib import Path
           from datetime import datetime, timezone
           urls = {
-            'schedule': 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20260801-20270220&limit=400',
-            'season': 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&limit=1000',
-            'week': 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=1000',
-            'month': 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20260901-20260930&limit=1000',
-            'standings': 'https://site.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2',
+            'nextyear': 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2027&seasontype=2&limit=1000',
+            'week17': 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=1000',
+            'week18': 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=18&limit=1000',
           }
           out=Path('season-source-capture')
           out.mkdir()
