@@ -5000,12 +5000,14 @@
           "–" +
           displayNumber(projection.high) +
           " projected range · " +
-          number(player.actualGames, 0) +
-          " actual games logged"
+          GPSeasonConsistency.valueLabel(player.actualGames, 0, 0, 17) +
+          " model-reported games · Season-model source updated " +
+          GPSeasonConsistency.dateLabel(state.seasonOutlook && state.seasonOutlook.generatedAt) +
+          ". This count is reported by the season model; verified recorded appearances are shown in player history."
         ) +
         "</div></div>" +
         '<div class="season-stat-grid">' +
-        seasonStat(number(player.actualGames, 0), "Actual games") +
+        seasonStat(GPSeasonConsistency.valueLabel(player.actualGames, 0, 0, 17), "Games reported by season model") +
         seasonStat(
           number(player.projectedGames, 0).toFixed(1),
           "Projected games"
@@ -6740,15 +6742,18 @@
           ) +
           "</strong><p>" +
           escapeHtml(
-            number(seasonForecast.actualGames, 0) +
-            " actual games · " +
+            GPSeasonConsistency.valueLabel(seasonForecast.actualGames, 0, 0, 17) +
+            " model-reported games · " +
             text(seasonForecast.confidenceLabel, "EARLY") +
             " confidence · " +
             text(
               seasonForecast.scheme &&
               seasonForecast.scheme.identity,
               "Scheme developing"
-            )
+            ) +
+            ". Season-model source updated " +
+            GPSeasonConsistency.dateLabel(state.seasonOutlook && state.seasonOutlook.generatedAt) +
+            ". This count is reported by the season model; verified recorded appearances are shown in player history."
           ) +
           "</p></article>" +
           list(seasonForecast.drivers)

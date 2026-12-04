@@ -212,4 +212,24 @@ for(const rendered of [context.seasonTeamCard(malicious),profile(malicious)]) {
   assert(!rendered.includes(attack));
   assert(rendered.includes('&lt;img src=x onerror=&quot;alert(1)&quot;&gt;'));
 }
+
+// The season Worker's reported count is distinct from verified appearances;
+// source disclosure must not change the model's forecast or supplied interval.
+context.state={seasonOutlook:source};
+vm.runInContext(['playerKey','displayNumber','seasonPlayerCard'].map(extract).join('\n'),context);
+const baker={athleteId:'3052587',name:'Baker Mayfield',team:'TB',positionGroup:'QB',primaryMetric:'passingYards',actualGames:7,primaryProjection:4176,projections:{passingYards:{label:'Passing yards',mean:4176,low:3825,high:4527}}};
+const playerCard=context.seasonPlayerCard(baker);
+context.seasonForecast=baker;
+context.teamMode=false;
+const playerProfileEnd=html.indexOf('      var contextMarkup = boards.length',profileEnd);
+vm.runInContext('var seasonMarkup="";\n'+html.slice(profileEnd,playerProfileEnd),context);
+for(const rendered of [playerCard,context.seasonMarkup]) {
+  assert(rendered.includes('7 model-reported games'));
+  assert(rendered.includes('Season-model source updated '+C.dateLabel(source.generatedAt)));
+  assert(rendered.includes('verified recorded appearances are shown in player history'));
+  assert(!rendered.includes('7 actual games'));
+  assert(rendered.includes(context.displayNumber(4176)));
+  assert(rendered.includes(context.displayNumber(3825)+'–'+context.displayNumber(4527)));
+}
+assert(playerCard.includes('Games reported by season model'));
 console.log('PASS: actual Worker reproduction, W/L/T bounds, probability ordering and zeroes, source freshness/identity, game counts, historical fallback, unknown fields, HTML escaping, and shared card/profile decisions.');

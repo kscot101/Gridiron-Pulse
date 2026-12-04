@@ -9,6 +9,8 @@ on:
       - '.github/workflows/refresh-homepage-feed.yml'
       - 'scripts/refresh_homepage_feed.py'
       - 'scripts/refresh_homepage_scores.py'
+      - 'scripts/resolve_homepage_scoreboard_conflict.py'
+      - 'scripts/test_homepage_publish.py'
       - 'scripts/save_power_pulse.py'
 permissions:
   contents: write
@@ -46,7 +48,10 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Refresh current homepage feed and source status'
           for attempt in 1 2 3; do
-            git pull --rebase origin main
+            if ! git pull --rebase origin main; then
+              python scripts/resolve_homepage_scoreboard_conflict.py
+              GIT_EDITOR=true git rebase --continue
+            fi
             if git push origin HEAD:main; then exit 0; fi
           done
           exit 1
