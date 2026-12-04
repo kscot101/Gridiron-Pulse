@@ -88,7 +88,7 @@
         '<text class="gc-wide-context" x="'+fx+'" y="438" text-anchor="middle">Expected yards</text>'+
         '<text class="gc-wide-date" x="'+fx+'" y="458" text-anchor="middle">'+esc(hasRange?'80% range '+fmt(forecastLow)+'–'+fmt(forecastHigh):'Experimental estimate')+'</text></g>';
       forecastSummary='<div class="gc-wide-forecast-summary" data-gc-forecast-status="ready"><span>Expected yards · '+esc(futureOpponent?'vs '+futureOpponent:'upcoming game')+'</span>'+
-        '<strong data-gc-forecast-summary>'+esc(fmt(expected))+' <small>yd</small></strong><span class="gc-wide-forecast-kind">Experimental estimate</span></div>';
+        '<strong data-gc-forecast-summary>'+esc(fmt(expected))+' <small>yd</small></strong><span class="gc-wide-forecast-kind">Experimental history model</span></div>';
     }else if(forecast){
       var unavailableText='Expected yards unavailable'+(forecast.reason?': '+String(forecast.reason).trim():' for the upcoming game');
       if(!/[.!?]$/.test(unavailableText))unavailableText+='.';

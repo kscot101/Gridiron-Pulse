@@ -49,7 +49,9 @@
     if(!root.document)return;
     var box=root.document.getElementById('projection-feed-status');if(!box)return;
     var raw=stamp(data),t=Date.parse(raw||''),ok=fresh(data);
-    box.textContent=Number.isFinite(t)?'Projections generated '+new Date(t).toLocaleString()+(ok?'':' - stale; current estimates withheld'):'Projection timestamp unavailable';
+    var savedCount=root.GPSavedPicks&&root.GPSavedPicks.visible&&root.GPSavedPicks.visible.length||0;
+    var updated=Number.isFinite(t)?new Date(t).toLocaleString():null;
+    box.textContent=ok?'Projection feed updated '+updated+'. Saved pregame forecasts keep their original values.':savedCount?'Projection refresh delayed'+(updated?'; last generated '+updated:'')+'. The cards below show saved pregame forecasts, with their model and save time.':'Current projections are awaiting an update'+(updated?'; last generated '+updated:'')+'. No current estimate is being substituted.';
     box.style.color=ok?'inherit':'#ffb375';
     box.dataset.fresh=String(ok);
   }

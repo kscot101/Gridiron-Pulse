@@ -80,6 +80,17 @@ def fresh(v, now, hours=3):
     return t is not None and -300 <= (now-t).total_seconds() <= hours*3600
 
 
+def source_generated_at(source):
+    """Keep the underlying source's timestamp when it is supplied."""
+    stamp = source.get('sourceGeneratedAt')
+    return stamp if stamp is not None else source.get('generatedAt')
+
+
+def capture_source_fresh(source, now, hours=3):
+    return (fresh(source.get('generatedAt'), now, hours)
+            and fresh(source_generated_at(source), now, hours))
+
+
 def digest(v):
     return hashlib.sha256(json.dumps(v, sort_keys=True, allow_nan=False).encode()).hexdigest()
 
@@ -288,6 +299,14 @@ def freeze(ledger, record, now):
     return True
 
 
+def freeze_from_source(ledger, record, source, now, hours=3):
+    """Validate provenance again at capture; never relabel old inputs as new."""
+    if not capture_source_fresh(source, now, hours):
+        return False
+    return freeze(ledger, {**record, 'sourceGeneratedAt': source_generated_at(source),
+                           'sourceHash': digest(source)}, now)
+
+
 def grade(record, actual, final, now, source_hash):
     if not final:return {'status':'PENDING'}
     kickoff=dt(record['kickoff']);recorded=dt(record.get('recordedAt'))
@@ -316,7 +335,7 @@ def load_capture_source(out, now):
             candidates.append(payload['snapshot'])
     # A newly mirrored source was already validated against the current slate.
     # The normal main() slate checks below still run before any capture.
-    if candidates and fresh(candidates[0].get('generatedAt'),now,0.5):
+    if candidates and fresh(candidates[0].get('generatedAt'),now,0.5) and capture_source_fresh(candidates[0],now,2):
         return candidates[0]
     try:
         payload=get(AGENT).json()
@@ -326,7 +345,8 @@ def load_capture_source(out, now):
         pass
     if not candidates:
         raise ValueError('No analysis source available; saved ledger retained')
-    return max(candidates,key=lambda s:dt(s.get('generatedAt')) or datetime.min.replace(tzinfo=timezone.utc))
+    eligible=[s for s in candidates if capture_source_fresh(s,now,2)]
+    return max(eligible or candidates,key=lambda s:dt(s.get('generatedAt')) or datetime.min.replace(tzinfo=timezone.utc))
 
 
 # EXACT_TRACKER_CAPTURE_GUARDS_V1
@@ -344,7 +364,7 @@ def main():
         calibration['inputHashes']={str(y):hashlib.sha256((cache/f'stats_{y}.csv').read_bytes()).hexdigest() for y in range(2022,2026)}
         save(calibration_path,calibration)
     s=json.loads((cache/'agent.json').read_text())['snapshot'] if args.offline else load_capture_source(args.out, now)
-    capture_allowed=fresh(s.get('generatedAt'),now,2)
+    capture_allowed=capture_source_fresh(s,now,2)
     if not args.offline:
         current_board=get(ESPN+'/scoreboard').json()
         current_season=current_board.get('season') or {}
@@ -402,8 +422,8 @@ def main():
         info={k:c[k] for k in ['athleteId','player_id','position','team','opponent']};info.update(playerName=c['player_display_name'],gameId=c['game_id'],kickoff=c['gameDate'],season=year,week=week)
         evidence=live[live.player_id.eq(c['player_id'])&live.team.eq(c['team'])]
         if values:
-            rec={**info,'id':'|'.join([c['game_id'],c['athleteId'],VERSION]),'model':VERSION,'predictions':values,'sourceGeneratedAt':s['generatedAt'],'sourceHash':digest(s),'historyGames':int(f['sample'].iloc[0]),'currentSeasonGames':len(evidence),'conditionalOnPlaying':True}
-            new_records+=freeze(ledger,rec,utc())
+            rec={**info,'id':'|'.join([c['game_id'],c['athleteId'],VERSION]),'model':VERSION,'predictions':values,'historyGames':int(f['sample'].iloc[0]),'currentSeasonGames':len(evidence),'conditionalOnPlaying':True}
+            new_records+=freeze_from_source(ledger,rec,s,utc(),hours=2)
         else:skipped.append({'name':c['player_display_name'],'reason':'Fewer than two usable same-team observations'})
         if not baseline_fresh:continue
         matches=[r for r in context_rows if str(r.get('player_id'))==c['player_id'] and team(r.get('team'))==c['team'] and pos(r.get('position'))==p and str(r.get('nextGameId'))==c['game_id'] and team(r.get('nextOpponent'))==c['opponent']]
@@ -415,8 +435,8 @@ def main():
         if metric and y is not None:preds[metric]=float(round(y))
         if t is not None:preds['passing_tds' if p=='QB' else 'scrimmage_tds' if p=='RB' else 'receiving_tds']=round(t,1)
         if preds:
-            rec={**info,'id':'|'.join([c['game_id'],c['athleteId'],'v2.1-tracked-1']),'model':'v2.1-tracked-1','predictions':preds,'sourceGeneratedAt':context['generatedAt'],'sourceHash':digest(context),'historyGames':None,'conditionalOnPlaying':True}
-            new_records+=freeze(ledger,rec,utc())
+            rec={**info,'id':'|'.join([c['game_id'],c['athleteId'],'v2.1-tracked-1']),'model':'v2.1-tracked-1','predictions':preds,'historyGames':None,'conditionalOnPlaying':True}
+            new_records+=freeze_from_source(ledger,rec,context,utc())
     finals={str(x.get('header',{}).get('id')):x for x in summaries}
     needed={r['gameId'] for r in ledger.values() if dt(r['kickoff'])<=now}
     for gid in sorted(needed):
@@ -460,7 +480,7 @@ def main():
                 if a1.get('status')=='GRADED' and a2.get('status')=='GRADED' and a1['actual']==a2['actual']:
                     pairs.append((a1['absoluteError'],a2['absoluteError']))
             if pairs:paired.append({'position':p,'metric':metric,'n':len(pairs),'trialMAE':float(np.mean([a for a,b in pairs])),'baselineMAE':float(np.mean([b for a,b in pairs]))})
-    output={'version':VERSION,'generatedAt':utc().isoformat(),'analysisSourceGeneratedAt':s['generatedAt'],'season':year,'week':week,'trialOnly':True,'autoPromoted':False,'newCaptures':int(new_records),'baselineFresh':baseline_fresh,'warnings':warnings,'skipped':skipped,'calibration':calibration,'forecasts':list(ledger.values()),'outcomes':outcomes,'metrics':metrics,'pairedComparisons':paired,'policy':'First eligible pregame capture, at least five minutes before kickoff, is frozen. Cards and grading use the same recorded number. Missing data is not a miss or zero; legacy outcomes remain unchanged.'}
+    output={'version':VERSION,'generatedAt':utc().isoformat(),'analysisGeneratedAt':s['generatedAt'],'analysisSourceGeneratedAt':source_generated_at(s),'season':year,'week':week,'trialOnly':True,'autoPromoted':False,'newCaptures':int(new_records),'baselineFresh':baseline_fresh,'warnings':warnings,'skipped':skipped,'calibration':calibration,'forecasts':list(ledger.values()),'outcomes':outcomes,'metrics':metrics,'pairedComparisons':paired,'policy':'First eligible pregame capture, at least five minutes before kickoff, is frozen. Cards and grading use the same recorded number. Missing data is not a miss or zero; legacy outcomes remain unchanged.'}
     save(args.out/'projection-trial.json',output)
     print(json.dumps({k:output[k] for k in ['version','generatedAt','season','week','newCaptures','baselineFresh','warnings','skipped']},indent=2))
     print('HOLDOUT',json.dumps(calibration['holdout']))

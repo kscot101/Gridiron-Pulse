@@ -2526,13 +2526,13 @@
 
   </style>
   <link rel="stylesheet" href="./assets/player-game-log.css?v=20261005dup1">
-<script src="./assets/projection-safety.js?v=20260911r1"></script>
+<script src="./assets/projection-safety.js?v=20261204-consistency1"></script>
 <!-- HOMEPAGE FEED SAFETY 20260924 -->
-<script src="./assets/homepage-feed.js?v=20260924a"></script>
+<script src="./assets/homepage-feed.js?v=20261204-consistency1"></script>
 <style>
 #homepage-feed-status{margin:0 0 18px;padding:12px 14px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(5,13,10,.9);color:#e9f1ed;font-size:12px;line-height:1.6;overflow-wrap:anywhere}#homepage-feed-status[data-mode="scores-only"],#homepage-feed-status[data-mode="unavailable"]{border-left:3px solid #ffaf70}#model-feed-status{color:rgba(255,255,255,.7);line-height:1.6;font-size:12px;margin-bottom:16px}#results-list details summary{padding:14px 0}#results-list>.result-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}@media(max-width:600px){#results-list>.result-row{grid-template-columns:1fr}#results-list .actual{overflow-wrap:anywhere}}
 </style>
-<script src="./assets/homepage-score-source.js?v=20260924a"></script>
+<script src="./assets/homepage-score-source.js?v=20261204-consistency1"></script>
 <link rel="stylesheet" href="./assets/homepage-responsive.css?v=20260924a">
 <link rel="stylesheet" href="./assets/sites-command-center.css?v=20261005-compact1">
 <link rel="stylesheet" href="./assets/projection-trial.css?v=20260924-trial1">
@@ -2560,8 +2560,8 @@
 <link rel="stylesheet" href="./assets/player-weekly-chart.css?v=20261203-expected1">
 <link rel="stylesheet" href="./assets/player-profile-compact.css?v=20261116-compact1">
 <link rel="stylesheet" href="./assets/player-yardage-outlook.css?v=20261119-history1">
-<script src="./assets/player-weekly-chart.js?v=20261203-expected1" defer></script>
-<script src="./assets/player-yardage-outlook.js?v=20261203-expected1" defer></script>
+<script src="./assets/player-weekly-chart.js?v=20261204-consistency1" defer></script>
+<script src="./assets/player-yardage-outlook.js?v=20261204-consistency1" defer></script>
 <script src="./assets/matchup-comparisons.js?v=20261203-expected1" defer></script>
 <link rel="stylesheet" href="./assets/saved-picks.css?v=20261028a">
 <link rel="stylesheet" href="./assets/pick-reasons.css?v=20261030-copy1">
@@ -3028,6 +3028,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="./assets/player-game-log.js?v=20261026-bars1&directory=20261105-players1"></script>
+    <script src="./assets/season-consistency.js?v=20261204-consistency1"></script>
 <script>
     "use strict";
 
@@ -3388,6 +3389,16 @@
           text(team.abbreviation, "").toUpperCase() === key
         );
       });
+    }
+
+    function seasonTeamView(team) {
+      return GPSeasonConsistency.view(
+        team,
+        findHistoricalTeam(teamKey(team)),
+        state.seasonOutlook,
+        state.historicalOutlook,
+        Date.now()
+      );
     }
 
     function findTeam(key) {
@@ -3994,7 +4005,11 @@
         renderAll();
         if (!silent) toast(state.snapshot.feedStatus.analysisCurrent
           ? "Games and analysis refreshed"
-          : "Current game data loaded; analysis awaiting refresh");
+          : state.snapshot.feedStatus.savedSchedule
+            ? "Saved upcoming schedule loaded; live updates are delayed"
+            : state.snapshot.feedStatus.available
+              ? "Game data loaded; matchup analysis awaiting update"
+              : "Game updates are temporarily unavailable");
       } catch (error) {
         state.snapshot = GPHomepageFeed.compose(null, [], null, null, Date.now());
         renderAll();
@@ -4185,7 +4200,9 @@
 
       document.getElementById(
         "meta-games"
-      ).textContent = number(summary.gameCount, 0);
+      ).textContent = snapshot.feedStatus && snapshot.feedStatus.available
+        ? number(summary.gameCount, 0)
+        : '—';
 
       document.getElementById(
         "meta-edges"
@@ -4215,7 +4232,7 @@
 
       if (!games.length) {
         track.innerHTML =
-          '<div class="score-placeholder">NO CURRENT GAMES · THE FEED WILL UPDATE AUTOMATICALLY</div>';
+          '<div class="score-placeholder">'+(state.snapshot&&state.snapshot.feedStatus&&state.snapshot.feedStatus.scheduleCurrent?'NO GAMES ON THE CURRENT SLATE':'GAME UPDATES TEMPORARILY UNAVAILABLE')+'</div>';
 
         return;
       }
@@ -4437,36 +4454,37 @@
           "<span>" +
           escapeHtml(
             state.historyError
-              ? state.historyError + ". Base Season Outlook projections remain active while this layer retries."
+              ? "Historical comparisons are awaiting a source refresh."
               : "Connecting historical starts, unit balance and continuity to the current Season Outlook."
           ) +
           "</span><b>" +
           escapeHtml(
             state.historyError
-              ? "BASE MODEL ACTIVE"
+              ? "HISTORY UPDATE PENDING"
               : "HISTORY CONNECTING"
           ) +
           "</b>";
         return;
       }
 
-      var summary = history.summary || {};
+      var historyViews = seasonTeams().map(seasonTeamView);
+      var contextCount = historyViews.filter(function(view) {
+        return view.historyContextActive;
+      }).length;
+      var adjustedCount = historyViews.filter(function(view) {
+        return view.available && view.historicalAdjusted;
+      }).length;
 
       box.innerHTML =
         "<span>" +
         escapeHtml(
-          text(
-            history.message,
-            "Historical comparable projections are active."
-          )
+          contextCount
+            ? "Historical comparisons are available for " + contextCount + " teams. " + adjustedCount + " adjusted forecasts passed the current-record checks."
+            : "Historical comparisons are awaiting current, consistent records."
         ) +
         "</span><b>" +
         escapeHtml(
-          number(summary.adjustedTeamCount, 0) +
-          " TEAMS · " +
-          number(summary.averageAbsoluteAdjustment, 0).toFixed(1) +
-          " AVG WIN SHIFT · " +
-          shortTime(history.generatedAt)
+          "SOURCE " + GPSeasonConsistency.dateLabel(history.generatedAt)
         ) +
         "</b>";
     }
@@ -4556,7 +4574,7 @@
           '<div class="empty dark-empty" style="grid-column:1/-1">' +
           escapeHtml(
             state.seasonError
-              ? "Season Outlook is temporarily unavailable. Game Board, Player Edge and every other section will keep working while this feed retries."
+              ? "Season Outlook is temporarily unavailable. The page will retry automatically."
               : "Connecting to the Season Outlook Worker…"
           ) +
           "</div>";
@@ -4566,14 +4584,17 @@
       }
 
       var summary = outlook.summary || {};
+      var views = seasonTeams().map(seasonTeamView);
+      var validTeamCount = views.filter(function(view) { return view.available; }).length;
+      var withheldTeamCount = views.length - validTeamCount;
       var statusLabel =
         outlook.status === "PRESEASON PRIOR"
           ? "Preseason baseline"
-          : "Live season model";
+          : "Season model";
 
       summaryBox.innerHTML = [
         [text(outlook.seasonYear, "—"), "Season"],
-        [number(summary.teamCount, seasonTeams().length), "Team forecasts"],
+        [validTeamCount, "Verified team forecasts"],
         [number(summary.playerCount, seasonPlayers().length), "Player forecasts"],
         [number(summary.offseasonMoveCount, seasonMoves().length), "Trade impacts"],
         [displayNumber(outlook.simulations), "Simulations per update"]
@@ -4592,18 +4613,18 @@
       statusBox.innerHTML =
         "<span>" +
         escapeHtml(
-          text(
-            outlook.message,
-            "Forecasts update as regular-season results arrive."
-          )
+          (state.seasonError ? "Refresh unavailable. " : "") +
+          (withheldTeamCount
+            ? withheldTeamCount + " team forecasts are withheld until the source matches completed games and the current schedule. Reported records and valid historical comparisons remain available."
+            : "Team forecasts passed the current-record, schedule and freshness checks.")
         ) +
         "</span><b>" +
         escapeHtml(
           statusLabel +
           " · Week " +
-          number(outlook.seasonWeek, 1) +
+          GPSeasonConsistency.valueLabel(outlook.seasonWeek, 0, 1, 18) +
           " · Updated " +
-          shortTime(outlook.generatedAt)
+          GPSeasonConsistency.dateLabel(outlook.generatedAt)
         ) +
         "</b>";
 
@@ -4644,29 +4665,10 @@
       }
 
       teams.sort(function(a, b) {
-        var historyA = findHistoricalTeam(teamKey(a));
-        var historyB = findHistoricalTeam(teamKey(b));
-        var activeA = !!(
-          historyA &&
-          historyA.historical &&
-          historyA.historical.active
-        );
-        var activeB = !!(
-          historyB &&
-          historyB.historical &&
-          historyB.historical.active
-        );
-
-        return (
-          number(
-            activeA ? historyA.adjustedRank : a.rank,
-            99
-          ) -
-          number(
-            activeB ? historyB.adjustedRank : b.rank,
-            99
-          )
-        );
+        var viewA = seasonTeamView(a), viewB = seasonTeamView(b);
+        return (viewA.available ? 0 : 1) - (viewB.available ? 0 : 1) ||
+          number(viewA.rank, 99) - number(viewB.rank, 99) ||
+          text(a.displayName || a.abbreviation).localeCompare(text(b.displayName || b.abbreviation));
       });
 
       grid.innerHTML = teams.length
@@ -4678,89 +4680,73 @@
       var key = teamKey(team);
       var history = findHistoricalTeam(key);
       var adjusted = history && history.adjusted;
-      var historyActive = !!(
-        history &&
-        history.historical &&
-        history.historical.active
-      );
-      var projection =
-        historyActive && adjusted && adjusted.projectedWins
-          ? adjusted.projectedWins
-          : team.projectedWins || {};
-      var projectedRecord =
-        historyActive && adjusted && adjusted.projectedRecord
-          ? adjusted.projectedRecord
-          : team.projectedRecord;
-      var playoffPct =
-        historyActive && adjusted && adjusted.playoffPct != null
-          ? adjusted.playoffPct
-          : team.playoffPct;
-      var divisionPct =
-        historyActive && adjusted && adjusted.divisionPct != null
-          ? adjusted.divisionPct
-          : team.divisionPct;
-      var next = list(team.nextGames)[0];
+      var view = seasonTeamView(team);
+      var historyActive = view.historyContextActive;
+      var projection = view.projection || {};
+      var projectedRecord = view.projectedRecord;
+      var playoffPct = view.playoffPct;
+      var divisionPct = view.divisionPct;
+      var next = view.next;
       var change = team.change || {};
-      var direction = text(change.direction, "EVEN").toLowerCase();
+      var hasChange = GPSeasonConsistency.valueLabel(change.projectedWins, null, -17, 17) !== "—";
+      var direction = Number(change.projectedWins) > 0 ? "up" : Number(change.projectedWins) < 0 ? "down" : "even";
+      var hasHistoryDelta = view.historicalAdjusted && GPSeasonConsistency.valueLabel(adjusted.deltaWins, null, -17, 17) !== "—";
       var accent = color(team.color);
-      var rank = number(
-        historyActive && history ? history.adjustedRank : team.rank,
-        number(team.rank, 0)
-      );
+      var rank = view.rank;
       var metrics = history && history.metrics || {};
       var comparable = history && history.historical || {};
-      var historyDrivers = historyActive
+      var historyDrivers = view.historicalAdjusted
         ? list(history.drivers).slice(0, 2)
         : [];
-      var combinedDrivers = historyDrivers.concat(
-        list(team.drivers).slice(0, historyActive ? 2 : 4)
-      );
+      var combinedDrivers = view.available ? historyDrivers.concat(
+        list(team.drivers).slice(0, view.historicalAdjusted ? 2 : 4)
+      ) : [];
 
       var historyMarkup = historyActive
         ? (
             '<div class="history-pulse-grid">' +
             seasonStat(
-              number(metrics.startLegitimacy, 0),
+              GPSeasonConsistency.valueLabel(metrics.startLegitimacy, null, 0, 100),
               text(metrics.startLegitimacyLabel, "Start legitimacy"),
               metrics.startLegitimacy,
               "#b7ff3c"
             ) +
             seasonStat(
-              number(metrics.offensePulse, 0),
+              GPSeasonConsistency.valueLabel(metrics.offensePulse, null, 0, 100),
               "Offense pulse",
               metrics.offensePulse,
               "#61e6a8"
             ) +
             seasonStat(
-              number(metrics.defensePulse, 0),
+              GPSeasonConsistency.valueLabel(metrics.defensePulse, null, 0, 100),
               "Defense pulse",
               metrics.defensePulse,
               "#74b9ff"
             ) +
             seasonStat(
-              number(metrics.tandemPulse, 0),
+              GPSeasonConsistency.valueLabel(metrics.tandemPulse, null, 0, 100),
               "Tandem pulse",
               metrics.tandemPulse,
               "#f6d365"
             ) +
             '</div><div class="history-compare"><div><small>Historical comparables</small><strong>' +
             escapeHtml(
-              number(comparable.count, 0) +
+              GPSeasonConsistency.valueLabel(comparable.count) +
               " similar starts · " +
-              number(comparable.meanWins, 0).toFixed(1) +
+              GPSeasonConsistency.valueLabel(comparable.meanWins, 1, 0, 17) +
               " mean wins"
             ) +
             "</strong><span>" +
             escapeHtml(
-              percentLabel(comparable.playoffPct) +
+              GPSeasonConsistency.percentLabel(comparable.playoffPct) +
               " playoffs · " +
-              percentLabel(comparable.collapsePct) +
+              GPSeasonConsistency.percentLabel(comparable.collapsePct) +
               " below nine wins · " +
-              number(metrics.regressionRisk, 0) +
+              GPSeasonConsistency.valueLabel(metrics.regressionRisk, null, 0, 100) +
               " regression risk"
             ) +
             "</span></div><b>" +
-            escapeHtml(number(comparable.similarity, 0)) +
+            escapeHtml(GPSeasonConsistency.valueLabel(comparable.similarity, null, 0, 100)) +
             "<em>Similarity</em></b></div>"
           )
         : (
@@ -4770,14 +4756,14 @@
                 ? history.historical.message
                 : "The historical layer activates after completed regular-season games."
             ) +
-            "</strong><span>Base Season Outlook remains active until the start-quality sample is available.</span></div></div>"
+            "</strong><span>Historical comparisons appear when current source records are available.</span></div></div>"
           );
 
       return (
         '<article class="season-card" style="--season-accent:' +
         escapeHtml(accent) +
         '"><div class="season-card-head"><div class="season-rank">' +
-        String(rank).padStart(2, "0") +
+        (rank == null ? "—" : String(rank).padStart(2, "0")) +
         "</div>" +
         imageOrFallback(
           team.logo,
@@ -4799,56 +4785,50 @@
         favoriteButton("teams", team) +
         '</div><div class="season-projection"><div><small>' +
         escapeHtml(
-          historyActive
+          view.historicalAdjusted
             ? "Historical-adjusted record"
-            : "Projected record"
+            : view.available ? "Projected record" : "Forecast awaiting update"
         ) +
         "</small><strong>" +
-        escapeHtml(text(projectedRecord, "—")) +
+        escapeHtml(view.available ? projectedRecord : "—") +
         "</strong></div>" +
         '<div class="season-projection-range">' +
         escapeHtml(
-          number(projection.mean, 0).toFixed(1) +
-          " mean wins · " +
-          number(projection.low, 0).toFixed(1) +
-          "–" +
-          number(projection.high, 0).toFixed(1) +
-          " likely range"
+          view.available
+            ? number(projection.mean, 0).toFixed(1) + " mean wins · " + number(projection.low, 0).toFixed(1) + "–" + number(projection.high, 0).toFixed(1) + " likely range"
+            : view.reason
         ) +
         "</div></div>" +
         '<div class="season-stat-grid">' +
         seasonStat(
-          text(
-            history && history.currentRecord,
-            text(team.currentRecord, "0-0")
-          ),
-          "Current record"
+          text(view.currentRecord, "Unavailable"),
+          "Reported record · " + GPSeasonConsistency.dateLabel(view.currentRecordAsOf)
         ) +
         seasonStat(
-          percentLabel(playoffPct),
+          view.available ? percentLabel(playoffPct) : "—",
           "Playoff chance",
           playoffPct,
           "#b7ff3c"
         ) +
         seasonStat(
-          percentLabel(divisionPct),
+          view.available ? percentLabel(divisionPct) : "—",
           "Division chance",
           divisionPct,
           "#61e6a8"
         ) +
-        seasonStat("#" + number(team.scheduleRank, 0), "Schedule difficulty") +
+        seasonStat(view.scheduleRank == null ? "—" : "#" + view.scheduleRank, "Schedule difficulty") +
         "</div>" +
-        '<div class="season-tags"><span class="season-tag ' +
+        (view.available ? '<div class="season-tags">' + (hasChange ? '<span class="season-tag ' +
         escapeHtml(direction) +
         '">' +
         escapeHtml(
-          text(change.direction, "EVEN") +
+          direction.toUpperCase() +
           " " +
           signedLabel(change.projectedWins, " wins")
         ) +
-        "</span>" +
+        "</span>" : "") +
         (
-          historyActive
+          hasHistoryDelta
             ? '<span class="season-tag ' +
               (number(adjusted.deltaWins, 0) >= 0 ? "up" : "down") +
               '">' +
@@ -4861,24 +4841,25 @@
         ) +
         '<span class="season-tag">' +
         escapeHtml(
-          text(team.confidenceLabel, "EARLY") +
-          " confidence · " +
-          number(team.confidence, 0)
+          view.confidence == null ? "Confidence unavailable" :
+          text(view.confidenceLabel, "Model") + " confidence · " + view.confidence
         ) +
-        "</span></div>" +
+        "</span></div>" : '<div class="season-tags"><span class="season-tag">Projection withheld</span></div>') +
         historyMarkup +
         (
           next
-            ? '<div class="season-next"><span>Week ' +
-              escapeHtml(number(next.week, 1)) +
+            ? '<div class="season-next"><span>' +
+              escapeHtml(next.week == null ? "Upcoming" : "Week " + next.week) +
               " · " +
               escapeHtml(text(next.homeAway, "")) +
               " vs " +
               escapeHtml(text(next.opponent, "TBD")) +
               "</span><b>" +
-              escapeHtml(percentLabel(next.winProbability)) +
-              " win probability</b></div>"
-            : '<div class="season-next"><span>Regular season complete</span><b>FINAL OUTLOOK</b></div>'
+              escapeHtml(next.winProbability == null ? "Win probability unavailable" : GPSeasonConsistency.percentLabel(next.winProbability) + " win probability") +
+              "</b></div>"
+            : '<div class="season-next"><span>' +
+              (view.completedGames === 17 ? "Regular season complete" : "Upcoming schedule awaiting verification") +
+              '</span><b>' + (view.completedGames === 17 ? "FINAL RECORD" : "UPDATE PENDING") + '</b></div>'
         ) +
         '<div class="season-drivers">' +
         seasonDriverMarkup(combinedDrivers, accent) +
@@ -4887,7 +4868,7 @@
     }
 
     function seasonStat(value, label, meterValue, meterColor) {
-      var meter = Number.isFinite(Number(meterValue))
+      var meter = GPSeasonConsistency.valueLabel(meterValue, null, 0, 100) !== "—"
         ? (
             '<div class="season-meter" style="--meter-color:' +
             escapeHtml(meterColor || "#61e6a8") +
@@ -5584,7 +5565,7 @@
               );
             })
             .join("")
-        : '<div class="empty" style="grid-column:1/-1">No games are on the current slate yet.</div>';
+        : '<div class="empty" style="grid-column:1/-1">'+(state.snapshot&&state.snapshot.feedStatus&&state.snapshot.feedStatus.scheduleCurrent?'No games are scheduled on the current slate.':'The game schedule is awaiting an update. An unavailable feed does not mean there are no games.')+'</div>';
     }
 
     function renderEdges() {
@@ -5826,7 +5807,7 @@
               );
             })
             .join("")
-        : '<div class="empty dark-empty" style="grid-column:1/-1">No game is live right now. This section activates automatically at kickoff.</div>';
+        : '<div class="empty dark-empty" style="grid-column:1/-1">'+(state.snapshot&&state.snapshot.feedStatus&&state.snapshot.feedStatus.liveScoresCurrent?'No game is live in the latest verified update.':'Live status is awaiting a current update. Saved upcoming fixtures are shown in the Game Board.')+'</div>';
     }
 
     function teamPowerMetricValue(item, metric) {
@@ -6648,156 +6629,84 @@
         '<div class="empty">Season Outlook is connecting. This profile will fill in automatically.</div>';
 
       if (seasonForecast && teamMode) {
-        var historicalActive = !!(
-          historicalForecast &&
-          historicalForecast.historical &&
-          historicalForecast.historical.active
-        );
-        var profileProjection =
-          historicalActive && historicalForecast.adjusted
-            ? historicalForecast.adjusted
-            : seasonForecast;
-        var wins =
-          profileProjection.projectedWins ||
-          seasonForecast.projectedWins ||
-          {};
-        var profileMetrics =
-          historicalForecast && historicalForecast.metrics || {};
-        var profileComparables =
-          historicalForecast && historicalForecast.historical || {};
-        var topComparable = list(
-          profileComparables.topComparables
-        )[0];
+        var profileView = seasonTeamView(seasonForecast);
+        var historicalActive = profileView.historyContextActive;
+        var wins = profileView.projection || {};
+        var profileMetrics = historicalForecast && historicalForecast.metrics || {};
+        var profileComparables = historicalForecast && historicalForecast.historical || {};
+        var topComparable = list(profileComparables.topComparables)[0];
 
         seasonMarkup =
-          '<article class="detail-card"><small>' +
-          escapeHtml(
-            historicalActive
-              ? "Historical-adjusted record"
-              : "Projected record"
-          ) +
-          "</small><strong>" +
-          escapeHtml(
-            text(
-              profileProjection.projectedRecord,
-              seasonForecast.projectedRecord || "—"
-            )
-          ) +
-          "</strong><p>" +
-          escapeHtml(
-            number(wins.mean, 0).toFixed(1) +
-            " mean wins · " +
-            number(wins.low, 0).toFixed(1) +
-            "–" +
-            number(wins.high, 0).toFixed(1) +
-            " likely range"
-          ) +
-          "</p></article>" +
-          '<article class="detail-card"><small>Postseason path</small><strong>' +
-          escapeHtml(
-            percentLabel(
-              profileProjection.playoffPct != null
-                ? profileProjection.playoffPct
-                : seasonForecast.playoffPct
-            )
-          ) +
-          " playoffs</strong><p>" +
-          escapeHtml(
-            percentLabel(
-              profileProjection.divisionPct != null
-                ? profileProjection.divisionPct
-                : seasonForecast.divisionPct
-            ) +
-            " division chance · No. " +
-            number(seasonForecast.scheduleRank, 0) +
-            " remaining schedule"
-          ) +
-          "</p></article>" +
-          (
-            historicalActive
-              ? '<article class="detail-card"><small>Start legitimacy</small><strong>' +
-                escapeHtml(
-                  number(profileMetrics.startLegitimacy, 0) +
-                  " · " +
-                  text(
-                    profileMetrics.startLegitimacyLabel,
-                    "CURRENT START"
-                  )
-                ) +
-                "</strong><p>Offense " +
-                escapeHtml(number(profileMetrics.offensePulse, 0)) +
-                " · Defense " +
-                escapeHtml(number(profileMetrics.defensePulse, 0)) +
-                " · Tandem " +
-                escapeHtml(number(profileMetrics.tandemPulse, 0)) +
-                "</p></article>" +
-                '<article class="detail-card"><small>Historical finish</small><strong>' +
-                escapeHtml(
-                  number(profileComparables.meanWins, 0).toFixed(1) +
-                  " mean wins"
-                ) +
-                "</strong><p>" +
-                escapeHtml(
-                  number(profileComparables.count, 0) +
-                  " comparable starts · " +
-                  percentLabel(profileComparables.playoffPct) +
-                  " playoffs · " +
-                  percentLabel(profileComparables.collapsePct) +
-                  " collapse rate"
-                ) +
-                "</p></article>" +
-                '<article class="detail-card"><small>Regression monitor</small><strong>' +
-                escapeHtml(
-                  number(profileMetrics.regressionRisk, 0) +
-                  " risk · " +
-                  number(profileMetrics.sustainability, 0) +
-                  " sustainability"
-                ) +
-                "</strong><p>Core continuity " +
-                escapeHtml(number(profileMetrics.coreContinuity, 0)) +
-                " · Historical adjustment " +
-                escapeHtml(
-                  signedLabel(
-                    historicalForecast.adjusted.deltaWins,
-                    " wins"
-                  )
-                ) +
-                "</p></article>" +
-                (
-                  topComparable
-                    ? '<article class="detail-card"><small>Closest historical comp</small><strong>' +
-                      escapeHtml(
-                        topComparable.season +
-                        " " +
-                        topComparable.team +
-                        " · " +
-                        topComparable.snapshotRecord
-                      ) +
-                      "</strong><p>Finished " +
-                      escapeHtml(topComparable.finalRecord) +
-                      " · " +
-                      escapeHtml(number(topComparable.similarity, 0)) +
-                      "% similarity</p></article>"
-                    : ""
-                )
-              : ""
-          ) +
-          list(
-            historicalActive
-              ? historicalForecast.drivers
-              : seasonForecast.drivers
-          )
-            .slice(0, historicalActive ? 3 : 2)
+          '<article class="detail-card"><small>Reported current record</small><strong>' +
+          escapeHtml(text(profileView.currentRecord, "Unavailable")) +
+          '</strong><p>Source updated ' +
+          escapeHtml(GPSeasonConsistency.dateLabel(profileView.currentRecordAsOf)) +
+          '</p></article>';
+
+        if (profileView.available) {
+          seasonMarkup +=
+            '<article class="detail-card"><small>' +
+            (profileView.historicalAdjusted ? 'Historical-adjusted record' : 'Projected record') +
+            '</small><strong>' + escapeHtml(profileView.projectedRecord) +
+            '</strong><p>' +
+            escapeHtml(number(wins.mean, 0).toFixed(1) + ' mean wins · ' +
+              number(wins.low, 0).toFixed(1) + '–' + number(wins.high, 0).toFixed(1) + ' likely range') +
+            '</p></article>' +
+            '<article class="detail-card"><small>Postseason path</small><strong>' +
+            escapeHtml(percentLabel(profileView.playoffPct)) +
+            ' playoffs</strong><p>' +
+            escapeHtml(percentLabel(profileView.divisionPct) + ' division chance · ' +
+              (profileView.scheduleRank == null ? 'Schedule difficulty unavailable' : 'No. ' + profileView.scheduleRank + ' remaining schedule')) +
+            '</p></article>';
+        } else {
+          seasonMarkup +=
+            '<article class="detail-card"><small>Forecast awaiting update</small><strong>Projection withheld</strong><p>' +
+            escapeHtml(profileView.reason) +
+            ' Final-record forecasts, postseason chances and model confidence will return when the inputs pass the consistency checks.</p></article>';
+        }
+
+        if (historicalActive) {
+          seasonMarkup +=
+            '<article class="detail-card"><small>Start legitimacy</small><strong>' +
+            escapeHtml(GPSeasonConsistency.valueLabel(profileMetrics.startLegitimacy, null, 0, 100) + ' · ' +
+              text(profileMetrics.startLegitimacyLabel, 'CURRENT START')) +
+            '</strong><p>Offense ' + escapeHtml(GPSeasonConsistency.valueLabel(profileMetrics.offensePulse, null, 0, 100)) +
+            ' · Defense ' + escapeHtml(GPSeasonConsistency.valueLabel(profileMetrics.defensePulse, null, 0, 100)) +
+            ' · Tandem ' + escapeHtml(GPSeasonConsistency.valueLabel(profileMetrics.tandemPulse, null, 0, 100)) +
+            '</p></article>' +
+            '<article class="detail-card"><small>Historical finish</small><strong>' +
+            escapeHtml(GPSeasonConsistency.valueLabel(profileComparables.meanWins, 1, 0, 17) + ' mean wins') +
+            '</strong><p>' +
+            escapeHtml(GPSeasonConsistency.valueLabel(profileComparables.count) + ' comparable starts · ' +
+              GPSeasonConsistency.percentLabel(profileComparables.playoffPct) + ' playoffs · ' +
+              GPSeasonConsistency.percentLabel(profileComparables.collapsePct) + ' collapse rate') +
+            '</p></article>' +
+            '<article class="detail-card"><small>Regression monitor</small><strong>' +
+            escapeHtml(GPSeasonConsistency.valueLabel(profileMetrics.regressionRisk, null, 0, 100) + ' risk · ' +
+              GPSeasonConsistency.valueLabel(profileMetrics.sustainability, null, 0, 100) + ' sustainability') +
+            '</strong><p>Core continuity ' + escapeHtml(GPSeasonConsistency.valueLabel(profileMetrics.coreContinuity, null, 0, 100)) +
+            (profileView.historicalAdjusted && GPSeasonConsistency.valueLabel(historicalForecast.adjusted.deltaWins, null, -17, 17) !== '—'
+              ? ' · Historical adjustment ' + escapeHtml(signedLabel(historicalForecast.adjusted.deltaWins, ' wins'))
+              : ' · Historical context only') +
+            '</p></article>';
+          if (topComparable) {
+            seasonMarkup +=
+              '<article class="detail-card"><small>Closest historical comp</small><strong>' +
+              escapeHtml(topComparable.season + ' ' + topComparable.team + ' · ' + topComparable.snapshotRecord) +
+              '</strong><p>Finished ' + escapeHtml(topComparable.finalRecord) + ' · ' +
+              escapeHtml(GPSeasonConsistency.percentLabel(topComparable.similarity)) + ' similarity</p></article>';
+          }
+        }
+        if (profileView.available) {
+          seasonMarkup += list(profileView.historicalAdjusted ? historicalForecast.drivers : seasonForecast.drivers)
+            .slice(0, profileView.historicalAdjusted ? 3 : 2)
             .map(function(driver) {
-              return (
-                '<article class="detail-card"><small>' +
-                escapeHtml(text(driver.label, "Projection driver")) +
-                "</small><strong>Why it matters</strong><p>" +
-                escapeHtml(text(driver.detail, "")) +
-                "</p></article>"
-              );
-            })
-            .join("");
+              return '<article class="detail-card"><small>' +
+                escapeHtml(text(driver.label, 'Projection driver')) +
+                '</small><strong>Why it matters</strong><p>' +
+                escapeHtml(text(driver.detail, '')) + '</p></article>';
+            }).join('');
+        }
       }
 
       if (seasonForecast && !teamMode) {
@@ -7454,8 +7363,8 @@ setInterval(function () {
 }, 60000);
 </script>
 <script src="./assets/pick-reasons.js?v=20261030-copy1" defer></script>
-<script src="./assets/projection-trial.js?v=20261030-copy1&directory=20261105-players1" defer></script>
-<script src="./assets/saved-picks.js?v=20261030-copy1&directory=20261105-players1" defer></script>
+<script src="./assets/projection-trial.js?v=20261204-consistency1" defer></script>
+<script src="./assets/saved-picks.js?v=20261204-consistency1" defer></script>
 <script src="./assets/power-pulse.js?v=20261105-power1" defer></script>
 </body>
 </html>

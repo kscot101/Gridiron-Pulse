@@ -1,7 +1,7 @@
 /* Exact saved numbers, not generic HIT labels. Season projections are unchanged. */
 (function(root){
   'use strict';
-  var data=null, mode='v2.1-tracked-1', timer=null;
+  var data=null, mode='v2.1-tracked-1', timer=null, homepageExpiry=null;
   var labels={passing_yards:'passing yards',passing_tds:'passing touchdowns',rushing_yards:'rushing yards',rushing_tds:'rushing touchdowns',receiving_yards:'receiving yards',receiving_tds:'receiving touchdowns',scrimmage_yards:'rush + receiving yards',scrimmage_tds:'rush + receiving touchdowns',receptions:'receptions',targets:'targets',carries:'carries'};
   function arr(v){return Array.isArray(v)?v:[];}
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -14,23 +14,36 @@
   function favorites(){try{var x=JSON.parse(localStorage.getItem('gridironPulseFavoritesV1')||'{}');return {players:arr(x.players),teams:arr(x.teams)};}catch(e){return {players:[],teams:[]};}}
   function followed(r){return favorites().players.some(function(p){return String(p.athleteId||p.key)===String(r.athleteId);});}
   function follow(r){var f=favorites(),i=f.players.findIndex(function(p){return String(p.athleteId||p.key)===String(r.athleteId);});if(i>=0)f.players.splice(i,1);else f.players.push({key:String(r.athleteId),athleteId:String(r.athleteId),name:r.playerName,team:r.team,position:r.position});localStorage.setItem('gridironPulseFavoritesV1',JSON.stringify(f));renderPage();}
-  function find(p, selected){
-    if(!data||!p)return null;
+  function playerGame(p){
+    if(!p)return null;
     var id=String(p.athleteId||p.espnId||''),gid=p.gameId;
     if(!gid&&typeof root.allBoards==='function'){
       var matches=root.allBoards().filter(function(b){return arr(b.picks).some(function(q){return String(q.athleteId)===id&&tm(q.team)===tm(p.team);});});
       if(matches.length===1)gid=matches[0].gameId;
     }
-    return data.forecasts.find(function(r){return r.model===(selected||mode)&&r.athleteId===id&&r.gameId===String(gid)&&tm(r.team)===tm(p.team);})||null;
+    return {athleteId:id,gameId:String(gid),team:tm(p.team)};
+  }
+  function find(p, selected){
+    var key=playerGame(p);if(!data||!key)return null;
+    return data.forecasts.find(function(r){return r.model===(selected||mode)&&r.athleteId===key.athleteId&&r.gameId===key.gameId&&tm(r.team)===key.team;})||null;
+  }
+  function findUpcoming(p, selected, now){
+    var key=playerGame(p),picks=root.GPSavedPicks;
+    if(!data||!key||!picks||typeof picks.upcoming!=='function')return null;
+    // The homepage uses the same exact-matchup, capture and kickoff checks as
+    // its saved-card fallback. Historical lookups above intentionally remain available.
+    var rows=picks.upcoming(data,now==null?Date.now():now,selected||mode);
+    return rows.find(function(r){return r.athleteId===key.athleteId&&r.gameId===key.gameId&&tm(r.team)===key.team&&(!p.opponent||tm(r.opponent)===tm(p.opponent));})||null;
   }
   function strip(r){
     if(!r)return '<p class="gp-exact-note">No eligible saved forecast for this player/game in this view.</p>';
-    return '<div class="gp-exact" data-record-id="'+esc(r.id)+'"><small>Projected stats</small><div class="gp-exact-strip">'+Object.keys(r.predictions).map(function(k){return '<div><span class="gp-expected-label">Expected '+esc(labels[k]||k)+'</span><strong data-metric="'+esc(k)+'">'+fmt(r.predictions[k])+'</strong></div>';}).join('')+'</div>'+(root.GPPickReasons?root.GPPickReasons.details(r):'<small>'+esc(r.model==='workload-trial-1'?'Recent-usage estimate':'Standard estimate')+' - Saved '+esc(date(r.recordedAt))+'</small>')+'</div>';
+    var provenance='Saved pregame · '+(r.model==='workload-trial-1'?'Recent usage':'Standard')+' · '+date(r.recordedAt)+(r.modelFallback?' · Selected model unavailable':'');
+    return '<div class="gp-exact" data-record-id="'+esc(r.id)+'"><small>Projected stats</small><small class="gp-exact-provenance">'+esc(provenance)+'</small><div class="gp-exact-strip">'+Object.keys(r.predictions).map(function(k){return '<div><span class="gp-expected-label">Expected '+esc(labels[k]||k)+'</span><strong data-metric="'+esc(k)+'">'+fmt(r.predictions[k])+'</strong></div>';}).join('')+'</div>'+(root.GPPickReasons?root.GPPickReasons.details(r):'')+'</div>';
   }
   function bindHomepage(){
     if(typeof root.playerProjectionMarkup!=='function')return;
-    root.playerProjectionMarkup=function(p){var r=find(p);return (root.GPPickReasons?root.GPPickReasons.markup(r,p):'')+strip(r);};
-    root.spotlightPickedProjections=function(picks){var cards=arr(picks).slice(0,4).map(function(p){var r=find(p);return r?'<article class="gp-exact-spot"><b>'+nameLink(r)+'</b>'+(root.GPPickReasons?root.GPPickReasons.markup(r,p):'')+strip(r)+'</article>':'';}).join('');return cards?'<div class="spotlight-player-block"><strong>Players to watch</strong><div class="gp-exact-spot-grid">'+cards+'</div></div>':'';};
+    root.playerProjectionMarkup=function(p){var r=findUpcoming(p);return (root.GPPickReasons?root.GPPickReasons.markup(r,p):'')+strip(r);};
+    root.spotlightPickedProjections=function(picks){var cards=arr(picks).slice(0,4).map(function(p){var r=findUpcoming(p);return r?'<article class="gp-exact-spot"><b>'+nameLink(r)+'</b>'+(root.GPPickReasons?root.GPPickReasons.markup(r,p):'')+strip(r)+'</article>':'';}).join('');return cards?'<div class="spotlight-player-block"><strong>Players to watch</strong><div class="gp-exact-spot-grid">'+cards+'</div></div>':'';};
     var actions=document.querySelector('.hero-actions');
     if(actions&&!document.getElementById('gp-trial-switch')){
       var wrap=document.createElement('label');wrap.className='gp-exact-switch';wrap.innerHTML='<input type="checkbox" id="gp-trial-switch"> Use recent-usage estimates';actions.after(wrap);
@@ -38,7 +51,12 @@
     }
     repaint();
   }
-  function repaint(){if(typeof root.renderSpotlight==='function')root.renderSpotlight();if(typeof root.renderEdges==='function')root.renderEdges();}
+  function repaint(){
+    if(typeof root.renderSpotlight==='function')root.renderSpotlight();if(typeof root.renderEdges==='function')root.renderEdges();
+    clearTimeout(homepageExpiry);
+    var now=Date.now(),upcoming=arr(data&&data.forecasts).map(function(r){return Date.parse(r.kickoff);}).filter(function(t){return t>now&&t-now<=8*86400000;});
+    if(upcoming.length)homepageExpiry=setTimeout(repaint,Math.min.apply(null,upcoming)-now+50);
+  }
   function resultDetails(group, outcomes){
     return group.map(function(x){
       var o=outcomes[x.id];
@@ -89,7 +107,7 @@
     }catch(error){var status=document.getElementById('gp-trial-status');if(status)status.textContent='Trial data is temporarily unavailable. No forecasts have been fabricated.';}
     clearTimeout(timer);timer=setTimeout(load,300000);
   }
-  root.GPExactTracker={data:null,find:find,format:fmt,strip:strip};
+  root.GPExactTracker={data:null,find:find,findUpcoming:findUpcoming,format:fmt,strip:strip};
   function init(){
     try{if(localStorage.getItem('gpProjectionView')==='workload-trial-1')mode='workload-trial-1';}catch(e){}
     ['gp-position','gp-search','gp-favorites'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener(id==='gp-search'?'input':'change',renderPage);});

@@ -16,7 +16,8 @@
     var checked=at(mirror.fetchedAt),board=mirror.scoreboard;
     // A saved schedule can identify future matchups, but is never a live score.
     if(!Number.isFinite(checked)||checked>now+300000||now-checked>72*HOUR||!board||!board.season)return [];
-    var games=new Map(list(board.events).map(function(g){return [String(g.id),g];})),unique=new Map();
+    var eligible=root.GPHomepageFeed&&root.GPHomepageFeed.scheduleInfo?root.GPHomepageFeed.scheduleInfo(mirror,now).upcoming:list(board.events);
+    var games=new Map(eligible.map(function(g){return [String(g.id),g];})),unique=new Map();
     list(data.forecasts).forEach(function(r){
       var g=games.get(String(r.gameId)),c=g&&list(g.competitions)[0],s=g&&((g.status||{}).type||(c&&c.status||{}).type)||{};
       var kick=at(r.kickoff),captured=at(r.recordedAt),source=at(r.sourceGeneratedAt);
@@ -54,7 +55,9 @@
     var name=root.GPPlayerStats?root.GPPlayerStats.link(p,r.playerName):esc(r.playerName);
     var reason=root.GPPickReasons?root.GPPickReasons.markup(r):'';
     var details=root.GPPickReasons?root.GPPickReasons.details(r):'<p>Pregame estimate. Saved '+esc(when(r.recordedAt))+'</p>';
-    return '<article class="ds-pick" data-saved-record="'+esc(r.id)+'"><small>'+esc(r.team+' vs '+r.opponent+' / '+r.position)+'</small><h3>'+name+'</h3>'+reason+'<div class="ds-values">'+Object.keys(r.predictions).map(function(k){return '<div><span class="gp-expected-label">Expected '+esc(metrics[k])+'</span><strong data-saved-metric="'+esc(k)+'">'+esc(r.predictions[k].toLocaleString(undefined,{maximumFractionDigits:2}))+'</strong></div>';}).join('')+'</div>'+details+'</article>';
+    var modelName=r.model==='workload-trial-1'?'Recent usage':'Standard';
+    var provenance='<p class="ds-provenance">Saved pregame · '+modelName+' · '+esc(when(r.recordedAt))+(r.modelFallback?' · Selected model unavailable':'')+'</p>';
+    return '<article class="ds-pick" data-saved-record="'+esc(r.id)+'"><small>'+esc(r.team+' vs '+r.opponent+' / '+r.position)+'</small><h3>'+name+'</h3>'+provenance+reason+'<div class="ds-values">'+Object.keys(r.predictions).map(function(k){return '<div><span class="gp-expected-label">Expected '+esc(metrics[k])+'</span><strong data-saved-metric="'+esc(k)+'">'+esc(r.predictions[k].toLocaleString(undefined,{maximumFractionDigits:2}))+'</strong></div>';}).join('')+'</div>'+details+'</article>';
   }
   function host(id,before){var e=document.getElementById(id);if(!e&&before){e=document.createElement('section');e.id=id;e.className='ds-panel';e.hidden=true;before.before(e);}return e;}
   function paint(){
@@ -62,6 +65,7 @@
     var native=document.getElementById('spotlight-game'),edge=document.getElementById('edge-grid');
     var spot=host('gp-saved-spotlight',native),picks=host('gp-saved-picks',edge);
     var rows=select(saved,schedule,Date.now(),model());root.GPSavedPicks.visible=rows;
+    if(root.GPProjectionSafety)root.GPProjectionSafety.paint(root.state&&root.state.playerContext);
     var use=rows.length>0&&!native.querySelector('[data-record-id]');
     native.hidden=use;spot.hidden=!use;
     if(use){
@@ -101,7 +105,7 @@
     }
     load();
   }
-  root.GPSavedPicks={select:select,paint:paint,visible:[]};
+  root.GPSavedPicks={select:select,upcoming:function(data,now,selected){return select(data,schedule,now,selected);},paint:paint,visible:[]};
   if(typeof module!=='undefined'&&module.exports)module.exports=root.GPSavedPicks;
   if(root.document){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();}
 })(typeof window!=='undefined'?window:globalThis);

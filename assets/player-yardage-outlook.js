@@ -164,7 +164,8 @@
       '<p class="gp-yards-footnote">Verified regular-season appearances. Career history is available since 1999. '+
       'H2H shows the raw opponent average; the estimate below gives recent meetings more weight. '+
       'Through '+esc(source.season)+' Week '+esc(Number(source.through)%100||'—')+'.</p>';
-    var supporting='<div class="gp-yards-estimate-head"><h4>Experimental estimate</h4><span>'+esc(subheading[1])+'</span></div>';
+    var supporting='<div class="gp-yards-estimate-head"><h4>Experimental estimate</h4><span>'+esc(subheading[1])+'</span></div>'+
+      '<p class="gp-yards-footnote">This history model is a separate research estimate. It does not replace the saved pregame forecast on the homepage. Data updated '+esc(Number.isFinite(generated)?new Date(generated).toLocaleString():'time unavailable')+'.</p>';
     if(estimate){
       var low=chosen==='rushingYards'?estimate.low:Math.max(0,estimate.low);
       supporting+='<div class="gp-yards-range" aria-label="Experimental eighty percent prediction interval">'+
