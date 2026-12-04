@@ -2,7 +2,7 @@ name: Inspect homepage feed freshness
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, fix/forecast-consistency-audit]
     paths: ['.github/workflows/site-feed-audit.yml']
 permissions:
   contents: read
@@ -32,6 +32,8 @@ jobs:
               suffixes=re.findall(variable+r'\s*\+\s*[\"\']([^\"\']+)', page)
               for suffix in suffixes:
                   if any(x in suffix for x in ['snapshot','latest']): endpoints.append(base+suffix)
+          for variable, suffix in [('SEASON_URL', '/season-outlook'), ('HISTORY_URL', '/historical-outlook')]:
+              if variable in urls: endpoints.append(urls[variable]+suffix)
           endpoints.append('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard')
           report={}
           for url in sorted(set(endpoints)):
@@ -40,10 +42,12 @@ jobs:
                   with urllib.request.urlopen(req,timeout=30) as response:
                       data=json.load(response)
                   report[url]=data
-                  obj=data.get('snapshot') or data.get('data') or data
+                  obj=data.get('snapshot') or data.get('seasonOutlook') or data.get('historicalOutlook') or data.get('data') or data
                   print('FEED',url,'KEYS',list(data),'META',json.dumps({k:v for k,v in obj.items() if not isinstance(v,(list,dict))})[:6000],flush=True)
                   for key in ['season','week','meta','source','summary','warnings']:
                       if key in obj: print(key,json.dumps(obj[key])[:2400],flush=True)
+                  for team in obj.get('teams', [])[:2]:
+                      print('TEAM SAMPLE', json.dumps(team)[:18000], flush=True)
                   for key in ['games','events','results','playerEdge']:
                       rows=obj.get(key,[])
                       if not isinstance(rows,list): continue
