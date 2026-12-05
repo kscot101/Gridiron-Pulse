@@ -1,8 +1,8 @@
 {
-  "testedAt": "2026-12-04T19:17:59.945Z",
+  "testedAt": "2026-12-05T00:16:00.860Z",
   "version": "trial-verifier-20261204-consistency",
   "mode": "Independent upcoming eligibility, saved-data UI checks and live homepage diagnostics; isolated unavailable/stale fixtures tested separately",
-  "trialForecasts": 658,
+  "trialForecasts": 659,
   "baselineForecasts": 528,
   "noBackfill": true,
   "positionFilter": true,
@@ -14,36 +14,48 @@
   "homepage": {
     "feedStatus": {
       "available": true,
-      "analysisCurrent": false,
+      "analysisCurrent": true,
       "statusConflict": false,
-      "mode": "saved-schedule",
-      "gamesCheckedAt": "2026-12-04T17:22:25.312137+00:00",
-      "analysisGeneratedAt": "2026-12-04T17:27:14.819Z",
-      "modelRecordAsOf": "2026-12-04T17:27:14.819Z",
-      "scoreSource": "saved-upcoming-schedule",
-      "scheduleCurrent": false,
-      "liveScoresCurrent": false,
-      "savedSchedule": true
+      "mode": "agent",
+      "gamesCheckedAt": "2026-12-05T00:11:53.018Z",
+      "analysisGeneratedAt": "2026-12-05T00:11:53.018Z",
+      "modelRecordAsOf": "2026-12-05T00:11:53.018Z",
+      "scoreSource": "analysis-feed",
+      "scheduleCurrent": true,
+      "liveScoresCurrent": true,
+      "savedSchedule": false
     },
-    "gameCount": 13,
-    "forecastCount": 1186,
-    "statusText": "2026 Regular Season - Week 13 | Upcoming schedule saved Dec 4, 12:22 PM; live scores awaiting update | Matchup analysis awaiting update; last updated Dec 4, 12:27 PM"
+    "gameCount": 14,
+    "forecastCount": 1187,
+    "statusText": "2026 Regular Season · Week 13 | Game data checked Dec 4, 7:11 PM | Matchup analysis updated Dec 4, 7:11 PM"
   },
   "homepageModes": [
     {
       "model": "workload-trial-1",
-      "expected": [],
-      "actual": [],
-      "edgeCards": 0,
-      "analysisCurrent": false,
+      "expected": [
+        "401873098|3046779|workload-trial-1",
+        "401873098|4360423|workload-trial-1"
+      ],
+      "actual": [
+        "401873098|3046779|workload-trial-1",
+        "401873098|4360423|workload-trial-1"
+      ],
+      "edgeCards": 6,
+      "analysisCurrent": true,
       "values": true
     },
     {
       "model": "v2.1-tracked-1",
-      "expected": [],
-      "actual": [],
-      "edgeCards": 0,
-      "analysisCurrent": false,
+      "expected": [
+        "401873098|3046779|v2.1-tracked-1",
+        "401873098|4360423|v2.1-tracked-1"
+      ],
+      "actual": [
+        "401873098|3046779|v2.1-tracked-1",
+        "401873098|4360423|v2.1-tracked-1"
+      ],
+      "edgeCards": 6,
+      "analysisCurrent": true,
       "values": true
     }
   ],
