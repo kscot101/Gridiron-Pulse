@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-12-06T01:46:54.636Z",
+  "testedAt": "2026-12-06T03:59:07.531Z",
   "version": "trial-verifier-20261204-consistency",
   "mode": "Independent upcoming eligibility, saved-data UI checks and live homepage diagnostics; isolated unavailable/stale fixtures tested separately",
   "trialForecasts": 659,
@@ -14,36 +14,48 @@
   "homepage": {
     "feedStatus": {
       "available": true,
-      "analysisCurrent": false,
+      "analysisCurrent": true,
       "statusConflict": false,
-      "mode": "saved-schedule",
-      "gamesCheckedAt": "2026-12-05T22:48:12.721872+00:00",
-      "analysisGeneratedAt": "2026-12-05T22:53:03.032Z",
-      "modelRecordAsOf": "2026-12-05T22:53:03.032Z",
-      "scoreSource": "saved-upcoming-schedule",
-      "scheduleCurrent": false,
-      "liveScoresCurrent": false,
-      "savedSchedule": true
+      "mode": "agent",
+      "gamesCheckedAt": "2026-12-06T03:57:13.902Z",
+      "analysisGeneratedAt": "2026-12-06T03:57:13.902Z",
+      "modelRecordAsOf": "2026-12-06T03:57:13.902Z",
+      "scoreSource": "analysis-feed",
+      "scheduleCurrent": true,
+      "liveScoresCurrent": true,
+      "savedSchedule": false
     },
-    "gameCount": 13,
+    "gameCount": 14,
     "forecastCount": 1190,
-    "statusText": "2026 Regular Season - Week 13 | Upcoming schedule saved Dec 5, 5:48 PM; live scores awaiting update | Matchup analysis awaiting update; last updated Dec 5, 5:53 PM"
+    "statusText": "2026 Regular Season · Week 13 | Game data checked Dec 5, 10:57 PM | Matchup analysis updated Dec 5, 10:57 PM"
   },
   "homepageModes": [
     {
       "model": "workload-trial-1",
-      "expected": [],
-      "actual": [],
-      "edgeCards": 0,
-      "analysisCurrent": false,
+      "expected": [
+        "401873098|3046779|workload-trial-1",
+        "401873098|4360423|workload-trial-1"
+      ],
+      "actual": [
+        "401873098|3046779|workload-trial-1",
+        "401873098|4360423|workload-trial-1"
+      ],
+      "edgeCards": 6,
+      "analysisCurrent": true,
       "values": true
     },
     {
       "model": "v2.1-tracked-1",
-      "expected": [],
-      "actual": [],
-      "edgeCards": 0,
-      "analysisCurrent": false,
+      "expected": [
+        "401873098|3046779|v2.1-tracked-1",
+        "401873098|4360423|v2.1-tracked-1"
+      ],
+      "actual": [
+        "401873098|3046779|v2.1-tracked-1",
+        "401873098|4360423|v2.1-tracked-1"
+      ],
+      "edgeCards": 6,
+      "analysisCurrent": true,
       "values": true
     }
   ],
