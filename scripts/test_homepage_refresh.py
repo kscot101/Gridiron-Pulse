@@ -183,6 +183,59 @@ class HomepageRefreshTests(unittest.TestCase):
         value['sourceGeneratedAt'] = (self.now - timedelta(hours=4)).isoformat()
         self.assertFalse(self.valid(value))
 
+    def test_missing_source_timestamp_is_explicit_and_not_fabricated(self):
+        good = self.snapshot(sample_count=3)
+        del good['sourceGeneratedAt']
+        status, report, mirror = self.run_refresh([self.board, self.health, {'snapshot': good}])
+        self.assertEqual(status, 0)
+        self.assertEqual(report['sourceTimestampStatus'], 'missing')
+        self.assertIsNone(report['sourceGeneratedAt'])
+        self.assertNotIn('sourceGeneratedAt', mirror['snapshot'])
+        self.assertEqual(mirror['snapshot']['generatedAt'], good['generatedAt'])
+        self.assertIsNotNone(feed.parsed_time(report['validatedAt']))
+
+    def test_recovery_checks_both_mirror_and_scores_without_network(self):
+        fresh = self.snapshot(sample_count=3)
+        current = self.now.isoformat()
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            def write(snapshot=fresh, checked=current, scored=current, ok=True):
+                (root / 'homepage-feed-status.json').write_text(json.dumps({
+                    'ok': ok, 'checkedAt': checked, 'generatedAt': snapshot['generatedAt'],
+                }))
+                (root / 'homepage-snapshot.json').write_text(json.dumps({'ok': True, 'snapshot': snapshot}))
+                (root / 'homepage-scoreboard.json').write_text(json.dumps({'ok': True, 'fetchedAt': scored, 'scoreboard': self.board}))
+            old = (self.now - timedelta(minutes=46)).isoformat()
+            future = (self.now + timedelta(minutes=6)).isoformat()
+            with patch.object(feed, 'request_json', side_effect=AssertionError('network not allowed')):
+                self.assertTrue(feed.recovery_needed(root))
+                write()
+                self.assertFalse(feed.recovery_needed(root))
+                write(scored=old)
+                self.assertTrue(feed.recovery_needed(root))
+                write(checked=old)
+                self.assertTrue(feed.recovery_needed(root))
+                write(checked=future)
+                self.assertTrue(feed.recovery_needed(root))
+                write(ok=False)
+                self.assertTrue(feed.recovery_needed(root))
+                write(snapshot=self.snapshot(age_minutes=46))
+                self.assertTrue(feed.recovery_needed(root))
+                older_input = copy.deepcopy(fresh)
+                older_input['sourceGeneratedAt'] = old
+                write(snapshot=older_input)
+                self.assertTrue(feed.recovery_needed(root))
+                wrong = copy.deepcopy(fresh)
+                wrong['games'][0]['teams']['home']['id'] = 'wrong'
+                write(snapshot=wrong)
+                self.assertTrue(feed.recovery_needed(root))
+                no_input_time = copy.deepcopy(fresh)
+                del no_input_time['sourceGeneratedAt']
+                write(snapshot=no_input_time)
+                self.assertFalse(feed.recovery_needed(root))
+                (root / 'homepage-feed-status.json').write_text('invalid')
+                self.assertTrue(feed.recovery_needed(root))
+
     def test_future_game_cannot_be_marked_live(self):
         value = self.snapshot()
         value['games'][0]['status'] = {'state': 'in', 'completed': False}

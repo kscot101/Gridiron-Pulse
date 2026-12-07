@@ -96,3 +96,15 @@ test('reports escape source-controlled markup and state verification limits', ()
   assert.match(text, /Offline mode leaves every remote source unverified/);
   assert.match(text, /do not establish that the entire website is down/);
 });
+
+
+test('worker and published mirror freshness are assessed separately', () => {
+  const good = {generatedAt: iso(-60000), season: {year: 2026}, games: []};
+  assert.equal(assessed('homepage-feed', {snapshot: good}).fact.timestamps.generatedAt.status, 'fresh');
+  const old = {...good, generatedAt: iso(-4 * 3600000)};
+  const result = assessed('homepage-mirror', {snapshot: old});
+  assert.equal(result.fact.timestamps.generatedAt.status, 'stale');
+  assert.equal(result.fact.timestamps.sourceGeneratedAt.status, 'missing');
+  assert.equal(assessed('homepage-scoreboard', {ok: true, fetchedAt: iso(-60000), scoreboard: {events: [{}]}}).checks[0].status, 'pass');
+  assert.equal(assessed('homepage-refresh-status', {ok: true, checkedAt: iso(-4 * 3600000), workflowRun: '123'}).checks[0].status, 'warning');
+});

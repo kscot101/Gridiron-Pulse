@@ -2,7 +2,7 @@ name: Inspect homepage feed freshness
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'fix/homepage-freshness-20261207']
     paths: ['.github/workflows/site-feed-audit.yml', 'index.html', 'assets/homepage-feed.js', 'assets/homepage-score-source.js', 'assets/season-consistency.js', 'assets/projection-safety.js', 'assets/saved-picks.js', 'assets/projection-trial.js', 'scripts/test_native_projection_consistency.js', 'scripts/test_feed_consistency_review.js', 'scripts/test_season_consistency.js', 'scripts/test_homepage_refresh.py', 'scripts/test_homepage_publish.py', 'scripts/resolve_homepage_scoreboard_conflict.py', '.github/workflows/refresh-homepage-feed.yml', 'scripts/refresh_homepage_feed.py']
 permissions:
   contents: read
@@ -22,6 +22,7 @@ jobs:
           node scripts/test_native_projection_consistency.js
           python scripts/test_homepage_refresh.py
           python scripts/test_homepage_publish.py
+          node scripts/test_improvement_audit.cjs
       - name: Inspect homepage source and live feeds
         run: |
           python - <<'PY'

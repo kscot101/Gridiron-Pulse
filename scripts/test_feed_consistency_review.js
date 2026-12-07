@@ -199,3 +199,20 @@ test('unavailable feed renders an unknown game count rather than zero', () => {
   assert.notEqual(String(get('meta-games').textContent), '0');
   assert.match(String(get('meta-games').textContent), /—|unavailable|unknown/i);
 });
+
+
+test('missing input timestamp stays unknown; present timestamp stays tied to selected analysis', () => {
+  const recent = snapshot();
+  const known = snapshot({age: 60000});
+  delete recent.sourceGeneratedAt;
+  let result = Feed.composeSources([recent, known], mirror(), null, NOW);
+  assert.equal(result.feedStatus.analysisCurrent, true);
+  assert.equal(result.feedStatus.analysisGeneratedAt, recent.generatedAt);
+  assert.equal(result.feedStatus.analysisSourceGeneratedAt, null);
+  result = Feed.composeSources([known], mirror(), null, NOW);
+  assert.equal(result.feedStatus.analysisSourceGeneratedAt, known.sourceGeneratedAt);
+  known.sourceGeneratedAt = iso(NOW - 4 * HOUR);
+  result = Feed.composeSources([known], mirror(), null, NOW);
+  assert.equal(result.feedStatus.analysisCurrent, false);
+  assert.equal(result.feedStatus.analysisSourceGeneratedAt, known.sourceGeneratedAt);
+});

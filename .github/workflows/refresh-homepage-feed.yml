@@ -3,6 +3,12 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '11,41 * * * *'
+  # Independent scheduled workflows provide extra opportunities when the normal
+  # GitHub schedule is delayed. Never trigger from the downstream projection trial.
+  workflow_run:
+    workflows: ['Refresh v2.1 production projections', 'Refresh Player Game Logs', 'Gridiron improvement bot']
+    types: [completed]
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -20,6 +26,12 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
+    if: >-
+      ${{ github.event_name != 'workflow_run' ||
+          (github.event.workflow_run.conclusion == 'success' &&
+           github.event.workflow_run.head_repository.full_name == github.repository &&
+           github.event.workflow_run.head_branch == 'main' &&
+           github.event.workflow_run.event == 'schedule') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -27,17 +39,29 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+      - name: Check whether a fallback refresh is needed
+        id: recovery
+        env:
+          TRIGGER_EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$TRIGGER_EVENT" = workflow_run ]; then
+            python scripts/refresh_homepage_feed.py --needs-recovery | tee -a "$GITHUB_OUTPUT"
+          else
+            echo "refresh=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Update current and previous-week public scores
+        if: steps.recovery.outputs.refresh == 'true'
         run: python scripts/refresh_homepage_scores.py
       - name: Regenerate and validate the current analysis slate
+        if: steps.recovery.outputs.refresh == 'true'
         env:
           GRIDIRON_AGENT_RUN_KEY: ${{ secrets.GRIDIRON_AGENT_RUN_KEY }}
         run: python scripts/refresh_homepage_feed.py
       - name: Preserve verified Power Pulse independently of live feed age
-        if: always()
+        if: always() && steps.recovery.outputs.refresh == 'true'
         run: python scripts/save_power_pulse.py --fetch-units
       - name: Publish validated scores, mirror and diagnostic status
-        if: always()
+        if: always() && steps.recovery.outputs.refresh == 'true'
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
@@ -56,12 +80,12 @@ jobs:
           done
           exit 1
       - name: Request Pages build
-        if: always()
+        if: always() && steps.recovery.outputs.refresh == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST repos/${{ github.repository }}/pages/builds --silent
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.recovery.outputs.refresh == 'true'
         with:
           name: homepage-refresh-status
           retention-days: 14
