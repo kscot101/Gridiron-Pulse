@@ -21,6 +21,16 @@ Keep verified evidence, hypotheses and next steps distinct:
   should agree across pages.
 - No browser rendering or visitor research was performed by this review.
 
+## Evidence discipline
+
+State the exact audit totals for passed checks, warnings, failures and unverified checks, using the supplied counts.
+
+A stale response establishes a freshness finding. It does not prove that a particular script, scheduled job or publication step failed. Label possible causes as hypotheses unless supplied execution evidence establishes the cause. Recommend the next diagnostic check while keeping the confirmed finding prominent.
+
+Read validation conditions literally. If `sourceGeneratedAt` is validated only when present, do not describe its presence as mandatory. Distinguish the audit's missing-metadata warning from the script's acceptance rules. Do not transfer a freshness threshold from one file to another endpoint unless the supplied evidence links them.
+
+Timestamps establish when a snapshot was generated. Workload or performance changes require comparisons of actual, verified metric values across defined time windows. Do not infer those changes from timestamp differences alone.
+
 Respect the focus: consistency, analytics, usability or balanced. For balanced,
 prioritize a confirmed reliability issue, then the best small user-facing improvement.
 Preserve the owner's current wide combined player chart and transparent unnumbered
