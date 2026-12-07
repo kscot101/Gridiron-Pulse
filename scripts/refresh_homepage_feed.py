@@ -22,6 +22,7 @@ MAX_REFRESH_PASSES = 5
 KV_SETTLE_SECONDS = 65
 REQUEST_TIMEOUT_SECONDS = 100
 REFRESH_BUDGET_SECONDS = 10 * 60
+RECOVERY_AGE_SECONDS = 45 * 60
 
 
 def now_iso():
@@ -207,7 +208,10 @@ def publish_validated(snapshot, report, target):
     published = dict(snapshot, analysisInputStatus=coverage)
     archive_results(published)
     save_json('homepage-snapshot.json', {'ok': True, 'snapshot': published})
-    report.update(ok=True, generatedAt=published['generatedAt'], season=published['season'],
+    report.update(ok=True, generatedAt=published['generatedAt'],
+                  validatedAt=now_iso(), sourceGeneratedAt=published.get('sourceGeneratedAt'),
+                  sourceTimestampStatus='reported' if published.get('sourceGeneratedAt') is not None else 'missing',
+                  season=published['season'],
                   gameCount=len(published['games']), resultCount=len(published.get('results', [])),
                   analysisInputs=coverage, sampleSignals=sample_signals(published),
                   warnings=published.get('warnings', []), historyWarmupComplete=coverage['historyReady'])
@@ -216,6 +220,32 @@ def publish_validated(snapshot, report, target):
     else:
         report.pop('analysisWarning', None)
     return published
+
+
+def recovery_needed(folder=None):
+    """Read published checkpoints only; no API calls or secret access."""
+    folder = Path(folder) if folder is not None else DATA
+    try:
+        status = json.loads((folder / 'homepage-feed-status.json').read_text())
+        wrapper = json.loads((folder / 'homepage-snapshot.json').read_text())
+        scores = json.loads((folder / 'homepage-scoreboard.json').read_text())
+        if any(item.get('ok') is not True for item in (status, wrapper, scores)):
+            return True
+        snapshot = wrapper['snapshot']
+        board = scores['scoreboard']
+        season = board['season']
+        week = board['week']['number']
+        ids = {str(event['id']) for event in board['events']}
+        stamps = [status['checkedAt'], snapshot['generatedAt'], scores['fetchedAt']]
+        if snapshot.get('sourceGeneratedAt') is not None:
+            stamps.append(snapshot['sourceGeneratedAt'])
+        if status.get('generatedAt') != snapshot['generatedAt']:
+            return True
+        if any(not -300 <= age_seconds(stamp) <= RECOVERY_AGE_SECONDS for stamp in stamps):
+            return True
+        return not check(snapshot, season, week, ids, board)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return True
 
 
 def main():
@@ -291,4 +321,7 @@ def main():
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    if sys.argv[1:] == ['--needs-recovery']:
+        print('refresh=' + str(recovery_needed()).lower())
+    else:
+        sys.exit(main())

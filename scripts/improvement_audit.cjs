@@ -12,6 +12,9 @@ const ENDPOINTS = Object.freeze([
   ['players-page', SITE + 'projections-2026.html', 'page'],
   ['homepage-feed', 'https://grid-pulse-agent.kadescott97.workers.dev/latest', 'homepage'],
   ['homepage-health', 'https://grid-pulse-agent.kadescott97.workers.dev/health', 'health'],
+  ['homepage-mirror', SITE + 'data/homepage-snapshot.json', 'homepage'],
+  ['homepage-scoreboard', SITE + 'data/homepage-scoreboard.json', 'scoreboard'],
+  ['homepage-refresh-status', SITE + 'data/homepage-feed-status.json', 'refresh-status'],
   ['season-health', 'https://gridiron-pulse-season.kadescott97.workers.dev/health', 'health'],
   ['season', 'https://gridiron-pulse-season.kadescott97.workers.dev/season-outlook', 'season'],
   ['history-health', 'https://gridiron-pulse-history.kadescott97.workers.dev/health', 'health'],
@@ -90,10 +93,31 @@ function assessEndpoint(result, now) {
   try { ({data, unavailable} = unwrap(payload, result.kind)); }
   catch (error) { return {fact, checks: [check(result.id, 'fail', error.message)]}; }
   fact.version = typeof data.version === 'string' ? short(data.version, 80) : null;
-  if (unavailable) return {fact, checks: [check(result.id, 'warning', 'The source explicitly reports unavailable data.')], data: null};
+  // A failed refresh is still a useful dated execution report. Keep its check
+  // time and run identity instead of treating it as an absent forecast payload.
+  if (unavailable && result.kind !== 'refresh-status') return {fact, checks: [check(result.id, 'warning', 'The source explicitly reports unavailable data.')], data: null};
   if (result.kind === 'health') {
     const status = data.ok !== true ? 'fail' : data.bindings?.kv === false ? 'warning' : 'pass';
     return {fact, checks: [check(result.id, status, status === 'pass' ? 'Worker health response reports ok; forecast validity is checked separately.' : 'Worker health did not confirm required readiness/storage.')]};
+  }
+  if (result.kind === 'scoreboard' || result.kind === 'refresh-status') {
+    const key = result.kind === 'scoreboard' ? 'fetchedAt' : 'checkedAt';
+    const timestamp = stamp(data[key], now, 90 * 60000);
+    fact.timestamps = {[key]: timestamp};
+    const status = timestamp.status === 'fresh' ? 'pass' : timestamp.status === 'stale' ? 'warning' : 'fail';
+    const checks = [check(result.id + ':' + key, status, key + ': ' + timestamp.status + (timestamp.ageSeconds == null ? '' : ' (' + timestamp.ageSeconds + ' seconds old).'))];
+    if (result.kind === 'scoreboard') {
+      const events = data.scoreboard?.events;
+      checks.push(check(result.id + ':events', Array.isArray(events) && events.length ? 'pass' : 'fail', Array.isArray(events) && events.length ? events.length + ' published game rows; individual score accuracy is not tested here.' : 'Published game rows missing.'));
+    } else {
+      fact.workflowRun = /^\d+$/.test(String(data.workflowRun || '')) ? String(data.workflowRun) : null;
+      fact.reportedOk = typeof data.ok === 'boolean' ? data.ok : null;
+      fact.historyWarmupComplete = typeof data.historyWarmupComplete === 'boolean' ? data.historyWarmupComplete : null;
+      fact.sourceTimestampStatus = data.sourceTimestampStatus === 'reported' ? 'reported' : data.sourceTimestampStatus === 'missing' ? 'missing' : null;
+      const confirmed = data.ok === true && !unavailable;
+      checks.push(check(result.id + ':ok', confirmed ? 'pass' : 'warning', confirmed ? 'Published status reports a validated refresh; see mirror age separately.' : 'Published refresh status did not confirm success; see the reported check time and published mirror separately.'));
+    }
+    return {fact, checks, data};
   }
   const checks = [], maxAge = result.kind === 'homepage' ? 90 * 60000 : C.MAX_AGE;
   fact.timestamps = {generatedAt: stamp(data.generatedAt, now, maxAge), sourceGeneratedAt: stamp(data.sourceGeneratedAt, now, maxAge)};

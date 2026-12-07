@@ -39,6 +39,7 @@
     result.results=api.mergeResults(candidates,list(archive&&archive.results));
     result.modelPerformance=candidates[0]&&candidates[0].modelPerformance||null;
     result.feedStatus.analysisGeneratedAt=valid?valid.generatedAt:candidates[0]&&candidates[0].generatedAt||null;
+    result.feedStatus.analysisSourceGeneratedAt=api.reportedSourceTime(valid||candidates[0]);
     result.feedStatus.modelRecordAsOf=candidates[0]&&candidates[0].generatedAt||null;
     if(!useAnalysis&&!info.fresh){
       result.playerEdge=[];

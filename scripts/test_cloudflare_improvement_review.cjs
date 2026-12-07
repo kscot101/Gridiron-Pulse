@@ -5,6 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const {test} = require('node:test');
 const A = require('./cloudflare_improvement_review.cjs');
+const {ENDPOINTS} = require('./improvement_audit.cjs');
 const NOW = Date.parse('2026-12-07T15:00:00Z'), SHA = 'a'.repeat(40);
 const ENV = {CLOUDFLARE_ACCOUNT_ID: 'b'.repeat(32), CLOUDFLARE_AI_API_TOKEN: 'secret-test-token_' + 'c'.repeat(24), CLOUDFLARE_WORKERS_PLAN: 'free'};
 function fixture() {
@@ -121,6 +122,37 @@ test('reference notes keep checked date and cannot pretend live research occurre
     const result = A.buildMessages({...f, now: NOW, env: ENV});
     assert.equal(result.referenceCount, 1); assert.match(result.messages[1].content, /not fetched during this run/);
     assert.match(result.messages[1].content, /2026-12-07/);
+  } finally { f.clean(); }
+});
+test('all approved sources and distinct freshness clocks survive bounded review preparation', () => {
+  const f = fixture();
+  try {
+    const retrievedAt = new Date(NOW).toISOString(), old = new Date(NOW - 4 * 3600000).toISOString();
+    f.audit.network = ENDPOINTS.map(spec => ({...spec, fetchedAt: retrievedAt, status: 'ok', validationStatus: 'warning',
+      timestamps: spec.id === 'homepage-scoreboard' ? {fetchedAt: {value: old, status: 'stale', ageSeconds: 14400}} :
+        spec.id === 'homepage-refresh-status' ? {checkedAt: {value: old, status: 'stale', ageSeconds: 14400}} :
+        {generatedAt: {value: old, status: 'stale', ageSeconds: 14400}, sourceGeneratedAt: {value: null, status: 'missing', ageSeconds: null}},
+      ...(spec.id === 'homepage-refresh-status' ? {workflowRun: '456', reportedOk: false, historyWarmupComplete: false, sourceTimestampStatus: 'missing'} : {})})).reverse();
+    // Unrecognized rows and duplicates cannot displace approved forecast feeds.
+    f.audit.network.unshift(...Array.from({length: 20}, (_, i) => ({id: 'unknown-' + i, url: 'https://example.com/', status: 'ok'})), {...f.audit.network[0]});
+    fs.writeFileSync(path.join(f.reportDir, 'audit-report.json'), JSON.stringify(f.audit));
+    const result = A.buildMessages({...f, now: NOW, env: ENV});
+    const audit = JSON.parse(result.messages[1].content).audit;
+    assert.deepEqual(audit.publicEvidence.map(item => item.id), ENDPOINTS.map(item => item.id));
+    assert.equal(audit.publicEvidenceOmitted, 21);
+    const scoreboard = audit.publicEvidence.find(item => item.id === 'homepage-scoreboard');
+    assert.equal(scoreboard.retrievedAt, retrievedAt);
+    assert.deepEqual(scoreboard.timestamps.fetchedAt, {value: old, status: 'stale', ageSeconds: 14400});
+    const refresh = audit.publicEvidence.find(item => item.id === 'homepage-refresh-status');
+    assert.equal(refresh.timestamps.checkedAt.value, old);
+    assert.equal(refresh.reportedOk, false);
+    assert.equal(refresh.workflowRun, '456');
+    assert.equal(refresh.historyWarmupComplete, false);
+    assert.equal(refresh.sourceTimestampStatus, 'missing');
+    assert.equal(audit.publicEvidence.find(item => item.id === 'season').timestamps.sourceGeneratedAt.status, 'missing');
+    assert.equal(audit.publicEvidence.find(item => item.id === 'history').timestamps.generatedAt.status, 'stale');
+    assert.ok(result.inputBytes <= A.MAX_INPUT_BYTES);
+    assert.match(audit.scope, /not when its underlying data changed/);
   } finally { f.clean(); }
 });
 test('oversized instructions cannot bypass the bounded input budget', async () => {

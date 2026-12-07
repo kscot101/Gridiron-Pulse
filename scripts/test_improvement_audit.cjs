@@ -96,3 +96,31 @@ test('reports escape source-controlled markup and state verification limits', ()
   assert.match(text, /Offline mode leaves every remote source unverified/);
   assert.match(text, /do not establish that the entire website is down/);
 });
+
+
+test('worker and published mirror freshness are assessed separately', () => {
+  const good = {generatedAt: iso(-60000), season: {year: 2026}, games: []};
+  assert.equal(assessed('homepage-feed', {snapshot: good}).fact.timestamps.generatedAt.status, 'fresh');
+  const old = {...good, generatedAt: iso(-4 * 3600000)};
+  const result = assessed('homepage-mirror', {snapshot: old});
+  assert.equal(result.fact.timestamps.generatedAt.status, 'stale');
+  assert.equal(result.fact.timestamps.sourceGeneratedAt.status, 'missing');
+  assert.equal(assessed('homepage-scoreboard', {ok: true, fetchedAt: iso(-60000), scoreboard: {events: [{}]}}).checks[0].status, 'pass');
+  assert.equal(assessed('homepage-refresh-status', {ok: true, checkedAt: iso(-4 * 3600000), workflowRun: '123'}).checks[0].status, 'warning');
+});
+
+test('failed refresh reports retain execution timing without claiming a successful refresh', () => {
+  const result = assessed('homepage-refresh-status', {ok: false, checkedAt: iso(-4 * 3600000), workflowRun: '456', historyWarmupComplete: false, sourceTimestampStatus: 'missing'});
+  assert.equal(result.fact.timestamps.checkedAt.status, 'stale');
+  assert.equal(result.fact.workflowRun, '456');
+  assert.equal(result.fact.reportedOk, false);
+  assert.equal(result.fact.historyWarmupComplete, false);
+  assert.equal(result.fact.sourceTimestampStatus, 'missing');
+  assert.equal(result.checks.find(item => item.id.endsWith(':ok')).status, 'warning');
+  assert.equal(A.summarize(result.checks).status, 'warning');
+  const malformed = assessed('homepage-refresh-status', {ok: false, checkedAt: 'not-a-date', workflowRun: 'bad'});
+  assert.equal(malformed.fact.workflowRun, null);
+  assert.equal(A.summarize(malformed.checks).status, 'fail');
+  const unavailable = assessed('homepage-refresh-status', {ok: true, available: false, checkedAt: iso(-60000)});
+  assert.equal(unavailable.checks.find(item => item.id.endsWith(':ok')).status, 'warning');
+});
