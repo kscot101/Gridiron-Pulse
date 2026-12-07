@@ -30,8 +30,9 @@ These are candidates, not completed features or proven predictive improvements.
    easy on desktop and phones.
 5. Evaluate frozen pregame forecasts against outcomes without revising old picks.
 
-Before recommending a task, inspect whether it is already implemented or appears
-in this backlog. Recommend one next action and describe the evidence needed to
+Before recommending a task, use the supplied excerpts to check whether it is already
+implemented or appears in this backlog. When context is incomplete, say so.
+Recommend one next action and describe the evidence needed to
 mark it complete. A repeated unresolved finding can remain the highest priority;
 do not invent a new issue just to produce a different report.
 
@@ -51,8 +52,10 @@ describe a feature as descriptive or experimental. Preserve original forecasts.
 
 ## First version's scope
 
-The installed bot collects public evidence and performs optional read-only AI
-research. Its reports are stored with GitHub Actions runs. It cannot edit the site,
+The installed bot collects public evidence and optionally asks a Cloudflare-hosted
+model to review a bounded evidence packet. Dated source notes are curated, not
+live web research. The model has no browsing, shell or file-access tools.
+Its reports are stored with GitHub Actions runs. It cannot edit the site,
 open or merge a pull request, change models, deploy Workers or change account settings.
 
 Automated checks establish only what they test. The small default audit does not

@@ -4,28 +4,30 @@ name: Gridiron improvement bot
   workflow_dispatch:
     inputs:
       mode:
-        description: "Check site uses no AI. AI review also uses your OpenAI API account."
+        description: "Check site uses no AI. AI review uses Cloudflare Workers Free after setup."
         required: true
         default: check-site
         type: choice
         options: [check-site, ai-review]
       focus:
-        description: "What should an optional AI review concentrate on?"
+        description: "What should the optional AI review concentrate on?"
         required: true
         default: balanced
         type: choice
         options: [balanced, consistency, analytics, usability]
   schedule:
     # 8:17 AM Eastern in winter; 9:17 AM Eastern in summer.
-    # Scheduled AI remains off until GRIDIRON_AI_REVIEW is set to true.
+    # AI also requires GRIDIRON_AI_REVIEW=true and confirmed Free-plan setup.
     - cron: "17 13 * * *"
   push:
-    branches: [main, setup/gridiron-improvement-bot-20261207]
+    branches: [main, setup/gridiron-improvement-bot-20261207, setup/cloudflare-improvement-bot-20261207]
     paths:
       - .github/workflows/gridiron-improvement-bot.yml
       - .github/gridiron-improver/**
       - scripts/improvement_audit.cjs
       - scripts/test_improvement_audit.cjs
+      - scripts/cloudflare_improvement_review.cjs
+      - scripts/test_cloudflare_improvement_review.cjs
       - docs/gridiron-improvement-bot.md
 
 permissions:
@@ -41,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     outputs:
-      ai_enabled: ${{ steps.settings.outputs.ai_enabled }}
+      ai_requested: ${{ steps.settings.outputs.ai_requested }}
       has_report: ${{ steps.report_ready.outputs.has_report }}
     steps:
       - uses: actions/checkout@v4
@@ -59,7 +61,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           REQUESTED_MODE: ${{ inputs.mode || 'check-site' }}
           SCHEDULED_AI: ${{ vars.GRIDIRON_AI_REVIEW }}
-          HAS_API_KEY: ${{ secrets.OPENAI_API_KEY != '' }}
+          CURRENT_REF: ${{ github.ref }}
         run: |
           python - <<'PY'
           import os
@@ -67,21 +69,22 @@ jobs:
               (os.environ["EVENT_NAME"] == "workflow_dispatch" and os.environ["REQUESTED_MODE"] == "ai-review")
               or (os.environ["EVENT_NAME"] == "schedule" and os.environ["SCHEDULED_AI"] == "true")
           )
-          ready = requested and os.environ["HAS_API_KEY"] == "true"
+          selected = requested and os.environ["CURRENT_REF"] == "refs/heads/main"
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
-              out.write(f"ai_enabled={str(ready).lower()}\n")
+              out.write(f"ai_requested={str(selected).lower()}\n")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
               out.write("# Gridiron improvement bot\n\n")
-              if requested and not ready:
-                  out.write("**AI review was not started:** add the OPENAI_API_KEY repository secret, then choose **AI review** again. The checks below do not use AI.\n\n")
-                  print("::warning::AI review requested, but OPENAI_API_KEY is missing. The free site checks will still run.")
-              elif ready:
-                  out.write("Site checks run first. An optional read-only AI review follows and uses your OpenAI API account.\n\n")
+              if selected:
+                  out.write("Site checks run first. Cloudflare AI review then checks its token, account ID and your Workers Free confirmation before making one bounded request.\n\n")
+              elif requested:
+                  out.write("**AI review was not started:** select the main branch. Setup branches run checks without inference.\n\n")
               else:
-                  out.write("**Check site mode:** this run does not call an AI model or change the website.\n\n")
+                  out.write("**Check site mode:** this run makes no AI inference request and does not change the website.\n\n")
           PY
-      - name: Check the report collector
-        run: node scripts/test_improvement_audit.cjs
+      - name: Check the collectors and Cloudflare cost controls
+        run: |
+          node scripts/test_improvement_audit.cjs
+          node scripts/test_cloudflare_improvement_review.cjs
       - name: Collect current evidence and run existing checks
         id: audit
         run: node scripts/improvement_audit.cjs --output-dir improvement-report
@@ -104,83 +107,39 @@ jobs:
           if-no-files-found: error
 
   ai_review:
-    name: Optional AI review
+    name: Cloudflare AI review
     needs: evidence
     if: >-
-      ${{ always() && !cancelled() && needs.evidence.outputs.ai_enabled == 'true'
+      ${{ always() && !cancelled() && github.ref == 'refs/heads/main'
+          && needs.evidence.outputs.ai_requested == 'true'
           && needs.evidence.outputs.has_report == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
-    outputs:
-      report: ${{ steps.codex.outputs.final-message }}
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - uses: actions/download-artifact@v4
         with:
           name: gridiron-site-check
           path: improvement-report
-      - name: Record the requested focus
+      - name: Generate one bounded review
         env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_AI_API_TOKEN: ${{ secrets.CLOUDFLARE_AI_API_TOKEN }}
+          CLOUDFLARE_WORKERS_PLAN: ${{ vars.CLOUDFLARE_WORKERS_PLAN }}
           REVIEW_FOCUS: ${{ inputs.focus || 'balanced' }}
-        run: |
-          python - <<'PY'
-          import os
-          from pathlib import Path
-          focus = os.environ["REVIEW_FOCUS"]
-          if focus not in {"balanced", "consistency", "analytics", "usability"}:
-              raise SystemExit("Unknown review focus")
-          Path("improvement-report/focus.txt").write_text(focus + "\n")
-          PY
-      # Keep Codex last in this job. Render its result on a fresh runner below.
-      - name: Review evidence and suggest the next improvement
-        id: codex
-        uses: openai/codex-action@306c6a196a99dcc6582530c396a19d2672d5e9ec # v1.14
-        with:
-          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
-          permission-profile: ":read-only"
-          safety-strategy: drop-sudo
-          prompt-file: .github/gridiron-improver/review.md
-          model: ${{ vars.GRIDIRON_AI_MODEL }}
-          effort: medium
-          codex-args: '["--search"]'
-
-  publish_review:
-    name: Show the AI report
-    needs: ai_review
-    if: ${{ always() && !cancelled() && needs.ai_review.result != 'skipped' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    steps:
-      - name: Put the result in this workflow summary
-        env:
-          AI_REVIEW: ${{ needs.ai_review.outputs.report }}
-          AI_RESULT: ${{ needs.ai_review.result }}
-        run: |
-          python - <<'PY'
-          import os
-          from pathlib import Path
-          report = os.environ.get("AI_REVIEW", "").strip()
-          if os.environ["AI_RESULT"] != "success" or not report:
-              message = (
-                  "# AI review did not complete\n\n"
-                  "The site-check report is still available in **Check site without AI**. "
-                  "Open **Optional AI review** to see the error. Check the API key, available "
-                  "API balance, and model access before trying again.\n"
-              )
-              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
-                  out.write(message)
-              raise SystemExit(1)
-          report = "# Gridiron Pulse AI review\n\n" + report[:45000] + "\n"
-          Path("ai-review.md").write_text(report)
-          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
-              out.write(report)
-          PY
-      - name: Save the AI report
+        run: node scripts/cloudflare_improvement_review.cjs --focus "$REVIEW_FOCUS" --report-dir improvement-report
+      - name: Save the review or setup status
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: gridiron-ai-review
-          path: ai-review.md
+          path: |
+            improvement-report/ai-review.md
+            improvement-report/ai-review-status.json
           retention-days: 30
           if-no-files-found: error
