@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-12-07T02:56:59.429Z",
+  "testedAt": "2026-12-07T06:07:06.502Z",
   "version": "trial-verifier-20261204-consistency",
   "mode": "Independent upcoming eligibility, saved-data UI checks and live homepage diagnostics; isolated unavailable/stale fixtures tested separately",
   "trialForecasts": 659,
@@ -14,36 +14,36 @@
   "homepage": {
     "feedStatus": {
       "available": true,
-      "analysisCurrent": true,
+      "analysisCurrent": false,
       "statusConflict": false,
-      "mode": "agent",
-      "gamesCheckedAt": "2026-12-07T02:53:27.017Z",
+      "mode": "saved-schedule",
+      "gamesCheckedAt": "2026-12-07T02:51:04.558318+00:00",
       "analysisGeneratedAt": "2026-12-07T02:53:27.017Z",
       "modelRecordAsOf": "2026-12-07T02:53:27.017Z",
-      "scoreSource": "analysis-feed",
-      "scheduleCurrent": true,
-      "liveScoresCurrent": true,
-      "savedSchedule": false
+      "scoreSource": "saved-upcoming-schedule",
+      "scheduleCurrent": false,
+      "liveScoresCurrent": false,
+      "savedSchedule": true
     },
-    "gameCount": 14,
+    "gameCount": 1,
     "forecastCount": 1190,
-    "statusText": "2026 Regular Season · Week 13 | Game data checked Dec 6, 9:53 PM | Matchup analysis updated Dec 6, 9:53 PM"
+    "statusText": "2026 Regular Season - Week 13 | Upcoming schedule saved Dec 6, 9:51 PM; live scores awaiting update | Matchup analysis awaiting update; last updated Dec 6, 9:53 PM"
   },
   "homepageModes": [
     {
       "model": "workload-trial-1",
       "expected": [],
       "actual": [],
-      "edgeCards": 6,
-      "analysisCurrent": true,
+      "edgeCards": 0,
+      "analysisCurrent": false,
       "values": true
     },
     {
       "model": "v2.1-tracked-1",
       "expected": [],
       "actual": [],
-      "edgeCards": 6,
-      "analysisCurrent": true,
+      "edgeCards": 0,
+      "analysisCurrent": false,
       "values": true
     }
   ],
