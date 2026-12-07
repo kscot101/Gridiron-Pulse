@@ -3,6 +3,7 @@
 // One bounded inference. This script never executes model output or edits the site.
 const fs = require('node:fs');
 const path = require('node:path');
+const {ENDPOINTS} = require('./improvement_audit.cjs');
 const ROOT = path.resolve(__dirname, '..');
 const MODEL = '@cf/google/gemma-4-26b-a4b-it';
 const MAX_INPUT_BYTES = 20000, MAX_COMPLETION_TOKENS = 2000, MAX_RESPONSE_BYTES = 256 * 1024;
@@ -60,18 +61,30 @@ function compactAudit(audit, now, expectedCommit) {
   if (audit.summary.status !== expectedStatus || Object.keys(counts).some(key => audit.summary.counts?.[key] !== counts[key])) throw new Error('invalid_audit');
   const rank = {fail: 0, warning: 1, unverified: 2, pass: 3};
   const issues = audit.checks.filter(item => item.status !== 'pass').sort((a, b) => rank[a.status] - rank[b.status]);
+  // Retain each approved source once, regardless of report order. A positional
+  // slice silently lost season/history evidence when homepage sources expanded.
+  const evidence = ENDPOINTS.map(spec => audit.network.find(item => object(item) && item.id === spec.id && item.url === spec.url)).filter(Boolean);
   return {
     generatedAt: audit.generatedAt, sourceCommit: audit.sourceCommit, mode: audit.mode,
     summary: {status: expectedStatus, counts},
     findings: issues.slice(0, 12).map(item => ({id: clip(item.id, 100), status: item.status, detail: clip(item.detail, 240)})),
     findingsOmitted: Math.max(0, issues.length - 12),
-    publicEvidence: audit.network.slice(0, 8).map(item => ({
-      id: clip(item.id, 60), url: safeUrl(item.url), fetchedAt: clip(item.fetchedAt, 40),
+    publicEvidence: evidence.map(item => ({
+      id: clip(item.id, 60), url: safeUrl(item.url), retrievedAt: clip(item.fetchedAt, 40),
       transport: clip(item.status, 30), validation: clip(item.validationStatus, 30),
-      generatedAt: clip(item.timestamps?.generatedAt?.value, 40),
-      sourceGeneratedAt: clip(item.timestamps?.sourceGeneratedAt?.value, 40),
+      timestamps: Object.fromEntries(['generatedAt', 'sourceGeneratedAt', 'fetchedAt', 'checkedAt'].filter(key => object(item.timestamps?.[key])).map(key => {
+        const stamp = item.timestamps[key];
+        return [key, {value: clip(stamp.value, 40) || null, status: clip(stamp.status, 15), ageSeconds: Number.isSafeInteger(stamp.ageSeconds) ? stamp.ageSeconds : null}];
+      })),
+      ...(item.id === 'homepage-refresh-status' ? {
+        workflowRun: /^\d{1,20}$/.test(String(item.workflowRun || '')) ? String(item.workflowRun) : null,
+        reportedOk: typeof item.reportedOk === 'boolean' ? item.reportedOk : null,
+        historyWarmupComplete: typeof item.historyWarmupComplete === 'boolean' ? item.historyWarmupComplete : null,
+        sourceTimestampStatus: ['reported', 'missing'].includes(item.sourceTimestampStatus) ? item.sourceTimestampStatus : null,
+      } : {}),
     })),
-    scope: 'Supplied repository checks and public response evidence only. No browser, screenshots, visitor study, live web research, or forecast accuracy evaluation.',
+    publicEvidenceOmitted: audit.network.length - evidence.length,
+    scope: 'Supplied repository checks and public response evidence only. retrievedAt is when the audit requested a source, not when its underlying data changed. No browser, screenshots, visitor study, live web research, or forecast accuracy evaluation.',
   };
 }
 function safeUrl(value) {

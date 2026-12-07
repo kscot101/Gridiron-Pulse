@@ -23,6 +23,7 @@ jobs:
           python scripts/test_homepage_refresh.py
           python scripts/test_homepage_publish.py
           node scripts/test_improvement_audit.cjs
+          node scripts/test_cloudflare_improvement_review.cjs
       - name: Inspect homepage source and live feeds
         run: |
           python - <<'PY'

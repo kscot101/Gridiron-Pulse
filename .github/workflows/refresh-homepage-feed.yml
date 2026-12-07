@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '11,41 * * * *'
-  # Independent scheduled workflows provide extra opportunities when the normal
+  # Other scheduled workflows provide extra opportunities when the normal
   # GitHub schedule is delayed. Never trigger from the downstream projection trial.
   workflow_run:
     workflows: ['Refresh v2.1 production projections', 'Refresh Player Game Logs', 'Gridiron improvement bot']

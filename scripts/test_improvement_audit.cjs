@@ -108,3 +108,19 @@ test('worker and published mirror freshness are assessed separately', () => {
   assert.equal(assessed('homepage-scoreboard', {ok: true, fetchedAt: iso(-60000), scoreboard: {events: [{}]}}).checks[0].status, 'pass');
   assert.equal(assessed('homepage-refresh-status', {ok: true, checkedAt: iso(-4 * 3600000), workflowRun: '123'}).checks[0].status, 'warning');
 });
+
+test('failed refresh reports retain execution timing without claiming a successful refresh', () => {
+  const result = assessed('homepage-refresh-status', {ok: false, checkedAt: iso(-4 * 3600000), workflowRun: '456', historyWarmupComplete: false, sourceTimestampStatus: 'missing'});
+  assert.equal(result.fact.timestamps.checkedAt.status, 'stale');
+  assert.equal(result.fact.workflowRun, '456');
+  assert.equal(result.fact.reportedOk, false);
+  assert.equal(result.fact.historyWarmupComplete, false);
+  assert.equal(result.fact.sourceTimestampStatus, 'missing');
+  assert.equal(result.checks.find(item => item.id.endsWith(':ok')).status, 'warning');
+  assert.equal(A.summarize(result.checks).status, 'warning');
+  const malformed = assessed('homepage-refresh-status', {ok: false, checkedAt: 'not-a-date', workflowRun: 'bad'});
+  assert.equal(malformed.fact.workflowRun, null);
+  assert.equal(A.summarize(malformed.checks).status, 'fail');
+  const unavailable = assessed('homepage-refresh-status', {ok: true, available: false, checkedAt: iso(-60000)});
+  assert.equal(unavailable.checks.find(item => item.id.endsWith(':ok')).status, 'warning');
+});
