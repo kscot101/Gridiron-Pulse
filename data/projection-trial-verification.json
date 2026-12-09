@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-12-09T00:58:18.558Z",
+  "testedAt": "2026-12-09T04:15:02.301Z",
   "version": "trial-verifier-20261204-consistency",
   "mode": "Independent upcoming eligibility, saved-data UI checks and live homepage diagnostics; isolated unavailable/stale fixtures tested separately",
   "trialForecasts": 659,
@@ -13,38 +13,38 @@
   "trialMobileOverflow": false,
   "homepage": {
     "feedStatus": {
-      "available": true,
-      "analysisCurrent": true,
+      "available": false,
+      "analysisCurrent": false,
       "statusConflict": false,
-      "mode": "agent",
-      "gamesCheckedAt": "2026-12-09T00:56:01.369Z",
+      "mode": "unavailable",
+      "gamesCheckedAt": "2026-12-09T00:56:00.617371+00:00",
       "analysisGeneratedAt": "2026-12-09T00:56:01.369Z",
       "analysisSourceGeneratedAt": null,
       "modelRecordAsOf": "2026-12-09T00:56:01.369Z",
-      "scoreSource": "analysis-feed",
-      "scheduleCurrent": true,
-      "liveScoresCurrent": true,
+      "scoreSource": "saved-upcoming-schedule",
+      "scheduleCurrent": false,
+      "liveScoresCurrent": false,
       "savedSchedule": false
     },
-    "gameCount": 14,
+    "gameCount": 0,
     "forecastCount": 1190,
-    "statusText": "2026 Regular Season · Week 13 | Game snapshot generated Dec 8, 7:56 PM | Matchup analysis generated Dec 8, 7:56 PM | Input freshness unverified (source timestamp unavailable)"
+    "statusText": "2026 Regular Season - Week 13 | Game updates temporarily unavailable; last schedule saved Dec 8, 7:56 PM | Matchup analysis awaiting update; last updated Dec 8, 7:56 PM | Input freshness unverified (source timestamp unavailable)"
   },
   "homepageModes": [
     {
       "model": "workload-trial-1",
       "expected": [],
       "actual": [],
-      "edgeCards": 6,
-      "analysisCurrent": true,
+      "edgeCards": 0,
+      "analysisCurrent": false,
       "values": true
     },
     {
       "model": "v2.1-tracked-1",
       "expected": [],
       "actual": [],
-      "edgeCards": 6,
-      "analysisCurrent": true,
+      "edgeCards": 0,
+      "analysisCurrent": false,
       "values": true
     }
   ],
