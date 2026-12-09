@@ -37,7 +37,7 @@
       ]
     },
     "usability": {
-      "goal": "Improve readability, keyboard focus, mobile spacing, or overflow behavior in the existing homepage and player explanation styles. Preserve meaningful data, visible status messages, and existing page structure.",
+      "goal": "First priority: inspect the existing .gp-pick-details summary rule in assets/pick-reasons.css. If it still contains min-height:28px, propose only replacing that value with min-height:44px in that same rule; preserve every other declaration and the existing focus indicator. This is a small hypothesis for easier tapping that still needs phone and keyboard review, not a claim of accessibility compliance. Do not add .gp-pick-reason rules to homepage-responsive.css for this task. If the control is already at least 44px, choose one other small supported readability or keyboard-focus improvement in the stylesheet that owns its existing rule, or return no change. Preserve meaningful data, visible status messages, and existing page structure.",
       "files": [
         {"path": "assets/homepage-responsive.css", "context": "full"},
         {"path": "assets/pick-reasons.css", "context": "full"}
