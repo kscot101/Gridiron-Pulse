@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "limits": {
+    "maxFiles": 2,
+    "maxChanges": 4,
+    "maxChangedBytes": 8000,
+    "maxSourceBytes": 262144,
+    "maxProposalBytes": 32000,
+    "maxTitleBytes": 120,
+    "maxSummaryBytes": 3000,
+    "maxManualChecks": 8,
+    "maxManualCheckBytes": 500,
+    "maxAgeMs": 7200000,
+    "maxFutureMs": 300000
+  },
+  "tasks": {
+    "consistency": {
+      "goal": "Clarify homepage freshness and unavailable-data messages using existing verified feed status. Preserve honest uncertainty, timestamps, and original locked-pick history. Do not change data selection, scores, forecasts, or freshness rules.",
+      "files": [
+        {
+          "path": "assets/homepage-feed.js",
+          "start": "  function paint(snapshot){",
+          "end": "  function renderResults(snapshot){",
+          "context": "editable"
+        }
+      ]
+    },
+    "analytics": {
+      "goal": "Make the existing recent-form and opponent matchup explanations easier to understand. Use only statistics already supplied to these functions, describe sample sizes honestly, preserve unavailable states, and do not invent new data or measured accuracy claims.",
+      "files": [
+        {
+          "path": "assets/pick-reasons.js",
+          "start": "  function describe(",
+          "end": "  function hydrate(",
+          "context": "full"
+        }
+      ]
+    },
+    "usability": {
+      "goal": "Improve readability, keyboard focus, mobile spacing, or overflow behavior in the existing homepage and player explanation styles. Preserve meaningful data, visible status messages, and existing page structure.",
+      "files": [
+        {"path": "assets/homepage-responsive.css", "context": "full"},
+        {"path": "assets/pick-reasons.css", "context": "full"}
+      ]
+    }
+  }
+}
