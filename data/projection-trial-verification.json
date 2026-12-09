@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-12-09T12:58:13.685Z",
+  "testedAt": "2026-12-09T18:14:29.975Z",
   "version": "trial-verifier-20261204-consistency",
   "mode": "Independent upcoming eligibility, saved-data UI checks and live homepage diagnostics; isolated unavailable/stale fixtures tested separately",
   "trialForecasts": 718,
@@ -14,65 +14,37 @@
   "homepage": {
     "feedStatus": {
       "available": true,
-      "analysisCurrent": true,
+      "analysisCurrent": false,
       "statusConflict": false,
-      "mode": "agent",
-      "gamesCheckedAt": "2026-12-09T12:41:48.321Z",
+      "mode": "saved-schedule",
+      "gamesCheckedAt": "2026-12-09T12:38:13.556230+00:00",
       "analysisGeneratedAt": "2026-12-09T12:41:48.321Z",
       "analysisSourceGeneratedAt": null,
       "modelRecordAsOf": "2026-12-09T12:41:48.321Z",
-      "scoreSource": "analysis-feed",
-      "scheduleCurrent": true,
-      "liveScoresCurrent": true,
-      "savedSchedule": false
+      "scoreSource": "saved-upcoming-schedule",
+      "scheduleCurrent": false,
+      "liveScoresCurrent": false,
+      "savedSchedule": true
     },
     "gameCount": 15,
     "forecastCount": 1303,
-    "statusText": "2026 Regular Season · Week 14 | Game snapshot generated Dec 9, 7:41 AM | Matchup analysis generated Dec 9, 7:41 AM | Input freshness unverified (source timestamp unavailable)"
+    "statusText": "2026 Regular Season - Week 14 | Upcoming schedule saved Dec 9, 7:38 AM; live scores awaiting update | Matchup analysis awaiting update; last updated Dec 9, 7:41 AM | Input freshness unverified (source timestamp unavailable)"
   },
   "homepageModes": [
     {
       "model": "workload-trial-1",
-      "expected": [
-        "401873109|14880|workload-trial-1",
-        "401873109|4240391|workload-trial-1",
-        "401873109|4262921|workload-trial-1",
-        "401873109|4569173|workload-trial-1",
-        "401873119|3139477|workload-trial-1",
-        "401873119|3915511|workload-trial-1"
-      ],
-      "actual": [
-        "401873109|14880|workload-trial-1",
-        "401873109|4240391|workload-trial-1",
-        "401873109|4262921|workload-trial-1",
-        "401873109|4569173|workload-trial-1",
-        "401873119|3139477|workload-trial-1",
-        "401873119|3915511|workload-trial-1"
-      ],
-      "edgeCards": 6,
-      "analysisCurrent": true,
+      "expected": [],
+      "actual": [],
+      "edgeCards": 0,
+      "analysisCurrent": false,
       "values": true
     },
     {
       "model": "v2.1-tracked-1",
-      "expected": [
-        "401873109|14880|v2.1-tracked-1",
-        "401873109|4240391|workload-trial-1",
-        "401873109|4262921|v2.1-tracked-1",
-        "401873109|4569173|v2.1-tracked-1",
-        "401873119|3139477|v2.1-tracked-1",
-        "401873119|3915511|v2.1-tracked-1"
-      ],
-      "actual": [
-        "401873109|14880|v2.1-tracked-1",
-        "401873109|4240391|workload-trial-1",
-        "401873109|4262921|v2.1-tracked-1",
-        "401873109|4569173|v2.1-tracked-1",
-        "401873119|3139477|v2.1-tracked-1",
-        "401873119|3915511|v2.1-tracked-1"
-      ],
-      "edgeCards": 6,
-      "analysisCurrent": true,
+      "expected": [],
+      "actual": [],
+      "edgeCards": 0,
+      "analysisCurrent": false,
       "values": true
     }
   ],
