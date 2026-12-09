@@ -203,6 +203,73 @@ test('truncated, refused, tool, reasoning or modified responses are never accept
   } finally { f.clean(); }
 });
 
+test('fixed rejection diagnostics distinguish JSON, schema, exact search, scope and size failures', async () => {
+  const f = fixture();
+  try {
+    const cases = [
+      ['{"title":"unfinished and intentionally long enough"', 'json', 'invalid_json'],
+      [JSON.stringify(model()).replace('"title":', '"title":"ignored","title":'), 'json', 'duplicate_key'],
+      [{...model(), extra: 'unexpected'}, 'schema', 'unexpected_fields'],
+      [{...model(), title: 'x'.repeat(121)}, 'schema', 'text_size_limit'],
+      [{...model(), changes: [{...model().changes[0], extra: true}]}, 'schema', 'invalid_field'],
+      [{...model(), changes: [{...model().changes[0], search: 'unique text not in the baseline'}]}, 'policy', 'exact_search_not_found'],
+      [{...model(), changes: [{path: 'assets/pick-reasons.css', search: 'color:inherit', replace: 'color:white'}]}, 'policy', 'exact_search_ambiguous'],
+      [{...model(), changes: [{...model().changes[0], path: 'assets/not-approved.css'}]}, 'policy', 'unauthorized_path'],
+      [{...model(), changes: [{...model().changes[0], replace: 'x'.repeat(8001)}]}, 'policy', 'patch_size_limit'],
+    ];
+    for (const [candidate, stage, code] of cases) {
+      let calls = 0;
+      const result = await run(f, {fetchImpl: async () => { calls++; return success(candidate); }});
+      assert.equal(result.status, 'failed'); assert.equal(result.rejectionStage, stage); assert.equal(result.rejectionCode, code);
+      assert.equal(calls, 1); assert.equal(result.requestCount, 1); assert.equal(result.proposal, undefined);
+      assert.equal(result.finishReason, 'stop'); assert.equal(result.contentType, 'string'); assert.ok(result.outputBytes > 0);
+      assert.deepEqual(result.usage, {prompt_tokens: 600, completion_tokens: 150, total_tokens: 750});
+    }
+    const outside = {...model(), changes: [{path: 'assets/homepage-feed.js', search: '  function renderResults(snapshot){', replace: '  function renderResults(snapshot){\n    // Outside scope.'}]};
+    const result = await run(f, {focus: 'consistency', fetchImpl: async () => success(outside)});
+    assert.equal(result.rejectionStage, 'policy'); assert.equal(result.rejectionCode, 'outside_editable_scope');
+  } finally { f.clean(); }
+});
+
+test('completion failures preserve only safe finish, type, size and token-count metadata', async () => {
+  const f = fixture();
+  try {
+    for (const resultBody of [
+      {choices: [{finish_reason: 'length', message: {content: JSON.stringify(model())}}], usage: {prompt_tokens: 800, completion_tokens: 2000, total_tokens: 2800}},
+      {response: model(), usage: {completion_tokens: 100}},
+    ]) {
+      let calls = 0;
+      const result = await run(f, {fetchImpl: async () => { calls++; return new Response(JSON.stringify({success: true, result: resultBody})); }});
+      assert.equal(result.status, 'failed'); assert.equal(result.rejectionStage, 'completion'); assert.equal(result.rejectionCode, 'incomplete_response');
+      assert.equal(result.finishReason, resultBody.choices ? 'length' : null); assert.equal(result.contentType, resultBody.choices ? 'string' : 'object');
+      assert.ok(result.outputBytes > 0 && result.outputBytes <= A.MAX_RESPONSE_BYTES); assert.deepEqual(result.usage, resultBody.usage);
+      assert.equal(calls, 1); assert.equal(result.proposal, undefined);
+    }
+  } finally { f.clean(); }
+});
+
+test('diagnostics never persist secret response fields, rejected text or unknown error messages', async () => {
+  const f = fixture(), secret = ENV.CLOUDFLARE_AI_API_TOKEN;
+  try {
+    const body = {success: true, result: {choices: [{finish_reason: secret, message: {content: 'REJECTED PRIVATE TEXT ' + secret}}],
+      usage: {prompt_tokens: secret, completion_tokens: 15, total_tokens: -1, detail: secret}}};
+    const result = await run(f, {fetchImpl: async () => new Response(JSON.stringify(body))});
+    assert.equal(result.finishReason, 'other'); assert.equal(result.contentType, 'string'); assert.deepEqual(result.usage, {completion_tokens: 15});
+    assert.equal(result.rejectionStage, 'completion'); assert.equal(result.proposal, undefined);
+    A.writeReports(result, f.outputDir, ENV);
+    for (const filename of ['edit-status.json', 'edit-proposal.md']) {
+      const content = fs.readFileSync(path.join(f.outputDir, filename), 'utf8');
+      assert.ok(!content.includes(secret)); assert.ok(!content.includes('REJECTED PRIVATE TEXT'));
+    }
+    assert.equal(fs.existsSync(path.join(f.outputDir, 'proposal.json')), false);
+    assert.deepEqual(A.safeRejection(A.policyRejection(new Error(secret))), {rejectionStage: 'policy', rejectionCode: 'policy_rejected'});
+    assert.deepEqual(A.safeRejection(new Error(secret)), {rejectionStage: 'completion', rejectionCode: 'completion_rejected'});
+    const sensitive = await run(f, {fetchImpl: async () => success({...model(), summary: secret})});
+    assert.equal(sensitive.rejectionStage, 'schema'); assert.equal(sensitive.rejectionCode, 'sensitive_content');
+    assert.ok(!JSON.stringify(sensitive).includes(secret));
+  } finally { f.clean(); }
+});
+
 test('malformed, oversized and invalid UTF-8 response bodies fail with one request', async () => {
   const f = fixture();
   try {

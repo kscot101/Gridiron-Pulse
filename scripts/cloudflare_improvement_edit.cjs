@@ -177,11 +177,85 @@ function containsSecretDeep(value, env) {
   return false;
 }
 
+const REJECTION_CODES = {
+  completion: new Set(['invalid_response_shape', 'incomplete_response', 'modified_completion', 'completion_rejected']),
+  json: new Set(['invalid_json', 'duplicate_key']),
+  schema: new Set(['unexpected_fields', 'sensitive_content', 'invalid_field', 'text_size_limit', 'invalid_changes_or_count']),
+  policy: new Set(['exact_search_not_found', 'exact_search_ambiguous', 'outside_editable_scope', 'unauthorized_path', 'invalid_path',
+    'overlapping_changes', 'editable_boundary_changed', 'empty_search', 'unchanged_replacement', 'no_effective_change', 'empty_file',
+    'patch_size_limit', 'source_size_limit', 'proposal_size_limit', 'file_count_limit', 'policy_rejected']),
+};
+
+function rejected(stage, code) {
+  const error = new Error('model_rejected');
+  error.rejectionStage = stage; error.rejectionCode = code;
+  return error;
+}
+
+function safeRejection(error) {
+  if (Object.hasOwn(REJECTION_CODES, error?.rejectionStage) && REJECTION_CODES[error.rejectionStage].has(error.rejectionCode)) {
+    return {rejectionStage: error.rejectionStage, rejectionCode: error.rejectionCode};
+  }
+  const codes = {invalid_response: 'invalid_response_shape', incomplete_response: 'incomplete_response', non_json_response: 'modified_completion'};
+  return {rejectionStage: 'completion', rejectionCode: Object.hasOwn(codes, error?.message) ? codes[error.message] : 'completion_rejected'};
+}
+
+function policyRejection(error) {
+  // Match trusted validator messages, but never publish those messages: some
+  // filesystem/JSON errors can embed candidate paths or text.
+  const exact = new Map([
+    ['search: exact text not found in baseline', 'exact_search_not_found'],
+    ['search: ambiguous text in baseline', 'exact_search_ambiguous'],
+    ['change: outside approved editable scope', 'outside_editable_scope'],
+    ['change path: not approved for this task', 'unauthorized_path'],
+    ['path: traversal or unsupported path', 'invalid_path'],
+    ['changes: overlapping baseline ranges', 'overlapping_changes'],
+    ['scope: markers must appear exactly once in the expected order', 'editable_boundary_changed'],
+    ['changes: editable boundaries must be preserved', 'editable_boundary_changed'],
+    ['search: cannot be empty', 'empty_search'],
+    ['replace: must change the search text', 'unchanged_replacement'],
+    ['changes: no effective change to file', 'no_effective_change'],
+    ['changes: cannot empty or delete a file', 'empty_file'],
+    ['changes: combined byte limit exceeded', 'patch_size_limit'],
+    ['search: exceeds byte limit', 'patch_size_limit'], ['replace: exceeds byte limit', 'patch_size_limit'],
+    ['changed file: exceeds byte limit', 'source_size_limit'], ['file: exceeds byte limit', 'source_size_limit'],
+    ['proposal: exceeds byte limit', 'proposal_size_limit'], ['changes: too many files', 'file_count_limit'],
+  ]);
+  if (exact.has(error?.message)) return rejected('policy', exact.get(error.message));
+  if (error?.message === 'changes: invalid array or too many items') return rejected('schema', 'invalid_changes_or_count');
+  if (/^(?:title|summary|manualCheck|manualChecks): exceeds byte limit$/.test(error?.message || '')) return rejected('schema', 'text_size_limit');
+  if (/^(?:proposal|change|title|summary|manualCheck|manualChecks|search|replace): (?:missing or unexpected fields|expected a plain object|expected text without NUL|invalid Unicode|cannot be blank|must be a single line|invalid array or too many items)$/.test(error?.message || '')) return rejected('schema', 'invalid_field');
+  return rejected('policy', 'policy_rejected');
+}
+
+function completionMetadata(payload) {
+  const result = object(payload) ? payload.result ?? payload : null;
+  const choice = Array.isArray(result?.choices) ? result.choices[0] : null;
+  const content = Array.isArray(result?.choices) ? choice?.message?.content : result?.response;
+  const contentType = content === null ? 'null' : Array.isArray(content) ? 'array' : content === undefined ? 'missing' :
+    ['string', 'object', 'number', 'boolean'].includes(typeof content) ? typeof content : 'other';
+  const finish = choice?.finish_reason;
+  const finishReason = finish === undefined || finish === null ? null :
+    ['stop', 'length', 'tool_calls', 'function_call', 'content_filter', 'error'].includes(finish) ? finish : 'other';
+  const usage = object(result?.usage) ? result.usage : object(payload?.usage) ? payload.usage : {};
+  let outputBytes = null;
+  try {
+    if (typeof content === 'string') outputBytes = Math.min(bytes(content), MAX_RESPONSE_BYTES);
+    else if (content !== undefined) outputBytes = Math.min(bytes(JSON.stringify(content)), MAX_RESPONSE_BYTES);
+  } catch { /* Keep fixed null metadata for unsupported content. */ }
+  return {finishReason, contentType, outputBytes,
+    usage: Object.fromEntries(['prompt_tokens', 'completion_tokens', 'total_tokens'].filter(key => Number.isSafeInteger(usage[key]) && usage[key] >= 0).map(key => [key, usage[key]]))};
+}
+
 function modelProposal(text, {root = ROOT, sourceCommit, taskId, now, env}) {
-  const candidate = strictJson(text);
-  if (!object(candidate) || JSON.stringify(Object.keys(candidate).sort()) !== JSON.stringify(MODEL_KEYS) || containsSecretDeep(candidate, env)) throw new Error('invalid_proposal');
+  let candidate;
+  try { candidate = strictJson(text); }
+  catch (error) { throw rejected('json', error?.message === 'duplicate_key' ? 'duplicate_key' : 'invalid_json'); }
+  if (!object(candidate) || JSON.stringify(Object.keys(candidate).sort()) !== JSON.stringify(MODEL_KEYS)) throw rejected('schema', 'unexpected_fields');
+  if (containsSecretDeep(candidate, env)) throw rejected('schema', 'sensitive_content');
   const proposal = {schemaVersion: 1, baseCommit: sourceCommit, generatedAt: new Date(now).toISOString(), taskId, ...candidate};
-  return validateProposal(proposal, {root, expectedCommit: sourceCommit, now});
+  try { return validateProposal(proposal, {root, expectedCommit: sourceCommit, now}); }
+  catch (error) { throw policyRejection(error); }
 }
 
 async function boundedJson(response) {
@@ -228,11 +302,12 @@ async function edit({root = ROOT, reportDir, focus = 'balanced', prepareOnly = f
       body: JSON.stringify({messages: input.messages, max_completion_tokens: MAX_COMPLETION_TOKENS, stream: false, temperature: 0.2, chat_template_kwargs: {enable_thinking: false}, response_format: {type: 'json_object'}}),
     });
     payload = await boundedJson(response);
-  } catch {
-    return {...meta, status: 'failed', requestCount: 1, exitCode: 1, reason: 'The Cloudflare request failed or returned unreadable data. No retry or paid fallback was attempted.'};
+  } catch (error) {
+    return {...meta, status: 'failed', requestCount: 1, exitCode: 1, rejectionStage: 'request', rejectionCode: error?.message === 'response_too_large' ? 'response_size_limit' : 'request_failed', reason: 'The Cloudflare request failed or returned unreadable data. No retry or paid fallback was attempted.'};
   }
+  const diagnostics = completionMetadata(payload);
   const code = Array.isArray(payload?.errors) && Number.isSafeInteger(payload.errors[0]?.code) ? payload.errors[0].code : null;
-  if (!response.ok || payload?.success === false) return {...meta, ...failure(response.status, code), requestCount: 1, httpStatus: response.status, providerCode: code};
+  if (!response.ok || payload?.success === false) return {...meta, ...failure(response.status, code), ...diagnostics, requestCount: 1, httpStatus: response.status, providerCode: code};
   try {
     const output = completion(payload);
     const rawResult = payload.result ?? payload;
@@ -240,10 +315,10 @@ async function edit({root = ROOT, reportDir, focus = 'balanced', prepareOnly = f
     // The review helper may strip reasoning tags; patch strings must never be altered.
     if (typeof rawText !== 'string' || output.text !== rawText.trim()) throw new Error('non_json_response');
     const validated = modelProposal(output.text, {root, sourceCommit: input.sourceCommit, taskId: input.taskId, now, env});
-    if (!validated.proposal.changes.length) return {...meta, status: 'no-change', requestCount: 1, exitCode: 0, usage: output.usage, reason: 'The model found no supported edit within the approved source windows.', explanation: validated.proposal.summary, manualChecks: validated.proposal.manualChecks};
-    return {...meta, status: 'proposed', proposed: true, requestCount: 1, exitCode: 0, usage: output.usage, digest: validated.digest, proposal: validated.proposal, changedFiles: validated.files.map(file => file.path)};
-  } catch {
-    return {...meta, status: 'failed', requestCount: 1, exitCode: 1, reason: 'The model returned incomplete, malformed, sensitive or unauthorized edit JSON. No patch artifact was accepted, no source file was changed and no retry was attempted.'};
+    if (!validated.proposal.changes.length) return {...meta, ...diagnostics, status: 'no-change', requestCount: 1, exitCode: 0, reason: 'The model found no supported edit within the approved source windows.', explanation: validated.proposal.summary, manualChecks: validated.proposal.manualChecks};
+    return {...meta, ...diagnostics, status: 'proposed', proposed: true, requestCount: 1, exitCode: 0, digest: validated.digest, proposal: validated.proposal, changedFiles: validated.files.map(file => file.path)};
+  } catch (error) {
+    return {...meta, ...diagnostics, ...safeRejection(error), status: 'failed', requestCount: 1, exitCode: 1, reason: 'The model returned incomplete, malformed, sensitive or unauthorized edit JSON. No patch artifact was accepted, no source file was changed and no retry was attempted.'};
   }
 }
 
@@ -269,6 +344,9 @@ function markdown(result) {
     lines.push('Proposal digest: `' + result.digest + '`.', '');
   } else {
     lines.push('**No patch was proposed.** ' + result.reason, '');
+    if (result.rejectionStage) lines.push('Rejection stage: `' + result.rejectionStage + '`. Code: `' + result.rejectionCode + '`.', '');
+    if (result.contentType) lines.push('Response type: `' + result.contentType + '`. Finish reason: `' + (result.finishReason ?? 'not reported') + '`. Output bytes: ' + (result.outputBytes ?? 'not available') + '.', '');
+    if (Number.isSafeInteger(result.usage?.completion_tokens)) lines.push('Provider-reported completion tokens: ' + result.usage.completion_tokens + '.', '');
     if (result.explanation) lines.push(prose(result.explanation), '');
     if (result.manualChecks?.length) lines.push('## Suggested checks', '', ...result.manualChecks.map(check => '- ' + prose(check)), '');
   }
@@ -312,5 +390,5 @@ async function main(args) {
   process.exitCode = result.exitCode;
 }
 
-module.exports = {MODEL, MAX_INPUT_BYTES, MAX_COMPLETION_TOKENS, MAX_RESPONSE_BYTES, selectTask, hasSecrets, stylesheetContext, buildMessages, strictJson, modelProposal, edit, markdown, writeReports};
+module.exports = {MODEL, MAX_INPUT_BYTES, MAX_COMPLETION_TOKENS, MAX_RESPONSE_BYTES, selectTask, hasSecrets, stylesheetContext, buildMessages, strictJson, modelProposal, completionMetadata, policyRejection, safeRejection, edit, markdown, writeReports};
 if (require.main === module) main(process.argv.slice(2)).catch(() => { console.error('Cloudflare edit preparation could not finish. Check the documented inputs and output directory. No automatic retry was attempted.'); process.exitCode = 1; });
