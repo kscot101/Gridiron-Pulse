@@ -4,23 +4,23 @@ name: Gridiron improvement bot
   workflow_dispatch:
     inputs:
       mode:
-        description: "Check site uses no AI. AI review uses Cloudflare Workers Free after setup."
+        description: "Check site, review ideas, or prepare one tested draft edit."
         required: true
         default: check-site
         type: choice
-        options: [check-site, ai-review]
+        options: [check-site, ai-review, draft-edit]
       focus:
-        description: "What should the optional AI review concentrate on?"
+        description: "Focus for the review or approved edit scope."
         required: true
         default: balanced
         type: choice
         options: [balanced, consistency, analytics, usability]
   schedule:
     # 8:17 AM Eastern in winter; 9:17 AM Eastern in summer.
-    # AI also requires GRIDIRON_AI_REVIEW=true and confirmed Free-plan setup.
+    # GRIDIRON_AI_REVIEW enables scheduled inference; GRIDIRON_AUTO_DRAFT selects editing.
     - cron: "17 13 * * *"
   push:
-    branches: [main, setup/gridiron-improvement-bot-20261207, setup/cloudflare-improvement-bot-20261207]
+    branches: [main, setup/gridiron-improvement-bot-20261207, setup/cloudflare-improvement-bot-20261207, setup/autonomous-editor-20261209]
     paths:
       - .github/workflows/gridiron-improvement-bot.yml
       - .github/gridiron-improver/**
@@ -28,6 +28,16 @@ name: Gridiron improvement bot
       - scripts/test_improvement_audit.cjs
       - scripts/cloudflare_improvement_review.cjs
       - scripts/test_cloudflare_improvement_review.cjs
+      - scripts/cloudflare_improvement_edit.cjs
+      - scripts/test_cloudflare_improvement_edit.cjs
+      - scripts/improvement_edit_policy.cjs
+      - scripts/test_improvement_edit_policy.cjs
+      - scripts/check_improvement_styles.cjs
+      - scripts/test_improvement_styles.cjs
+      - scripts/improvement_edit_checks.cjs
+      - scripts/test_improvement_edit_checks.cjs
+      - scripts/improvement_draft_pr.cjs
+      - scripts/test_improvement_draft_pr.cjs
       - docs/gridiron-improvement-bot.md
 
 permissions:
@@ -35,16 +45,21 @@ permissions:
 
 concurrency:
   group: gridiron-improvement-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   evidence:
     name: Check site without AI
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    permissions:
+      contents: read
+      pull-requests: read
     outputs:
       ai_requested: ${{ steps.settings.outputs.ai_requested }}
+      selected_mode: ${{ steps.settings.outputs.selected_mode }}
       has_report: ${{ steps.report_ready.outputs.has_report }}
+      can_draft: ${{ steps.gate.outputs.can_draft }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,30 +76,49 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           REQUESTED_MODE: ${{ inputs.mode || 'check-site' }}
           SCHEDULED_AI: ${{ vars.GRIDIRON_AI_REVIEW }}
+          SCHEDULED_DRAFT: ${{ vars.GRIDIRON_AUTO_DRAFT }}
           CURRENT_REF: ${{ github.ref }}
         run: |
           python - <<'PY'
           import os
-          requested = (
-              (os.environ["EVENT_NAME"] == "workflow_dispatch" and os.environ["REQUESTED_MODE"] == "ai-review")
-              or (os.environ["EVENT_NAME"] == "schedule" and os.environ["SCHEDULED_AI"] == "true")
-          )
-          selected = requested and os.environ["CURRENT_REF"] == "refs/heads/main"
+          mode = "check-site"
+          if os.environ["EVENT_NAME"] == "workflow_dispatch":
+              mode = os.environ["REQUESTED_MODE"]
+          elif os.environ["EVENT_NAME"] == "schedule" and os.environ["SCHEDULED_AI"] == "true":
+              mode = "draft-edit" if os.environ["SCHEDULED_DRAFT"] == "true" else "ai-review"
+          if mode not in {"check-site", "ai-review", "draft-edit"}:
+              raise RuntimeError("Unsupported mode")
+          requested = mode != "check-site"
+          if os.environ["CURRENT_REF"] != "refs/heads/main":
+              mode = "check-site"
+          selected = mode != "check-site"
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write(f"ai_requested={str(selected).lower()}\n")
+              out.write(f"selected_mode={mode}\n")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
               out.write("# Gridiron improvement bot\n\n")
               if selected:
-                  out.write("Site checks run first. Cloudflare AI review then checks its token, account ID and your Workers Free confirmation before making one bounded request.\n\n")
+                  out.write(f"Selected mode: **{mode}**. Site checks run first. At most one bounded Cloudflare request can follow, after the Workers Free setup check.\n\n")
+                  if mode == "draft-edit":
+                      out.write("An eligible edit is validated in isolation and published only as a draft pull request. An existing bot proposal or failed baseline sends this run to report-only review instead.\n\n")
               elif requested:
                   out.write("**AI review was not started:** select the main branch. Setup branches run checks without inference.\n\n")
               else:
                   out.write("**Check site mode:** this run makes no AI inference request and does not change the website.\n\n")
           PY
-      - name: Check the collectors and Cloudflare cost controls
+      - name: Install the trusted CSS parser without package scripts
+        run: npm install --prefix "$RUNNER_TEMP/gridiron-css" --ignore-scripts --no-audit --no-fund css-tree@3.2.1
+      - name: Check collectors, edit boundaries and publishing controls
+        env:
+          GRIDIRON_CSS_TREE_PATH: ${{ runner.temp }}/gridiron-css/node_modules/css-tree
         run: |
           node scripts/test_improvement_audit.cjs
           node scripts/test_cloudflare_improvement_review.cjs
+          node scripts/test_improvement_edit_policy.cjs
+          node scripts/test_cloudflare_improvement_edit.cjs
+          node scripts/test_improvement_styles.cjs
+          node scripts/test_improvement_edit_checks.cjs
+          node scripts/test_improvement_draft_pr.cjs
       - name: Collect current evidence and run existing checks
         id: audit
         run: node scripts/improvement_audit.cjs --output-dir improvement-report
@@ -97,6 +131,19 @@ jobs:
           else
             echo "has_report=false" >> "$GITHUB_OUTPUT"
           fi
+      - name: Check the pending bot proposal and baseline
+        id: gate
+        if: steps.settings.outputs.selected_mode == 'draft-edit' && steps.audit.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/improvement_draft_pr.cjs preflight --report-dir improvement-report
+          node - <<'JS'
+          const fs = require('node:fs');
+          const gate = JSON.parse(fs.readFileSync('improvement-gate/gate.json', 'utf8'));
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, 'can_draft=' + (gate.canDraft === true ? 'true' : 'false') + '\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, fs.readFileSync('improvement-gate/gate.md', 'utf8'));
+          JS
       - name: Save the evidence report
         if: always() && steps.report_ready.outputs.has_report == 'true'
         uses: actions/upload-artifact@v4
@@ -106,13 +153,41 @@ jobs:
           retention-days: 30
           if-no-files-found: error
 
+  sandbox_smoke:
+    name: Verify isolated test infrastructure without AI
+    needs: evidence
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install the trusted CSS parser without package scripts
+        run: npm install --prefix "$RUNNER_TEMP/gridiron-css" --ignore-scripts --no-audit --no-fund css-tree@3.2.1
+      - name: Exercise containers with a disposable known fixture
+        run: node scripts/improvement_edit_checks.cjs --smoke --output-dir improvement-smoke
+      - name: Save the infrastructure smoke result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gridiron-editor-sandbox-smoke
+          path: improvement-smoke/
+          retention-days: 7
+          if-no-files-found: warn
+
   ai_review:
     name: Cloudflare AI review
     needs: evidence
     if: >-
       ${{ always() && !cancelled() && github.ref == 'refs/heads/main'
           && needs.evidence.outputs.ai_requested == 'true'
-          && needs.evidence.outputs.has_report == 'true' }}
+          && needs.evidence.outputs.has_report == 'true'
+          && (needs.evidence.outputs.selected_mode == 'ai-review'
+              || needs.evidence.outputs.can_draft != 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -143,3 +218,137 @@ jobs:
             improvement-report/ai-review-status.json
           retention-days: 30
           if-no-files-found: error
+
+  propose:
+    name: Prepare one bounded edit proposal
+    needs: evidence
+    if: >-
+      ${{ github.ref == 'refs/heads/main' && needs.evidence.result == 'success'
+          && needs.evidence.outputs.selected_mode == 'draft-edit'
+          && needs.evidence.outputs.can_draft == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      proposed: ${{ steps.result.outputs.proposed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v4
+        with:
+          name: gridiron-site-check
+          path: improvement-report
+      - name: Generate one approved-scope proposal
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_AI_API_TOKEN: ${{ secrets.CLOUDFLARE_AI_API_TOKEN }}
+          CLOUDFLARE_WORKERS_PLAN: ${{ vars.CLOUDFLARE_WORKERS_PLAN }}
+          REVIEW_FOCUS: ${{ inputs.focus || 'balanced' }}
+        run: node scripts/cloudflare_improvement_edit.cjs --focus "$REVIEW_FOCUS" --report-dir improvement-report --output-dir improvement-edit
+      - name: Record whether an eligible proposal was produced
+        id: result
+        if: always()
+        run: |
+          node - <<'JS'
+          const fs = require('node:fs');
+          const file = 'improvement-edit/edit-status.json';
+          const status = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, 'proposed=' + (status.proposed === true ? 'true' : 'false') + '\n');
+          if (fs.existsSync('improvement-edit/edit-proposal.md')) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, fs.readFileSync('improvement-edit/edit-proposal.md', 'utf8'));
+          JS
+      - name: Save the proposal or no-change status
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gridiron-edit-proposal
+          path: improvement-edit/
+          retention-days: 30
+          if-no-files-found: error
+
+  validate_edit:
+    name: Validate candidate without secrets or network
+    needs: propose
+    if: needs.propose.outputs.proposed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v4
+        with:
+          name: gridiron-edit-proposal
+          path: improvement-edit
+      - name: Install the trusted CSS parser without package scripts
+        run: npm install --prefix "$RUNNER_TEMP/gridiron-css" --ignore-scripts --no-audit --no-fund css-tree@3.2.1
+      - name: Validate the exact patch and run isolated checks
+        run: node scripts/improvement_edit_checks.cjs --proposal-dir improvement-edit --output-dir improvement-validation
+      - name: Publish the trusted validation summary
+        if: always()
+        run: |
+          if test -f improvement-validation/validation.md; then
+            cat improvement-validation/validation.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Save the validation result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gridiron-edit-validation
+          path: improvement-validation/
+          retention-days: 30
+          if-no-files-found: warn
+
+  publish_draft:
+    name: Open the tested draft for review
+    needs: [evidence, propose, validate_edit]
+    if: >-
+      ${{ github.ref == 'refs/heads/main' && needs.evidence.result == 'success'
+          && needs.propose.result == 'success' && needs.validate_edit.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v4
+        with:
+          name: gridiron-site-check
+          path: improvement-report
+      - uses: actions/download-artifact@v4
+        with:
+          name: gridiron-edit-proposal
+          path: improvement-edit
+      - uses: actions/download-artifact@v4
+        with:
+          name: gridiron-edit-validation
+          path: improvement-validation
+      - name: Revalidate artifacts and create a new draft branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/improvement_draft_pr.cjs publish --output-dir improvement-publication
+      - name: Publish the result summary
+        if: always()
+        run: |
+          if test -f improvement-publication/publication.md; then
+            cat improvement-publication/publication.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Save publication status
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gridiron-edit-publication
+          path: improvement-publication/
+          retention-days: 30
+          if-no-files-found: warn

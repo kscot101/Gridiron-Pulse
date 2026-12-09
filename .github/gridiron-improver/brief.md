@@ -16,6 +16,8 @@ Public site: https://kscot101.github.io/Gridiron-Pulse/
 - Preserve the wide combined player chart and its current comparison information.
 - Favor a small, understandable improvement over a broad redesign.
 - Explain proposals in plain language. The owner is new to programming.
+- Keep this noncommercial project on its confirmed free setup. Do not add a paid AI
+  provider, paid data API, credits, subscriptions, or automatic upgrades.
 
 ## Priorities and starting backlog
 
@@ -50,19 +52,53 @@ Evaluate predictive changes on later games using only information available befo
 those games. Compare with a simple baseline and the existing model. Until evaluated,
 describe a feature as descriptive or experimental. Preserve original forecasts.
 
-## First version's scope
+## Current automation scope
 
-The installed bot collects public evidence and optionally asks a Cloudflare-hosted
-model to review a bounded evidence packet. Dated source notes are curated, not
-live web research. The model has no browsing, shell or file-access tools.
-Its reports are stored with GitHub Actions runs. It cannot edit the site,
-open or merge a pull request, change models, deploy Workers or change account settings.
+The workflow supports `check-site`, `ai-review`, and `draft-edit`. It collects
+public evidence before any optional Cloudflare request. Dated source notes are
+curated context, not live web research. The model has no browsing, shell, or
+file-access tools. One workflow run makes at most one inference request using the
+fixed configured Free-compatible model, with no retries or paid fallback.
 
-Automated checks establish only what they test. The small default audit does not
-render a browser, capture screenshots, measure real user behavior, or establish
-prediction accuracy. Source review may identify a usability hypothesis; a browser
-check and visitor feedback are needed to confirm it.
+Report-only review recommends one next action. Draft-edit requests a structured
+patch for one approved task, then trusted code validates and tests it before a
+separate publisher can open a draft PR. Neither a report nor an accepted proposal
+means that a change has been tested, published, merged, or deployed. Describe only
+the stages that the current run's evidence confirms.
 
-Implementation is a later stage: one selected task, explicitly permitted files,
-an isolated branch, relevant checks and a reviewable preview. The first version
-does not request repository write access.
+The initial editable areas are deliberately small:
+
+- `consistency`: only the `paint` function region in `assets/homepage-feed.js`,
+  ending before `renderResults`; clarify freshness and unavailable-data wording.
+- `analytics`: only the explanation region in `assets/pick-reasons.js`, starting
+  at `describe` and ending before `hydrate`; explain existing supported statistics.
+- `usability`: `assets/homepage-responsive.css` and `assets/pick-reasons.css`;
+  improve readability, focus, spacing, and overflow.
+
+A proposal is limited to two existing files, four exact-text replacements, and
+8,000 UTF-8 bytes of combined search and replacement text. It cannot change scripts,
+workflows, permissions, data, credentials, model guards, or forecast history. Do
+not propose a broad redesign or invent new analytical inputs within these windows.
+Return no change when the supplied evidence does not support a useful permitted edit.
+
+The trusted controller parses candidate CSS as data using a pinned parser. JavaScript
+syntax checks and eight regression checks run in isolated Docker without network
+access or secrets. Concrete runtime image IDs are recorded for each run; their tags
+can refresh between runs. The workflow publishes drafts only, with validation evidence and manual checks. It
+contains no approval, merge, deployment, model-setting, or account-setting changes.
+At most one `bot/improvement-*` PR remains open. If a pending draft or audit failure
+blocks editing, the run uses report-only review before inference.
+
+Closing an unmerged draft does not automatically add the idea to a rejection history.
+A similar proposal can recur unless the project brief records the relevant preference.
+
+For scheduled runs, `GRIDIRON_AI_REVIEW=true` is the master AI switch and
+`GRIDIRON_AUTO_DRAFT=true` selects draft attempts. `balanced` focus rotates among
+the three tasks. Repository variables and actual run outcomes determine whether
+this stage is enabled and has succeeded; do not infer either from this brief.
+
+Automated checks establish only what they test. This bot does not render a browser,
+capture screenshots, produce a review preview, measure visitor behavior, or establish
+prediction accuracy. Source review identifies usability hypotheses; manual visual
+checks and visitor feedback are still needed. Preserve the owner's design preferences
+and explain any remaining uncertainty in the proposal.
