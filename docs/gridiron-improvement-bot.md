@@ -65,11 +65,16 @@ build a new analytical system.
    At most one such bot PR is kept open. A blocked edit uses report-only review.
 3. The selected task's source window, project preferences, and audit evidence go
    into one bounded Cloudflare request. The model returns structured exact-text
-   changes, not shell commands.
+   changes, not shell commands. Usability proposals also receive the homepage's
+   linked stylesheet order so the model can change a rule in its owning file.
 4. Trusted code validates the schema, commit, timing, paths, ranges, and size caps.
    An empty `changes` array is reported as **no change**.
 5. The candidate is applied in an isolated checkout. A pinned CSS parser checks
    styles as data in the trusted controller; it does not execute candidate code.
+   A targeted cascade check rejects changed declarations that a later unconditional
+   rule with the same selector and property would override. This checks the actual
+   stylesheet order, including proposed changes to both approved stylesheets; it
+   is not a complete layout or cascade engine.
    JavaScript syntax checks and eight regression checks run in Docker with **no
    network and no secrets**. The candidate receives neither the Cloudflare token
    nor a GitHub write token. The model cannot choose the commands that run.

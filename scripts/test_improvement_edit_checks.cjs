@@ -33,7 +33,7 @@ if (configuredParser || fs.existsSync(parserPath)) {
   realParser = require(resolved);
   assert.equal(realParser.version, '3.2.1');
 }
-const parser = realParser || {version: '3.2.1', parse: () => ({type: 'StyleSheet'}), walk: (ast, visit) => visit(ast)};
+const parser = realParser || {version: '3.2.1', parse: () => ({type: 'StyleSheet', children: []}), walk: (ast, visit) => visit(ast), generate: () => ''};
 
 function fixture() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gp-checks-test-'));

@@ -16,7 +16,7 @@ function fixture() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gp-edit-test-'));
   const reportDir = path.join(root, 'reports'), outputDir = path.join(root, 'output');
   fs.mkdirSync(reportDir);
-  for (const relative of ['.github/gridiron-improver/edit.md', '.github/gridiron-improver/brief.md', '.github/gridiron-improver/edit-policy.json', ...SOURCE_FILES]) {
+  for (const relative of ['.github/gridiron-improver/edit.md', '.github/gridiron-improver/brief.md', '.github/gridiron-improver/edit-policy.json', 'index.html', ...SOURCE_FILES]) {
     fs.mkdirSync(path.dirname(path.join(root, relative)), {recursive: true});
     fs.copyFileSync(path.join(ROOT, relative), path.join(root, relative));
   }
@@ -270,6 +270,48 @@ test('audit credentials are redacted before inference without altering editable 
   } finally { f.clean(); }
 });
 
+test('usability sees actual homepage stylesheet order and rule-ownership instructions', () => {
+  const f = fixture();
+  try {
+    const input = A.buildMessages({...f, focus: 'usability', env: ENV, now: NOW});
+    const context = JSON.parse(input.messages[1].content), order = context.stylesheetContext.localStylesheetOrder;
+    assert.equal(context.stylesheetContext.source, 'index.html'); assert.equal(context.stylesheetContext.readOnly, true);
+    assert.ok(order.indexOf('assets/homepage-responsive.css') >= 0);
+    assert.ok(order.indexOf('assets/pick-reasons.css') > order.indexOf('assets/homepage-responsive.css'));
+    assert.ok(order.every(relative => relative.endsWith('.css') && !relative.includes('?')));
+    assert.match(context.stylesheetContext.limitation, /earlier media-query rules/);
+    assert.match(input.messages[0].content, /owning stylesheet/); assert.match(input.messages[0].content, /earlier duplicate that later CSS overrides/);
+    assert.deepEqual(context.files.map(file => file.path), ['assets/homepage-responsive.css', 'assets/pick-reasons.css']);
+    const analytics = JSON.parse(A.buildMessages({...f, focus: 'analytics', env: ENV, now: NOW}).messages[1].content);
+    assert.equal(analytics.stylesheetContext, undefined);
+  } finally { f.clean(); }
+});
+
+test('stylesheet context is bounded local link metadata in document order, never script/comment content', () => {
+  const f = fixture();
+  try {
+    const html = `<!-- <link rel="stylesheet" href="assets/ignored-comment.css"> -->
+      <script>const secret = '<link rel="stylesheet" href="assets/ignored-script.css">';</script>
+      <style>/* PRIVATE PAGE CONTENT */</style>
+      <link REL='StyleSheet' href='./assets/pick-reasons.css?version=first'>
+      <link rel="stylesheet" href="https://example.invalid/remote.css">
+      <link rel="stylesheet" href="//example.invalid/remote.css">
+      <link rel="preload" href="assets/not-a-stylesheet.css">
+      <link rel="stylesheet" disabled href="assets/disabled.css">
+      <link rel="stylesheet" href="../outside.css">
+      <link href=/assets/homepage-responsive.css#local rel=stylesheet>
+      <link rel="stylesheet" href="assets/local-extra.css">`;
+    fs.writeFileSync(path.join(f.root, 'index.html'), html);
+    const context = A.stylesheetContext(f.root, ['assets/homepage-responsive.css', 'assets/pick-reasons.css']);
+    assert.deepEqual(context.localStylesheetOrder, ['assets/pick-reasons.css', 'assets/homepage-responsive.css', 'assets/local-extra.css']);
+    assert.ok(!JSON.stringify(context).includes('PRIVATE PAGE CONTENT'));
+    fs.writeFileSync(path.join(f.root, 'index.html'), '<link rel="stylesheet" href="assets/homepage-responsive.css">');
+    assert.throws(() => A.stylesheetContext(f.root, ['assets/homepage-responsive.css', 'assets/pick-reasons.css']));
+    fs.writeFileSync(path.join(f.root, 'index.html'), Array.from({length: 33}, (_, i) => '<link rel="stylesheet" href="assets/style-' + i + '.css">').join('\n'));
+    assert.throws(() => A.stylesheetContext(f.root, []));
+  } finally { f.clean(); }
+});
+
 test('all real repository task windows and eleven evidence sources fit the request budget', () => {
   const f = fixture();
   try {
@@ -289,6 +331,7 @@ test('all real repository task windows and eleven evidence sources fit the reque
       assert.ok(context.files.length > 0); assert.ok(context.files.every(file => file.editableContent.length > 0));
       if (focus === 'consistency') assert.ok(!context.files[0].editableContent.includes('function renderResults('));
       if (focus === 'analytics') assert.ok(!context.files[0].editableContent.includes('function hydrate('));
+      if (input.taskId === 'usability') assert.ok(context.stylesheetContext.localStylesheetOrder.indexOf('assets/pick-reasons.css') > context.stylesheetContext.localStylesheetOrder.indexOf('assets/homepage-responsive.css'));
     }
   } finally { f.clean(); }
 });

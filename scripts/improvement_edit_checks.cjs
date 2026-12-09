@@ -101,7 +101,7 @@ function validateInSandbox({root = ROOT, proposal, expectedCommit, now = Date.no
   const validated = validateProposal(proposal, {root, expectedCommit, now});
   if (!validated.files.length) throw new Error('An empty proposal cannot be tested or published');
   const {checkStyles} = require('./check_improvement_styles.cjs');
-  const tests = checkStyles(validated, {parser});
+  const tests = checkStyles(validated, {parser, root});
   const images = {}, plan = testPlan(validated), fileHashes = validated.files.map(({path, beforeSha256, afterSha256}) => ({path, beforeSha256, afterSha256}));
   let candidate;
   try {
