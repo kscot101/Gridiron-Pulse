@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const {spawnSync} = require('node:child_process');
 const {test} = require('node:test');
 const D = require('./improvement_draft_pr.cjs');
 const P = require('./improvement_edit_policy.cjs');
@@ -68,7 +69,10 @@ function server(fixture, options = {}) {
   const api = async (route, body) => {
     calls.push({route, ...(body === undefined ? {} : {body: clone(body)})});
     if (options.failRoute === route) throw new Error('Mock GitHub request failed');
-    if (route.startsWith('/pulls?')) return clone(options.pages?.[Number(route.match(/page=(\d+)$/)[1]) - 1] || []);
+    if (route.startsWith('/pulls?state=open')) return clone(options.pages?.[Number(route.match(/page=(\d+)$/)[1]) - 1] || []);
+    if (route.startsWith('/pulls?state=closed')) return clone(options.closedPages?.[Number(route.match(/page=(\d+)$/)[1]) - 1] || []);
+    const fileMatch = /^\/pulls\/(\d+)\/files\?per_page=100$/.exec(route);
+    if (fileMatch) return clone(options.files?.[fileMatch[1]] || [{filename: 'assets/pick-reasons.css', status: 'modified'}]);
     if (route === '/git/ref/heads/main') return {object: {sha: currentCommit}};
     if (route === '/git/commits/' + BASE) return {tree: {sha: BASE_TREE}};
     if (route === '/git/commits/' + CURRENT) return {tree: {sha: CURRENT_TREE}};
@@ -84,7 +88,7 @@ function server(fixture, options = {}) {
 }
 
 const publish = (f, s, overrides = {}) => D.publish({root: f.root, proposal: f.proposal, attestation: f.attestation, audit: f.audit, env: ENV, now: NOW, api: s.api, ...overrides});
-const openPull = (number, ref = 'feature/ordinary', extra = {}) => ({number, draft: false, head: {ref, repo: {full_name: D.REPOSITORY}}, ...extra});
+const openPull = (number, ref = 'feature/ordinary', extra = {}) => ({number, state: 'open', draft: false, base: {ref: 'main'}, head: {ref, repo: {full_name: D.REPOSITORY}}, ...extra});
 
 test('missing or invalid GitHub tokens cannot issue a request', () => {
   let requests = 0;
@@ -103,15 +107,15 @@ test('publication requires the exact trusted repository and main workflow identi
   }
 });
 
-test('draft and ready-for-review bot PRs both block additional drafts', async t => {
+test('draft and ready-for-review bot PRs both block another draft in their own scope', async t => {
   const f = fixture(t);
   for (const draft of [true, false]) {
     const s = server(f, {pages: [[openPull(17, 'bot/improvement-older', {draft})]]});
-    const gate = await D.preflight({audit: f.audit, env: ENV, now: NOW, api: s.api});
-    assert.equal(gate.status, 'pending-review'); assert.equal(gate.canDraft, false); assert.equal(gate.pullRequest.number, 17);
+    const gate = await D.preflight({audit: f.audit, focus: 'usability', env: ENV, now: NOW, api: s.api});
+    assert.equal(gate.status, 'pending-review'); assert.equal(gate.canDraft, false); assert.equal(gate.queue.open[0].number, 17);
     const result = await publish(f, s);
     assert.equal(result.status, 'pending-review'); assert.equal(result.published, false);
-    assert.equal(s.writes().length, 0); assert.ok(s.calls.every(call => call.route.startsWith('/pulls?')));
+    assert.equal(s.writes().length, 0);
   }
 });
 
@@ -123,7 +127,7 @@ test('pending-PR lookup follows bounded pages and fails closed when the queue ca
   for (const options of [{pages: [full, full, full]}, {pages: [Array(101).fill(openPull(1))]}, {pages: [full], failRoute: '/pulls?state=open&per_page=100&page=2'}]) {
     const s = server(f, options);
     await assert.rejects(publish(f, s), /queue|Mock GitHub/);
-    assert.equal(s.writes().length, 0); assert.ok(s.calls.length <= 3);
+    assert.equal(s.writes().length, 0); assert.ok(s.calls.filter(call => call.route.startsWith('/pulls?')).length <= 3);
   }
   await assert.rejects(D.pendingDraft(async () => ({message: 'not a list'})), /queue/);
 });
@@ -132,6 +136,79 @@ test('ordinary and foreign-fork PRs do not impersonate this repository bot queue
   const f = fixture(t), s = server(f, {pages: [[openPull(9), openPull(10, 'bot/improvement-fork', {head: {ref: 'bot/improvement-fork', repo: {full_name: 'someone/fork'}}})]]});
   const result = await D.preflight({audit: f.audit, env: ENV, now: NOW, api: s.api});
   assert.equal(result.status, 'ready'); assert.equal(result.canDraft, true); assert.equal(s.writes().length, 0);
+});
+
+test('balanced preflight advances despite the legacy usability draft and saves a readable backlog', async t => {
+  const f = fixture(t), s = server(f, {pages: [[openPull(22, 'bot/improvement-48372416483-1')]]});
+  const gate = await D.preflight({root: f.root, audit: f.audit, env: ENV, now: NOW, api: s.api});
+  assert.equal(gate.schemaVersion, 2); assert.equal(gate.selectedTask, 'consistency'); assert.equal(gate.canDraft, true);
+  assert.equal(gate.queue.open[0].taskId, 'usability');
+  const out = path.join(f.root, 'reports');
+  D.writeResult(gate, out, 'queue');
+  const saved = JSON.parse(fs.readFileSync(path.join(out, 'queue.json'), 'utf8'));
+  assert.deepEqual(saved, gate);
+  const md = fs.readFileSync(path.join(out, 'queue.md'), 'utf8');
+  assert.match(md, /pull\/22/); assert.match(md, /Prioritized work/); assert.match(md, /Last seven days/);
+});
+
+test('failed preflight CLI preserves only a trusted checkout identity for report-only fallback', t => {
+  const f = fixture(t), reportDir = path.join(f.root, 'reports'), outputDir = path.join(f.root, 'gate');
+  fs.mkdirSync(reportDir);
+  const fresh = {...f.audit, generatedAt: new Date().toISOString()};
+  fs.writeFileSync(path.join(reportDir, 'audit-report.json'), JSON.stringify(fresh));
+  for (const invalidIdentity of [false, true]) {
+    const run = spawnSync(process.execPath, [path.join(ROOT, 'scripts/improvement_draft_pr.cjs'), 'preflight',
+      '--report-dir', reportDir, '--output-dir', outputDir], {encoding: 'utf8', timeout: 10000,
+      env: {...process.env, ...ENV, GH_TOKEN: '', ...(invalidIdentity ? {GITHUB_REF: 'refs/heads/untrusted'} : {})}});
+    assert.equal(run.status, 0, run.stderr);
+    const saved = JSON.parse(fs.readFileSync(path.join(reportDir, 'queue.json'), 'utf8'));
+    assert.equal(saved.status, 'blocked'); assert.equal(saved.canDraft, false); assert.equal(saved.selectedTask, null); assert.equal(saved.queue, null);
+    assert.equal(saved.baseCommit, invalidIdentity ? null : BASE);
+    assert.ok(!run.stdout.includes(ENV.GH_TOKEN));
+  }
+});
+
+test('publisher creates a third independent draft with two other scopes already open', async t => {
+  const f = fixture(t), s = server(f, {pages: [[openPull(20, 'bot/improvement-consistency'), openPull(21, 'bot/improvement-analytics')]],
+    files: {20: [{filename: 'assets/homepage-feed.js', status: 'modified'}], 21: [{filename: 'assets/pick-reasons.js', status: 'modified'}]}});
+  const gate = await D.preflight({audit: f.audit, env: ENV, now: NOW, api: s.api});
+  assert.equal(gate.canDraft, true); assert.equal(gate.selectedTask, 'usability');
+  assert.equal((await publish(f, s)).published, true);
+  assert.deepEqual(s.writes().map(call => call.route), ['/git/trees', '/git/commits', '/git/refs', '/pulls']);
+  assert.match(s.writes().at(-1).body.body, /Up to three independent proposals/);
+});
+
+test('publisher rechecks live files instead of trusting an earlier available queue', async t => {
+  const f = fixture(t), options = {pages: [[]]}, s = server(f, options);
+  const gate = await D.preflight({audit: f.audit, focus: 'usability', env: ENV, now: NOW, api: s.api});
+  assert.equal(gate.canDraft, true);
+  options.pages[0] = [openPull(22, 'bot/improvement-newly-opened')];
+  const result = await publish(f, s);
+  assert.equal(result.published, false); assert.equal(result.status, 'pending-review');
+  assert.equal(s.writes().length, 0);
+  const lastQueueRead = s.calls.findLastIndex(call => call.route === '/pulls?state=open&per_page=100&page=1');
+  const treeRead = s.calls.findLastIndex(call => call.route.startsWith('/git/trees/'));
+  assert.ok(lastQueueRead > treeRead);
+});
+
+test('publisher refuses a scope rejected after the proposal was prepared', async t => {
+  const f = fixture(t), closedAt = new Date(NOW - 60000).toISOString();
+  const rejected = openPull(22, 'bot/improvement-rejected', {state: 'closed', closed_at: closedAt, updated_at: closedAt, merged_at: null});
+  const s = server(f, {closedPages: [[rejected]]});
+  const result = await publish(f, s);
+  assert.equal(result.published, false); assert.equal(result.status, 'cooldown'); assert.equal(result.selectedTask, null);
+  assert.equal(s.writes().length, 0);
+});
+
+test('unknown pending files or unavailable queue history never permit publication', async t => {
+  const f = fixture(t);
+  for (const options of [
+    {pages: [[openPull(22, 'bot/improvement-unknown')]], files: {22: [{filename: 'index.html', status: 'modified'}]}},
+    {failRoute: '/pulls?state=closed&sort=updated&direction=desc&per_page=100&page=1'},
+    {pages: [[openPull(22, 'bot/improvement-unknown')]], failRoute: '/pulls/22/files?per_page=100'},
+  ]) {
+    const s = server(f, options); await assert.rejects(publish(f, s), /scope|Mock GitHub/); assert.equal(s.writes().length, 0);
+  }
 });
 
 test('baseline failures block both preflight editing and publication before API requests', async t => {
@@ -242,16 +319,20 @@ test('GitHub client uses only the fixed repository, safe transport options, and 
     calls.push({url, options}); return new Response(JSON.stringify({ok: true}), {status: 200});
   });
   await client('/git/ref/heads/main'); await client('/git/trees', {base_tree: BASE_TREE, tree: []});
+  await client('/pulls?state=closed&sort=updated&direction=desc&per_page=100&page=1');
+  await client('/pulls/22/files?per_page=100');
   for (const {url, options} of calls) {
     assert.ok(url.startsWith(D.API + '/')); assert.equal(options.redirect, 'error'); assert.equal(options.credentials, 'omit');
     assert.equal(options.headers.Authorization, 'Bearer ' + ENV.GH_TOKEN); assert.ok(options.signal instanceof AbortSignal);
   }
   assert.equal(calls[0].options.method, 'GET'); assert.equal(calls[0].options.body, undefined); assert.equal(calls[1].options.method, 'POST');
   const count = calls.length;
-  for (const route of ['https://evil.invalid', '/git/ref/heads/topic', '/git/refs/heads/main', '/pulls/42/merge', '/pulls/42/reviews', '/pulls?state=open&per_page=100&page=4', '/git/trees/../../main', '/actions/permissions']) {
+  for (const route of ['https://evil.invalid', '/git/ref/heads/topic', '/git/refs/heads/main', '/pulls/42/merge', '/pulls/42/reviews', '/pulls?state=open&per_page=100&page=4', '/pulls?state=closed&sort=updated&direction=desc&per_page=100&page=4', '/pulls/22/files?per_page=100&page=1', '/pulls/0/files?per_page=100', '/git/trees/../../main', '/actions/permissions']) {
     await assert.rejects(client(route), /not approved/);
   }
   await assert.rejects(client('/git/ref/heads/main', {sha: NEW_COMMIT}), /write endpoint/);
+  await assert.rejects(client('/pulls/22/files?per_page=100', {}), /write endpoint/);
+  await assert.rejects(client('/pulls?state=closed&sort=updated&direction=desc&per_page=100&page=1', {}), /write endpoint/);
   assert.equal(calls.length, count);
 });
 

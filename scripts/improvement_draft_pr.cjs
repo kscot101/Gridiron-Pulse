@@ -9,6 +9,7 @@ const crypto = require('node:crypto');
 const {validateProposal} = require('./improvement_edit_policy.cjs');
 const {compactAudit} = require('./cloudflare_improvement_review.cjs');
 const {readJson, verifyAttestation} = require('./improvement_edit_checks.cjs');
+const {TASK_IDS, listOpen, inspectQueue, queueMarkdown} = require('./improvement_queue.cjs');
 const ROOT = path.resolve(__dirname, '..');
 const REPOSITORY = 'kscot101/Gridiron-Pulse';
 const API = 'https://api.github.com/repos/' + REPOSITORY;
@@ -25,7 +26,7 @@ function runIdentity(env) {
 function githubClient(env, fetchImpl = fetch) {
   if (typeof env.GH_TOKEN !== 'string' || !/^[\x21-\x7e]{20,512}$/.test(env.GH_TOKEN)) throw new Error('A job-scoped GitHub token is required');
   return async function request(route, body) {
-    if (typeof route !== 'string' || !/^\/(?:pulls(?:\?state=open&per_page=100&page=[1-3])?|git\/(?:ref\/heads\/main|commits(?:\/[a-f0-9]{40})?|trees(?:\/[a-f0-9]{40}\?recursive=1)?|refs))$/.test(route)) throw new Error('GitHub endpoint is not approved');
+    if (typeof route !== 'string' || !/^\/(?:pulls(?:\?state=open&per_page=100&page=[1-3]|\?state=closed&sort=updated&direction=desc&per_page=100&page=[1-3]|\/[1-9]\d{0,15}\/files\?per_page=100)?|git\/(?:ref\/heads\/main|commits(?:\/[a-f0-9]{40})?|trees(?:\/[a-f0-9]{40}\?recursive=1)?|refs))$/.test(route)) throw new Error('GitHub endpoint is not approved');
     const isWrite = body !== undefined;
     if (isWrite && !['/pulls', '/git/trees', '/git/commits', '/git/refs'].includes(route)) throw new Error('GitHub write endpoint is not approved');
     const response = await fetchImpl(API + route, {
@@ -55,27 +56,20 @@ function githubClient(env, fetchImpl = fetch) {
 }
 
 async function pendingDraft(api) {
-  for (let page = 1; page <= 3; page++) {
-    const pulls = await api('/pulls?state=open&per_page=100&page=' + page);
-    if (!Array.isArray(pulls) || pulls.length > 100) throw new Error('Could not verify the pending pull-request queue');
-    for (const pull of pulls) {
-      if (pull?.head?.repo?.full_name === REPOSITORY && typeof pull.head.ref === 'string' && pull.head.ref.startsWith(BRANCH_PREFIX)) {
-        if (!Number.isSafeInteger(pull.number) || pull.number < 1) throw new Error('Invalid pending pull request');
-        return {number: pull.number, url: 'https://github.com/' + REPOSITORY + '/pull/' + pull.number};
-      }
-    }
-    if (pulls.length < 100) return null;
-  }
-  throw new Error('Pull-request queue exceeded the bounded lookup');
+  // Compatibility helper for callers that only need the first pending link.
+  // Scheduling and publication use the complete, independently classified queue.
+  const [pull] = await listOpen(api);
+  return pull ? {number: pull.number, url: 'https://github.com/' + REPOSITORY + '/pull/' + pull.number} : null;
 }
 
-async function preflight({root = ROOT, audit, env = process.env, now = Date.now(), api} = {}) {
+async function preflight({root = ROOT, audit, focus = 'balanced', env = process.env, now = Date.now(), api} = {}) {
+  if (!['balanced', ...TASK_IDS].includes(focus)) throw new Error('Invalid queue focus');
   const identity = runIdentity(env);
   const facts = compactAudit(audit, now, identity.baseCommit);
-  if (facts.summary.counts.fail > 0) return {status: 'blocked', canDraft: false, reason: 'Baseline site checks failed; this run can produce a review only.'};
-  const pending = await pendingDraft(api || githubClient(env));
-  if (pending) return {status: 'pending-review', canDraft: false, reason: 'An existing bot pull request needs review before another edit is prepared.', pullRequest: pending};
-  return {status: 'ready', canDraft: true, reason: 'Baseline checks and the pending-proposal gate allow one draft attempt.', baseCommit: identity.baseCommit};
+  const meta = {schemaVersion: 2, baseCommit: identity.baseCommit, generatedAt: new Date(now).toISOString(), requestedFocus: focus};
+  if (facts.summary.counts.fail > 0) return {...meta, status: 'blocked', canDraft: false, selectedTask: null, queue: null, reason: 'Baseline site checks failed; this run can produce a review only.'};
+  const result = await inspectQueue(api || githubClient(env), {now, focus, warnings: facts.summary.counts.warning});
+  return {...meta, ...result};
 }
 
 function entries(tree) {
@@ -130,8 +124,8 @@ function pullBody(validated, attestation, identity, facts, driftCount, currentCo
     '- Check the affected page on desktop and a narrow phone viewport, including keyboard navigation.',
     ...p.manualChecks.map(check => '- ' + humanText(check)),
     '- Confirm visible status messages, sample sizes and the meaning of the existing numbers remain accurate.', '',
-    'The checks do not prove visual quality, accessibility compliance or better predictions. No browser preview was produced. Only existing supplied data and approved source text were used; this run did not perform new data research.', '',
-    'The bot does not approve or merge pull requests, deploy Workers, change account settings or alter saved forecast history. It waits while any bot proposal remains open. Ordinary data refreshes continue separately.', '',
+    'The checks do not prove visual quality, accessibility compliance or better predictions. No browser preview was produced. No dataset was ingested or forecasting formula changed. Separate analytics and release-metadata evidence is saved in the validation run artifacts.', '',
+    'The bot does not approve or merge pull requests, deploy Workers, change account settings or alter saved forecast history. Up to three independent proposals may remain open, with one per approved scope and no shared files. Closing a bot proposal without merging pauses that scope for seven days. Ordinary data refreshes continue separately.', '',
   ].join('\n');
 }
 
@@ -141,8 +135,6 @@ async function publish({root = ROOT, proposal, attestation, audit, env = process
   verifyAttestation(attestation, validated, now);
   const facts = compactAudit(audit, now, identity.baseCommit);
   if (facts.summary.counts.fail) throw new Error('Baseline checks failed; no draft is allowed');
-  const pending = await pendingDraft(client);
-  if (pending) return {status: 'pending-review', published: false, reason: 'Another bot proposal is already open.', pullRequest: pending};
   const head = await client('/git/ref/heads/main'), currentCommit = head?.object?.sha;
   if (!/^[a-f0-9]{40}$/.test(currentCommit || '')) throw new Error('Could not read current main commit');
   const current = await client('/git/commits/' + currentCommit);
@@ -155,6 +147,11 @@ async function publish({root = ROOT, proposal, attestation, audit, env = process
     const entry = drift.after.get(file.path);
     if (entry?.mode !== '100644' || entry?.type !== 'blob' || entry?.sha !== gitBlob(file.before)) throw new Error('An edited file no longer matches its tested baseline');
   }
+  // Re-read GitHub at publication time, after validation and source-tree checks.
+  // Never trust the earlier gate artifact or model text to reserve a scope.
+  const queue = await inspectQueue(client, {now, focus: validated.proposal.taskId,
+    warnings: facts.summary.counts.warning, changedPaths: validated.files.map(file => file.path)});
+  if (!queue.canDraft || queue.selectedTask !== validated.proposal.taskId) return {...queue, published: false};
   const tree = await client('/git/trees', {base_tree: current.tree.sha, tree: validated.files.map(file => ({path: file.path, mode: '100644', type: 'blob', content: file.after}))});
   if (!/^[a-f0-9]{40}$/.test(tree?.sha || '')) throw new Error('GitHub did not confirm the draft tree');
   const title = '[Bot] ' + humanText(validated.proposal.title).replace(/\s+/g, ' ').slice(0, 160);
@@ -173,7 +170,9 @@ function writeResult(result, outputDir, filename) {
   const directory = path.resolve(outputDir);
   fs.mkdirSync(directory, {recursive: true});
   if (fs.lstatSync(directory).isSymbolicLink()) throw new Error('Invalid output directory');
-  for (const [name, content] of [[filename + '.json', JSON.stringify(result, null, 2) + '\n'], [filename + '.md', '# Gridiron edit ' + filename + '\n\n**' + result.status.toUpperCase() + '**\n\n' + result.reason + '\n\n' + (result.pullRequest ? '[Review the pull request](' + result.pullRequest.url + ')\n' : '')]]) {
+  const markdown = ['gate', 'queue'].includes(filename) ? queueMarkdown(result)
+    : '# Gridiron edit ' + filename + '\n\n**' + result.status.toUpperCase() + '**\n\n' + result.reason + '\n\n' + (result.pullRequest ? '[Review the pull request](' + result.pullRequest.url + ')\n' : '');
+  for (const [name, content] of [[filename + '.json', JSON.stringify(result, null, 2) + '\n'], [filename + '.md', markdown]]) {
     const fd = fs.openSync(path.join(directory, name), fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_TRUNC | fs.constants.O_NOFOLLOW, 0o644);
     try { fs.writeFileSync(fd, content); } finally { fs.closeSync(fd); }
   }
@@ -182,24 +181,32 @@ function writeResult(result, outputDir, filename) {
 async function main(args) {
   const operation = args.shift();
   if (!['preflight', 'publish'].includes(operation)) throw new Error('Invalid operation');
-  const options = {reportDir: 'improvement-report', proposalDir: 'improvement-edit', validationDir: 'improvement-validation', outputDir: operation === 'preflight' ? 'improvement-gate' : 'improvement-publication'};
-  const flags = {'--report-dir': 'reportDir', '--proposal-dir': 'proposalDir', '--validation-dir': 'validationDir', '--output-dir': 'outputDir'};
+  const options = {focus: 'balanced', reportDir: 'improvement-report', proposalDir: 'improvement-edit', validationDir: 'improvement-validation', outputDir: operation === 'preflight' ? 'improvement-gate' : 'improvement-publication'};
+  const flags = {'--focus': 'focus', '--report-dir': 'reportDir', '--proposal-dir': 'proposalDir', '--validation-dir': 'validationDir', '--output-dir': 'outputDir'};
   for (let index = 0; index < args.length; index++) {
     if (!Object.hasOwn(flags, args[index]) || !args[index + 1]) throw new Error('Invalid arguments');
     options[flags[args[index]]] = args[++index];
   }
+  if (!['balanced', ...TASK_IDS].includes(options.focus)) throw new Error('Invalid queue focus');
   let result;
   try {
     const audit = readJson(path.resolve(options.reportDir, 'audit-report.json'), 1024 * 1024);
-    result = operation === 'preflight' ? await preflight({audit}) : await publish({audit,
+    result = operation === 'preflight' ? await preflight({audit, focus: options.focus}) : await publish({audit,
       proposal: readJson(path.resolve(options.proposalDir, 'proposal.json')),
       attestation: readJson(path.resolve(options.validationDir, 'validation.json'), 65536)});
   } catch (error) {
-    result = {status: 'blocked', canDraft: false, published: false, reason: error.httpStatus === 403 ? 'GitHub denied the draft action. Check Settings → Actions → General → Allow GitHub Actions to create and approve pull requests.' : 'Required evidence, validation or GitHub checks could not be confirmed. No automatic retry or site merge was attempted.'};
+    // An unavailable GitHub lookup must still permit a report-only review of
+    // fresh evidence. Keep its checkout identity only when this trusted run can
+    // independently establish it; an invalid identity remains unverifiable.
+    let baseCommit = null;
+    try { baseCommit = runIdentity(process.env).baseCommit; } catch { /* Fail closed. */ }
+    result = {schemaVersion: 2, baseCommit, generatedAt: new Date().toISOString(), requestedFocus: options.focus, selectedTask: null, queue: null,
+      status: 'blocked', canDraft: false, published: false, reason: error.httpStatus === 403 ? 'GitHub denied the draft action. Check Settings → Actions → General → Allow GitHub Actions to create and approve pull requests.' : 'Required evidence, validation or GitHub checks could not be confirmed. No automatic retry or site merge was attempted.'};
     if (operation === 'publish') process.exitCode = 1;
   }
   writeResult(result, options.outputDir, operation === 'preflight' ? 'gate' : 'publication');
-  console.log(JSON.stringify({status: result.status, canDraft: result.canDraft === true, published: result.published === true, pullRequest: result.pullRequest?.url || null}));
+  if (operation === 'preflight') writeResult(result, options.reportDir, 'queue');
+  console.log(JSON.stringify({status: result.status, canDraft: result.canDraft === true, selectedTask: result.selectedTask || null, published: result.published === true, pullRequest: result.pullRequest?.url || null}));
 }
 
 module.exports = {REPOSITORY, API, BRANCH_PREFIX, runIdentity, githubClient, pendingDraft, preflight, generatedData, dataOnlyDrift, gitBlob, humanText, pullBody, publish, writeResult};

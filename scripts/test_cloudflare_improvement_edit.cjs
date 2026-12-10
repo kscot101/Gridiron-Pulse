@@ -71,6 +71,37 @@ test('balanced task selection is deterministic across retries and uses UTC fallb
   assert.throws(() => A.selectTask('anything', {}, NOW));
 });
 
+test('GitHub inference requires a fresh queue selecting exactly the requested scope', async () => {
+  const f = fixture(); let calls = 0;
+  const queue = {schemaVersion: 2, generatedAt: new Date(NOW).toISOString(), baseCommit: SHA, canDraft: true, selectedTask: 'usability',
+    queue: {capacity: 3, open: [], tasks: ['consistency', 'analytics', 'usability'].map(taskId => ({taskId, status: taskId === 'usability' ? 'selected' : 'available', priority: 50})),
+      progress: {open: 0, merged: 0, closedUnmerged: 0}, history: {complete: true}}};
+  const options = {env: {...ENV, GITHUB_ACTIONS: 'true'}, fetchImpl: async () => { calls++; return success(); }};
+  try {
+    assert.equal((await run(f, options)).status, 'failed'); assert.equal(calls, 0);
+    fs.writeFileSync(path.join(f.reportDir, 'queue.json'), JSON.stringify(queue));
+    assert.equal((await run(f, options)).proposed, true); assert.equal(calls, 1);
+    queue.selectedTask = 'analytics';
+    queue.queue.tasks.forEach(task => { task.status = task.taskId === 'analytics' ? 'selected' : 'available'; });
+    fs.writeFileSync(path.join(f.reportDir, 'queue.json'), JSON.stringify(queue));
+    assert.equal((await run(f, options)).status, 'failed'); assert.equal(calls, 1);
+  } finally { f.clean(); }
+});
+
+test('analytics explanations receive fresh lab results without gaining edit authority', () => {
+  const f = fixture();
+  try {
+    fs.writeFileSync(path.join(f.reportDir, 'analytics-summary.json'), JSON.stringify({schemaVersion: 1, generatedAt: new Date(NOW).toISOString(), sourceCommit: SHA, status: 'evaluated',
+      paired: [{position: 'QB', sample: 115, trialMae: 60.42, baselineMae: 56.50}], limitation: 'Stored timestamps are not independent proof of pregame capture.'}));
+    const input = A.buildMessages({...f, focus: 'analytics', now: NOW, env: ENV});
+    const context = JSON.parse(input.messages[1].content);
+    assert.equal(context.independentEvidence.analyticsLab.paired[0].sample, 115);
+    assert.deepEqual(context.files.map(file => file.path), ['assets/pick-reasons.js']);
+    assert.match(input.messages[0].content, /Never hardcode report measurements/);
+    assert.match(context.independentEvidence.analyticsLab.limitation, /not independent/);
+  } finally { f.clean(); }
+});
+
 test('one request has fixed model, JSON mode, bounded input, safe headers and no tools', async () => {
   const f = fixture(); let calls = 0;
   try {
@@ -388,11 +419,15 @@ test('all real repository task windows and eleven evidence sources fit the reque
       timestamps: Object.fromEntries(['generatedAt', 'sourceGeneratedAt', 'fetchedAt', 'checkedAt'].map(key => [key, {value: new Date(NOW - 3600000).toISOString(), status: 'stale', ageSeconds: 3600}])),
       ...(spec.id === 'homepage-refresh-status' ? {workflowRun: '1234567890', reportedOk: false, historyWarmupComplete: false, sourceTimestampStatus: 'missing'} : {})}));
     f.saveAudit();
+    fs.writeFileSync(path.join(f.reportDir, 'analytics-summary.json'), JSON.stringify({schemaVersion: 1, generatedAt: new Date(NOW).toISOString(), sourceCommit: SHA, status: 'evaluated',
+      limits: 'Saved observations only. '.repeat(100)}));
     for (const focus of ['consistency', 'analytics', 'usability', 'balanced']) {
       const input = A.buildMessages({root: ROOT, reportDir: f.reportDir, focus, now: NOW, env: {...ENV, GITHUB_RUN_NUMBER: '3'}});
       const context = JSON.parse(input.messages[1].content);
       assert.ok(input.inputBytes <= A.MAX_INPUT_BYTES, focus + ': ' + input.inputBytes);
       assert.equal(context.audit.publicEvidence.length, ENDPOINTS.length); assert.equal(context.audit.findings.length, 12); assert.equal(context.audit.findingsOmitted, 1);
+      assert.deepEqual(context.audit.timestampTuple, ['value', 'status', 'ageSeconds']);
+      assert.equal(context.audit.publicEvidence[0].timestamps.generatedAt[1], 'stale');
       assert.match(context.ownerPreferences, /transparent homepage sidebar/); assert.match(context.ownerPreferences, /wide combined player chart/);
       assert.ok(!context.ownerPreferences.includes("First version's scope"));
       assert.ok(context.files.length > 0); assert.ok(context.files.every(file => file.editableContent.length > 0));
@@ -424,7 +459,9 @@ test('CLI prepare-only writes named artifacts and a small JSON status without AI
   try {
     f.audit.generatedAt = new Date().toISOString(); f.saveAudit();
     const env = {...process.env};
-    for (const name of ['CLOUDFLARE_WORKERS_PLAN', 'CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_AI_API_TOKEN', 'GITHUB_SHA']) delete env[name];
+    // This fixture simulates a local preview, even when its test runner is CI.
+    // Production Actions inference is separately tested with a selected queue.
+    for (const name of ['CLOUDFLARE_WORKERS_PLAN', 'CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_AI_API_TOKEN', 'GITHUB_SHA', 'GITHUB_ACTIONS']) delete env[name];
     const result = spawnSync(process.execPath, [path.join(ROOT, 'scripts/cloudflare_improvement_edit.cjs'), '--prepare-only', '--focus', 'usability', '--report-dir', f.reportDir, '--output-dir', f.outputDir], {env, encoding: 'utf8', timeout: 10000});
     assert.equal(result.status, 0, result.stderr);
     assert.deepEqual(JSON.parse(result.stdout), {status: 'prepared', proposed: false, requestCount: 0});
