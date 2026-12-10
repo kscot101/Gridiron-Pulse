@@ -2,9 +2,11 @@
 
 ## Purpose
 
-Help a visitor understand what changed in football performance, why it matters,
-and how much evidence supports the conclusion. Prioritize trustworthy numbers,
-clear explanations, and a useful experience on phones.
+The primary audience is people researching NFL player props. Help a visitor
+compare a specific player, statistic and user-entered line with the available
+evidence, understand workload changes and matchup context, and return to useful
+research. Prioritize trustworthy numbers, clear explanations and a useful
+experience on phones.
 
 Repository: kscot101/Gridiron-Pulse
 Public site: https://kscot101.github.io/Gridiron-Pulse/
@@ -22,6 +24,15 @@ Public site: https://kscot101.github.io/Gridiron-Pulse/
 ## Priorities and starting backlog
 
 These are candidates, not completed features or proven predictive improvements.
+
+Visitor value comes before the number of automated edits. The prop research page
+at `props.html` provides a manual line comparison, recorded-game chart, workload
+context and saved/shareable settings. Check the actual source and publication
+evidence before describing this feature as live. It does not supply sportsbook
+prices or next-game probabilities. Prefer explanations that help someone research
+their player and line; do not equate historical over rates with betting value.
+The new page remains outside the bot's existing bounded edit policy. Recommend a
+separate reviewed feature change when a useful improvement needs those files.
 
 1. Verify that the same statistic, player, season and time window agree across
    pages. Preserve distinct model labels when forecasts legitimately disagree.
