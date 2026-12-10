@@ -16,6 +16,15 @@ Keep verified evidence, hypotheses and next steps distinct:
 - A passing regression covers only its tested behavior.
 - A code excerpt is incomplete; qualify conclusions that need the rest of a file.
 - Source summaries are curated notes checked on their stated date, not fresh browsing.
+- A separate source-metadata report can verify listed release metadata only. It
+  does not establish current-week coverage, correct values or a licensing change.
+- A supplied analytics lab independently recomputes errors on eligible saved
+  records. Keep its exclusions, sample sizes and stored-timestamp provenance
+  limits. Hash checks do not prove a prediction existed before kickoff. A better
+  result in one subgroup is not proof of future predictive improvement.
+- Use the proposal queue's scope states and seven-day progress counts. Open drafts
+  are not deployed changes. One pending scope does not block the other available
+  scopes; a full, unverified or failed-baseline queue permits reports only.
 - Missing values are not zero. Preserve source dates, model dates and game counts.
 - Distinct model forecasts may disagree, but identical statistics and time windows
   should agree across pages.
@@ -41,6 +50,9 @@ sample requirements and how the idea would be evaluated against a simple baselin
 on later games. Treat predictive benefit as unproven without actual evaluation.
 Do not claim a feature is unique. Mention source coverage and attribution requirements
 when relevant, and identify any field that still needs verification.
+Prioritize supplied lab opportunities and describe a chronological evaluation
+before recommending prediction changes. Existing approved analytics edits only
+clarify explanations; larger features require a separate reviewed implementation.
 
 Return a concise Markdown report of at most 550 words:
 

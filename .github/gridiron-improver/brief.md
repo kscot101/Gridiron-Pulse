@@ -55,8 +55,12 @@ describe a feature as descriptive or experimental. Preserve original forecasts.
 ## Current automation scope
 
 The workflow supports `check-site`, `ai-review`, and `draft-edit`. It collects
-public evidence before any optional Cloudflare request. Dated source notes are
-curated context, not live web research. The model has no browsing, shell, or
+public evidence before any optional Cloudflare request. A deterministic analytics
+lab measures eligible saved forecasts and reports data coverage, exclusions and
+three analytical development opportunities. On scheduled and manual runs, a fixed
+three-source watcher observes public release metadata; it does not ingest datasets
+or establish current-week coverage. Dated source notes remain curated context.
+The model has no browsing, shell, or
 file-access tools. One workflow run makes at most one inference request using the
 fixed configured Free-compatible model, with no retries or paid fallback.
 
@@ -86,19 +90,29 @@ syntax checks and eight regression checks run in isolated Docker without network
 access or secrets. Concrete runtime image IDs are recorded for each run; their tags
 can refresh between runs. The workflow publishes drafts only, with validation evidence and manual checks. It
 contains no approval, merge, deployment, model-setting, or account-setting changes.
-At most one `bot/improvement-*` PR remains open. If a pending draft or audit failure
-blocks editing, the run uses report-only review before inference.
+At most three same-repository `bot/improvement-*` PRs may remain open, with one per
+approved scope and no overlapping files. The queue classifies proposals by actual
+changed files, not model-written titles. It checks GitHub again before publishing.
+An unverified queue, full queue, blocked requested scope or audit failure routes
+the run to report-only review before inference. It keeps evaluating the saved data.
 
-Closing an unmerged draft does not automatically add the idea to a rejection history.
-A similar proposal can recur unless the project brief records the relevant preference.
+The queue reports open drafts and merged or closed-unmerged proposals from the
+last seven days. Closing an unmerged draft puts its entire scope on a seven-day
+cooldown. That is temporary feedback, not permanent memory of a rejected idea;
+record lasting preferences in this brief. Merged proposals free their scope.
 
 For scheduled runs, `GRIDIRON_AI_REVIEW=true` is the master AI switch and
-`GRIDIRON_AUTO_DRAFT=true` selects draft attempts. `balanced` focus rotates among
-the three tasks. Repository variables and actual run outcomes determine whether
+`GRIDIRON_AUTO_DRAFT=true` selects draft attempts. `balanced` selects the highest
+priority available scope: consistency when audit warnings exist, then analytics,
+then usability (otherwise consistency follows those two). An explicit focus never
+silently switches scope. Repository variables and actual run outcomes determine whether
 this stage is enabled and has succeeded; do not infer either from this brief.
 
 Automated checks establish only what they test. This bot does not render a browser,
-capture screenshots, produce a review preview, measure visitor behavior, or establish
-prediction accuracy. Source review identifies usability hypotheses; manual visual
+capture screenshots, produce a review preview or measure visitor behavior. The lab
+measures errors only for the eligible saved sample; stored timestamps and hashes
+do not independently establish that a forecast existed before kickoff. Small
+subgroups or a lower past error do not establish future predictive benefit.
+Source review identifies usability hypotheses; manual visual
 checks and visitor feedback are still needed. Preserve the owner's design preferences
 and explain any remaining uncertainty in the proposal.

@@ -1,4 +1,4 @@
-# Gridiron Pulse improvement bot — checks, reviews, and draft edits
+# Gridiron Pulse improvement bot — evidence, analytics and independent drafts
 
 The bot runs in GitHub Actions. Its edit stage prepares one small improvement,
 tests it in an isolated environment, and can open a **draft pull request** for
@@ -13,20 +13,75 @@ test run, or published draft.
 
 | Mode | Behavior |
 | --- | --- |
-| `check-site` | Runs the existing consistency checks and collects public page/feed evidence. Makes no AI request. |
+| `check-site` | Runs consistency checks, collects public page/feed evidence and evaluates saved forecasts. Manual/scheduled runs also observe fixed dataset metadata; main-branch runs inspect the proposal queue. Makes no AI request. |
 | `ai-review` | Sends a bounded evidence packet to Cloudflare Workers AI and saves recommendations. Makes at most one inference request. |
 | `draft-edit` | When the edit gates pass, asks for one bounded patch, validates it, runs the approved checks, and publishes a draft PR if those steps succeed. Makes at most one inference request. |
 
 AI modes run only from `main`. Push-triggered runs perform checks without
-inference. A pending bot PR or a failed audit routes a requested draft run to
+inference. A blocked or unverified queue or a failed audit routes a requested draft run to
 report-only AI review before inference. The workflow does not request both a
 review and an edit in the same run. If an attempted edit is malformed, unsupported,
 empty, or fails testing, it stops without a second AI request.
 
-The bot does not conduct live web research, render a browser, produce a preview,
-or establish that a proposed change improves forecast accuracy. The audit fetches
-its fixed public site/feed endpoints; dated external source notes are curated
-context, not newly performed research.
+The bot now independently evaluates eligible saved forecasts and watches three
+fixed public dataset releases. It does not conduct open-ended web research, render
+a browser, produce a preview or establish that a proposed change improves future
+forecast accuracy. Dated external source notes remain curated context. Release
+metadata observations do not prove that a current week is complete or correct.
+
+## Analytics lab and free-source monitoring
+
+Each evidence run executes `scripts/improvement_analytics.py` using the existing
+forecast ledger and game/player data. It independently verifies stored forecast
+hashes and timing, excludes ineligible or unavailable rows, and measures absolute
+error and signed bias. Paired comparisons use the same player, game and statistic
+with comparable capture times. The report shows sample sizes and excluded rows.
+Hashes verify integrity against stored content; they do not independently prove
+that the forecast existed before kickoff. Read [the analytics lab guide](gridiron-analytics-lab.md)
+for eligibility, pairing and interpretation limits.
+
+The lab also reports three research opportunities: clearer model reliability,
+workload versus efficiency changes, and better opponent-position context. These
+are development tasks with evidence and evaluation gates. They are not newly
+published features. Production formulas and saved history remain outside the
+bot's edit policy, and no model is automatically promoted.
+
+On scheduled and manual runs, `scripts/improvement_research.cjs` makes at most
+three public metadata requests to fixed nflverse release endpoints: player stats,
+play-by-play and Next Gen Stats. It downloads no dataset assets, uses no credentials
+or paid search service, follows no redirects and retries no request. A failed or
+rate-limited request is reported as unverified. License and coverage notes are
+dated human-reviewed references; the watcher cannot independently certify them.
+
+Fresh, same-commit summaries can enter the AI evidence packet. Stale, malformed,
+oversized or mismatched artifacts stop preparation before inference. The model
+may use observed results to prioritize explanations, but it may not hardcode lab
+numbers into website copy or turn a descriptive result into an accuracy claim.
+
+## Prioritized queue and progress
+
+Up to **three** bot drafts may remain open, with **one per approved scope** and
+no overlapping files. The controller reads each matching PR's actual changed
+files, including drafts created before this queue was introduced. It ignores PR
+titles and bodies for classification. A pending usability draft can therefore
+coexist with an independent analytics or consistency draft.
+
+With `balanced` focus, audit warnings put consistency first; otherwise analytics
+comes first, followed by usability and consistency. The controller selects the
+highest-priority available scope. An explicitly requested focus never silently
+switches to a different scope. Selection permits one bounded proposal attempt;
+the model can still return no change when there is no useful supported edit.
+
+Closing an unmerged bot draft places that scope on a **seven-day cooldown**.
+Merging frees the scope. This is bounded feedback, not permanent memory of an
+idea: lasting preferences belong in the project brief. Each main-branch run
+reports open proposals and the last seven days of merged and closed-unmerged
+proposals. A report or an open draft is never counted as a live improvement.
+
+Queue and history lookups are bounded and fail closed when incomplete or
+unclassifiable. The publisher independently checks the live queue again just
+before its first write. Scheduled runs still evaluate analytics and produce
+reports when all three scopes are awaiting review.
 
 ## What the bot can edit
 
@@ -61,9 +116,10 @@ build a new analytical system.
 ## How a draft reaches review
 
 1. The audit collects current evidence and runs the existing checks.
-2. A gate checks for an open PR on a `bot/improvement-*` branch and for audit failures.
-   At most one such bot PR is kept open. A blocked edit uses report-only review.
-3. The selected task's source window, project preferences, and audit evidence go
+2. The analytics lab evaluates saved observations. The queue checks audit failures,
+   open bot PR files and recent closed history, then selects an available scope.
+   A blocked edit uses report-only review.
+3. The selected task's source window, project preferences, audit and bounded relevant evidence go
    into one bounded Cloudflare request. The model returns structured exact-text
    changes, not shell commands. Usability proposals also receive the homepage's
    linked stylesheet order so the model can change a rule in its owning file.
@@ -90,10 +146,8 @@ validation run linked from the PR is the bot pipeline's evidence, not a claim th
 all later PR checks have already completed.
 
 The publisher contains no PR approval, automatic merge, deployment, model switch,
-or account-setting change. Closing or merging the existing bot PR frees the next
-scheduled attempt to propose another small improvement. Closing a draft without
-merging does not record the rejected idea as a permanent exclusion; a later run
-can suggest a similar change. Record that preference in the project brief when needed.
+or account-setting change. Open scopes and the seven-day rejection cooldown govern
+the next proposal. Record permanent preferences in the project brief when needed.
 
 Node and Python image tags are refreshed between validation runs. The controller
 records the resolved image IDs and uses those IDs within that run, but the tags can
@@ -208,9 +262,9 @@ current repository variables before saying daily drafts are enabled.
 
 The daily schedule is **13:17 UTC**, about **8:17 AM Eastern in winter** and
 **9:17 AM Eastern in summer**. Scheduled jobs may start later. Scheduled focus is
-`balanced`, which selects one of consistency, analytics, and usability by workflow
-run number, rotating between the tasks. It does not combine all three into a
-larger patch, and skipped or manual runs can affect which task comes next.
+`balanced`, which selects the highest-priority available scope using current audit
+warnings, open proposals and the seven-day rejection cooldown. It does not combine
+all three scopes into a larger patch.
 
 Set `GRIDIRON_AUTO_DRAFT=false` to return scheduled AI to reports. Set
 `GRIDIRON_AI_REVIEW=false` to keep only site checks. Remove
@@ -224,7 +278,7 @@ retained for 30 days; workflow logs follow repository retention settings.
 
 | Artifact | Contents and meaning |
 | --- | --- |
-| `gridiron-site-check` | Public-source audit and existing check results. Always the starting evidence. |
+| `gridiron-site-check` | Audit, analytics lab and compact summaries; fixed-source metadata report on manual/scheduled runs; proposal queue and seven-day progress when inspected on main. Always the starting evidence. |
 | `gridiron-ai-review` | Recommendations or an explicit setup, quota, or failure status for report-only review. |
 | `gridiron-edit-proposal` | Proposed exact replacements and status; an accepted patch has `proposal.json`. A proposal is not evidence of a published change. |
 | `gridiron-edit-validation` | Candidate validation and approved test results. Passing checks do not replace visual review. |
@@ -239,17 +293,17 @@ the owner's normal merge and deployment process runs.
 | Outcome | Behavior |
 | --- | --- |
 | Missing account ID, token, or Free confirmation | Writes a setup status without making an AI request. |
-| An open `bot/improvement-*` PR or failed audit blocks a draft | Chooses report-only review before inference and explains the gate. |
+| Full/unverified queue, blocked requested scope or failed audit | Chooses report-only review before inference and explains the gate. Independent analytics evidence still runs. |
 | Free allocation exhausted or temporary capacity limit | Writes an unavailable/quota status and stops without retrying. |
 | Authentication error, model unavailable, or model requires Paid | Stops and requests a configuration check; no model switch or upgrade. |
 | Empty `changes` array | Reports no supported edit; creates no branch or PR. |
 | Invalid, oversized, stale, sensitive, or unauthorized patch | Rejects it; does not apply or publish it. |
 | Candidate checks fail | Saves validation evidence and does not publish a draft. |
-| Baseline changes, another bot draft appears, or GitHub denies creation | Stops publication; does not silently claim success. |
+| Baseline changes, a conflicting draft appears, the queue fills, or GitHub denies creation | Stops publication; does not silently claim success. |
 
 The ordinary audit remains available when it was produced, even if AI or a later
-edit stage fails. The bot does not update the backlog or mark an idea complete
-merely because a report was generated.
+edit stage fails. Queue progress is rebuilt from GitHub's PR history. The bot never
+marks an idea complete merely because a report was generated.
 
 ## Validate locally without calling Cloudflare
 
@@ -258,7 +312,10 @@ node --test scripts/test_improvement_audit.cjs
 node --test scripts/test_cloudflare_improvement_review.cjs
 node --test scripts/test_improvement_edit_policy.cjs
 node --test scripts/test_cloudflare_improvement_edit.cjs
+node --test scripts/test_improvement_queue.cjs scripts/test_improvement_context.cjs scripts/test_improvement_research.cjs
+python -m unittest discover -s scripts -p test_improvement_analytics.py
 node scripts/improvement_audit.cjs --offline --output-dir /tmp/gridiron-improvement-report
+python scripts/improvement_analytics.py --output-dir /tmp/gridiron-improvement-report
 node scripts/cloudflare_improvement_review.cjs --prepare-only --focus balanced --report-dir /tmp/gridiron-improvement-report
 node scripts/cloudflare_improvement_edit.cjs --prepare-only --focus usability --report-dir /tmp/gridiron-improvement-report --output-dir /tmp/gridiron-improvement-edit
 ```

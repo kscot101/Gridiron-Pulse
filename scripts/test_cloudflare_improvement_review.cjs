@@ -163,6 +163,29 @@ test('oversized instructions cannot bypass the bounded input budget', async () =
     assert.equal(result.status, 'failed'); assert.equal(calls, 0);
   } finally { f.clean(); }
 });
+
+test('large independent reports yield prompt space to every audit source and finding', () => {
+  const f = fixture();
+  try {
+    f.audit.checks = Array.from({length: 13}, (_, i) => ({id: 'finding-' + i, status: 'warning', detail: 'Detailed observed warning. '.repeat(10)}));
+    f.audit.summary.counts = {pass: 0, warning: 13, fail: 0, unverified: 0};
+    f.audit.network = ENDPOINTS.map(spec => ({...spec, fetchedAt: new Date(NOW).toISOString(), status: 'ok', validationStatus: 'warning',
+      timestamps: Object.fromEntries(['generatedAt', 'sourceGeneratedAt', 'fetchedAt', 'checkedAt'].map(key => [key, {value: new Date(NOW - 3600000).toISOString(), status: 'stale', ageSeconds: 3600}]))}));
+    fs.writeFileSync(path.join(f.reportDir, 'audit-report.json'), JSON.stringify(f.audit));
+    const envelope = {schemaVersion: 1, generatedAt: new Date(NOW).toISOString(), sourceCommit: SHA};
+    fs.writeFileSync(path.join(f.reportDir, 'analytics-summary.json'), JSON.stringify({...envelope, limits: 'x'.repeat(2700)}));
+    fs.writeFileSync(path.join(f.reportDir, 'research-summary.json'), JSON.stringify({...envelope, limits: 'x'.repeat(2300)}));
+    fs.copyFileSync(path.resolve(__dirname, '../.github/gridiron-improver/review.md'), path.join(f.root, '.github/gridiron-improver/review.md'));
+    fs.writeFileSync(path.join(f.root, '.github/gridiron-improver/brief.md'), 'Owner requirements. '.repeat(160));
+    fs.writeFileSync(path.join(f.root, '.github/gridiron-improver/sources.json'), JSON.stringify(Array.from({length: 3}, (_, i) => ({title: 'Reference ' + i, url: 'https://nflreadr.nflverse.com/', checkedAt: '2026-12-07', summary: 'x'.repeat(500)}))));
+    const input = A.buildMessages({...f, now: NOW, env: ENV}), context = JSON.parse(input.messages[1].content);
+    assert.ok(input.inputBytes <= A.MAX_INPUT_BYTES);
+    assert.equal(context.audit.findings.length, 12); assert.equal(context.audit.findingsOmitted, 1);
+    assert.equal(context.audit.publicEvidence.length, ENDPOINTS.length);
+    assert.equal(context.independentEvidence.sourceMetadata.status, 'omitted-from-prompt');
+    assert.match(context.independentEvidence.sourceMetadata.reason, /Do not infer/);
+  } finally { f.clean(); }
+});
 test('credentials are removed from model output, reports and status metadata', async () => {
   const f = fixture();
   try {

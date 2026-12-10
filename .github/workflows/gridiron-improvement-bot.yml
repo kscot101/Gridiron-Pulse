@@ -20,7 +20,7 @@ name: Gridiron improvement bot
     # GRIDIRON_AI_REVIEW enables scheduled inference; GRIDIRON_AUTO_DRAFT selects editing.
     - cron: "17 13 * * *"
   push:
-    branches: [main, setup/gridiron-improvement-bot-20261207, setup/cloudflare-improvement-bot-20261207, setup/autonomous-editor-20261209]
+    branches: [main, setup/gridiron-improvement-bot-20261207, setup/cloudflare-improvement-bot-20261207, setup/autonomous-editor-20261209, setup/autonomous-bot-v2-20261210]
     paths:
       - .github/workflows/gridiron-improvement-bot.yml
       - .github/gridiron-improver/**
@@ -38,7 +38,16 @@ name: Gridiron improvement bot
       - scripts/test_improvement_edit_checks.cjs
       - scripts/improvement_draft_pr.cjs
       - scripts/test_improvement_draft_pr.cjs
+      - scripts/improvement_queue.cjs
+      - scripts/test_improvement_queue.cjs
+      - scripts/improvement_context.cjs
+      - scripts/test_improvement_context.cjs
+      - scripts/improvement_analytics.py
+      - scripts/test_improvement_analytics.py
+      - scripts/improvement_research.cjs
+      - scripts/test_improvement_research.cjs
       - docs/gridiron-improvement-bot.md
+      - docs/gridiron-analytics-lab.md
 
 permissions:
   contents: read
@@ -49,7 +58,7 @@ concurrency:
 
 jobs:
   evidence:
-    name: Check site without AI
+    name: Check site, analytics and proposal queue
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -60,6 +69,7 @@ jobs:
       selected_mode: ${{ steps.settings.outputs.selected_mode }}
       has_report: ${{ steps.report_ready.outputs.has_report }}
       can_draft: ${{ steps.gate.outputs.can_draft }}
+      selected_task: ${{ steps.gate.outputs.selected_task }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -100,7 +110,7 @@ jobs:
               if selected:
                   out.write(f"Selected mode: **{mode}**. Site checks run first. At most one bounded Cloudflare request can follow, after the Workers Free setup check.\n\n")
                   if mode == "draft-edit":
-                      out.write("An eligible edit is validated in isolation and published only as a draft pull request. An existing bot proposal or failed baseline sends this run to report-only review instead.\n\n")
+                      out.write("An eligible edit is validated in isolation and published only as a draft pull request. Up to three independent scopes can await review. A blocked or unverified queue or failed baseline sends this run to report-only review instead.\n\n")
               elif requested:
                   out.write("**AI review was not started:** select the main branch. Setup branches run checks without inference.\n\n")
               else:
@@ -119,6 +129,10 @@ jobs:
           node scripts/test_improvement_styles.cjs
           node scripts/test_improvement_edit_checks.cjs
           node scripts/test_improvement_draft_pr.cjs
+          node scripts/test_improvement_queue.cjs
+          node scripts/test_improvement_context.cjs
+          node scripts/test_improvement_research.cjs
+          python -m unittest discover -s scripts -p test_improvement_analytics.py
       - name: Collect current evidence and run existing checks
         id: audit
         run: node scripts/improvement_audit.cjs --output-dir improvement-report
@@ -131,18 +145,35 @@ jobs:
           else
             echo "has_report=false" >> "$GITHUB_OUTPUT"
           fi
-      - name: Check the pending bot proposal and baseline
+      - name: Evaluate saved forecasts and analytical opportunities
+        if: always() && steps.report_ready.outputs.has_report == 'true'
+        run: python scripts/improvement_analytics.py --output-dir improvement-report
+      - name: Observe three fixed public dataset release summaries
+        if: always() && steps.report_ready.outputs.has_report == 'true' && github.event_name != 'push'
+        run: node scripts/improvement_research.cjs --output-dir improvement-report
+      - name: Check independent proposal scopes and recent progress
         id: gate
-        if: steps.settings.outputs.selected_mode == 'draft-edit' && steps.audit.outcome == 'success'
+        if: always() && github.ref == 'refs/heads/main' && steps.report_ready.outputs.has_report == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          REVIEW_FOCUS: ${{ inputs.focus || 'balanced' }}
         run: |
-          node scripts/improvement_draft_pr.cjs preflight --report-dir improvement-report
+          node scripts/improvement_draft_pr.cjs preflight --focus "$REVIEW_FOCUS" --report-dir improvement-report
           node - <<'JS'
           const fs = require('node:fs');
           const gate = JSON.parse(fs.readFileSync('improvement-gate/gate.json', 'utf8'));
           fs.appendFileSync(process.env.GITHUB_OUTPUT, 'can_draft=' + (gate.canDraft === true ? 'true' : 'false') + '\n');
-          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, fs.readFileSync('improvement-gate/gate.md', 'utf8'));
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, 'selected_task=' + (['consistency', 'analytics', 'usability'].includes(gate.selectedTask) ? gate.selectedTask : '') + '\n');
+          JS
+      - name: Summarize independent evidence and the task queue
+        if: always() && steps.report_ready.outputs.has_report == 'true'
+        run: |
+          node - <<'JS'
+          const fs = require('node:fs');
+          for (const name of ['analytics-report.md', 'research-report.md', 'queue.md']) {
+            const file = 'improvement-report/' + name;
+            if (fs.existsSync(file)) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '\n' + fs.readFileSync(file, 'utf8'));
+          }
           JS
       - name: Save the evidence report
         if: always() && steps.report_ready.outputs.has_report == 'true'
@@ -246,7 +277,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_AI_API_TOKEN: ${{ secrets.CLOUDFLARE_AI_API_TOKEN }}
           CLOUDFLARE_WORKERS_PLAN: ${{ vars.CLOUDFLARE_WORKERS_PLAN }}
-          REVIEW_FOCUS: ${{ inputs.focus || 'balanced' }}
+          REVIEW_FOCUS: ${{ needs.evidence.outputs.selected_task }}
         run: node scripts/cloudflare_improvement_edit.cjs --focus "$REVIEW_FOCUS" --report-dir improvement-report --output-dir improvement-edit
       - name: Record whether an eligible proposal was produced
         id: result
