@@ -1,0 +1,37 @@
+name: Verify player prop research
+on:
+  pull_request:
+    paths:
+      - props.html
+      - assets/prop-research*
+      - assets/player-directory.js
+      - assets/player-log-shards.js
+      - scripts/test_prop_research_core.js
+      - .github/workflows/prop-research.yml
+  push:
+    branches: [main, feature/prop-research-20261210]
+    paths:
+      - props.html
+      - assets/prop-research*
+      - assets/player-directory.js
+      - assets/player-log-shards.js
+      - scripts/test_prop_research_core.js
+      - .github/workflows/prop-research.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check analysis, sample boundaries and schedule validation
+        run: |
+          node --check assets/prop-research-core.js
+          node --check assets/prop-research.js
+          node scripts/test_prop_research_core.js

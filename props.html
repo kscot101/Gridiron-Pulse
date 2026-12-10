@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07100d">
+  <title>NFL Player Prop Research | Gridiron Pulse</title>
+  <meta name="description" content="Research an NFL player prop with your own line. Compare recent recorded games, workload and opponent context, then save or share the evidence.">
+  <link rel="canonical" href="https://kscot101.github.io/Gridiron-Pulse/props.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NFL Player Prop Research | Gridiron Pulse">
+  <meta property="og:description" content="Bring your line. Read the evidence. Compare recent NFL player results, workload and matchup context in one clear view.">
+  <meta property="og:url" content="https://kscot101.github.io/Gridiron-Pulse/props.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="assets/prop-research.css">
+  <script src="assets/player-directory.js" defer></script>
+  <script src="assets/player-log-shards.js" defer></script>
+  <script src="assets/prop-research-core.js" defer></script>
+  <script src="assets/prop-research.js" defer></script>
+</head>
+<body>
+  <a class="prop-skip" href="#prop-form">Skip to prop research</a>
+  <header class="prop-topbar">
+    <div class="prop-shell prop-header-inner">
+      <a class="prop-brand" href="index.html" aria-label="Gridiron Pulse home">
+        <span class="prop-brand-ball" aria-hidden="true"></span>
+        <span>THE GRIDIRON <strong>PULSE</strong></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="props.html" aria-current="page">Research props</a>
+        <a href="index.html#player-edge">Today's picks</a>
+        <a href="pick-tracker.html">Pick tracker</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="prop-shell">
+    <section class="prop-hero" aria-labelledby="prop-page-title">
+      <div class="prop-hero-heading">
+        <p class="prop-eyebrow">Player prop research</p>
+        <h1 id="prop-page-title">Bring your line.<br><span>Read the evidence.</span></h1>
+        <p class="prop-intro">Compare recent games, workload and matchup context for the NFL player prop you’re researching.</p>
+      </div>
+      <div class="prop-hero-aside">
+        <p class="prop-aside-label">A clearer starting point</p>
+        <p>Your player.<br>Your question.<br><strong>The numbers behind it.</strong></p>
+        <span class="prop-free-label">Free research · No account needed</span>
+      </div>
+    </section>
+
+    <section class="prop-research-panel" aria-labelledby="prop-form-title">
+      <div class="prop-panel-heading">
+        <h2 id="prop-form-title">Check a player against your line</h2>
+        <span class="prop-panel-label">NFL · Regular season</span>
+      </div>
+      <form id="prop-form" class="prop-form">
+        <div class="prop-field prop-player-field">
+          <label for="prop-player-search">Player</label>
+          <div class="prop-search-wrap">
+            <input id="prop-player-search" type="search" name="player-search" placeholder="Search a player…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="prop-player-results" aria-expanded="false" aria-describedby="prop-player-help" required>
+            <input id="prop-player" type="hidden" name="player">
+            <div id="prop-player-results" class="prop-search-results" role="listbox" aria-label="Matching players" hidden></div>
+          </div>
+          <span id="prop-player-help" class="prop-field-help">Choose a player from the results.</span>
+        </div>
+        <div class="prop-field">
+          <label for="prop-metric">Statistic</label>
+          <select id="prop-metric" name="metric" required>
+            <option value="">Choose a player first</option>
+          </select>
+        </div>
+        <div class="prop-field prop-line-field">
+          <label for="prop-line">Your line</label>
+          <input id="prop-line" type="number" name="line" min="0" max="1000" step="0.5" inputmode="decimal" placeholder="e.g. 75.5" aria-describedby="prop-line-help" required>
+        </div>
+        <div class="prop-field">
+          <label for="prop-window">Recent games</label>
+          <select id="prop-window" name="window">
+            <option value="5">Last 5 recorded</option>
+            <option value="10">Last 10 recorded</option>
+          </select>
+        </div>
+        <button class="prop-button prop-button-primary" type="submit">Check line</button>
+      </form>
+      <p id="prop-line-help" class="prop-input-note">You enter the line; no live sportsbook prices. The sample uses this season's recorded games with the player's listed team.</p>
+      <p id="prop-status" class="prop-status" role="status" aria-live="polite">Loading the player directory…</p>
+      <noscript><p class="prop-status prop-status-error">This research tool needs JavaScript to load player records and compare your line. You can still explore the <a href="index.html">Gridiron Pulse homepage</a>.</p></noscript>
+    </section>
+
+    <section id="prop-empty" class="prop-start" aria-labelledby="prop-start-title">
+      <div class="prop-section-heading">
+        <div>
+          <p class="prop-eyebrow">See the full picture</p>
+          <h2 id="prop-start-title">More context for your next question.</h2>
+        </div>
+        <a href="#prop-methodology" class="prop-text-link">How to read the evidence</a>
+      </div>
+      <div class="prop-benefits">
+        <article>
+          <span class="prop-benefit-mark" aria-hidden="true">/</span>
+          <h3>Start with the actual games</h3>
+          <p>See results above, below or equal to your line. Check the dates and opponents behind the counts.</p>
+        </article>
+        <article>
+          <span class="prop-benefit-mark" aria-hidden="true">/</span>
+          <h3>Look beyond the average</h3>
+          <p>Compare recent attempts, carries or targets when available. A change in opportunity can add useful context.</p>
+        </article>
+        <article>
+          <span class="prop-benefit-mark" aria-hidden="true">/</span>
+          <h3>Keep the evidence in reach</h3>
+          <p>Save a research setup on this browser or share a link that opens the same player, statistic and line.</p>
+        </article>
+      </div>
+      <div class="prop-examples">
+        <div class="prop-example-heading">
+          <h3>Try an example</h3>
+          <p>These are demonstration lines, not current odds.</p>
+        </div>
+        <div class="prop-example-list">
+          <button class="prop-example" type="button" data-example-player="00-0035261" data-example-metric="rushingYards" data-example-line="75">
+            <span>Tony Pollard</span><small>Rushing yards</small><b>75 <span>example line</span></b>
+          </button>
+          <button class="prop-example" type="button" data-example-player="00-0037238" data-example-metric="receivingYards" data-example-line="69.5">
+            <span>Drake London</span><small>Receiving yards</small><b>69.5 <span>example line</span></b>
+          </button>
+          <button class="prop-example" type="button" data-example-player="00-0034857" data-example-metric="passingYards" data-example-line="249.5">
+            <span>Josh Allen</span><small>Passing yards</small><b>249.5 <span>example line</span></b>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="prop-results" class="prop-results" aria-labelledby="prop-player-heading" hidden>
+      <div class="prop-results-heading">
+        <div>
+          <p class="prop-eyebrow">Your research</p>
+          <h2 id="prop-player-heading" tabindex="-1"></h2>
+          <p id="prop-sample-label" class="prop-subtitle"></p>
+        </div>
+        <div class="prop-result-actions">
+          <button id="prop-share" class="prop-button prop-button-secondary" type="button">Copy research link</button>
+          <button id="prop-save" class="prop-button prop-button-secondary" type="button">Save this research</button>
+        </div>
+      </div>
+      <p id="prop-share-status" class="prop-status" role="status" aria-live="polite"></p>
+      <div class="prop-evidence">
+        <div class="prop-verdict-block">
+          <p id="prop-verdict" class="prop-verdict"></p>
+          <p class="prop-evidence-caution">Historical results describe this sample; they are not a next-game probability.</p>
+        </div>
+        <dl class="prop-stats">
+          <div class="prop-stat-over"><dt>Over your line</dt><dd id="prop-over">—</dd></div>
+          <div class="prop-stat-under"><dt>Under your line</dt><dd id="prop-under">—</dd></div>
+          <div class="prop-stat-push"><dt>Equal / push</dt><dd id="prop-push">—</dd></div>
+          <div><dt>Average</dt><dd id="prop-mean">—</dd></div>
+          <div><dt>Median</dt><dd id="prop-median">—</dd></div>
+        </dl>
+        <div class="prop-chart-heading">
+          <h3>Each recorded game</h3>
+          <ul class="prop-chart-legend" aria-label="Chart legend">
+            <li><span class="prop-key prop-key-over" aria-hidden="true"></span>Over</li>
+            <li><span class="prop-key prop-key-under" aria-hidden="true"></span>Under</li>
+            <li><span class="prop-key prop-key-push" aria-hidden="true"></span>Equal</li>
+            <li><span class="prop-key prop-key-missing" aria-hidden="true"></span>Missing</li>
+          </ul>
+        </div>
+        <div id="prop-chart" class="prop-chart" tabindex="0" aria-label="Game results compared with your entered line"></div>
+        <p class="prop-chart-scroll-hint">Swipe or scroll across the chart to see all games. The table below lists every result.</p>
+        <details class="prop-game-details" open>
+          <summary>Read the game-by-game results</summary>
+          <div class="prop-table-wrap" tabindex="0" aria-label="Scrollable game results table">
+            <table id="prop-game-table">
+              <caption id="prop-game-caption">Recorded results in the selected sample</caption>
+              <thead><tr><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col">Result</th><th scope="col">Compared with your line</th></tr></thead>
+              <tbody id="prop-game-rows"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+      <div class="prop-context-grid">
+        <section class="prop-context-card" aria-labelledby="prop-workload-title">
+          <p class="prop-eyebrow">Opportunity</p>
+          <h3 id="prop-workload-title">Has the workload changed?</h3>
+          <div id="prop-workload"></div>
+        </section>
+        <section class="prop-context-card" aria-labelledby="prop-matchup-title">
+          <p class="prop-eyebrow">Opponent context</p>
+          <h3 id="prop-matchup-title">The next listed matchup</h3>
+          <div id="prop-matchup"></div>
+        </section>
+      </div>
+      <div id="prop-data-note" class="prop-data-note"></div>
+    </section>
+
+    <section id="prop-saved" class="prop-saved" aria-labelledby="prop-saved-title">
+      <div class="prop-section-heading">
+        <div>
+          <p class="prop-eyebrow">Pick up where you left off</p>
+          <h2 id="prop-saved-title">Saved research</h2>
+        </div>
+        <p>Saved on this browser.<br>Recheck the line before using it again.</p>
+      </div>
+      <ul id="prop-saved-list" class="prop-saved-list"><li class="prop-saved-empty">Your saved player and line comparisons will appear here.</li></ul>
+    </section>
+
+    <details id="prop-methodology" class="prop-methodology">
+      <summary>How to read this research</summary>
+      <div class="prop-methodology-grid">
+        <section>
+          <h3>The sample is visible</h3>
+          <p>The last 5 or 10 recorded regular-season games are filtered to the current data season and the player's listed team. The source retains at most 10 player records, so a player may have fewer qualifying games.</p>
+          <p>A missing statistic is excluded from the numerical comparison. A missing game is never filled with zero; published zero and negative results remain in the sample.</p>
+        </section>
+        <section>
+          <h3>Context has limits</h3>
+          <p>Workload compares attempts, carries or targets when enough records are available. Opponent allowances describe all players at a position combined per team game, not a projection for one player.</p>
+          <p>A listed team or upcoming game does not confirm the player's availability. Check current team and injury information before relying on a past pattern.</p>
+        </section>
+        <section>
+          <h3>Your line stays yours</h3>
+          <p>Gridiron Pulse does not supply live sportsbook lines here. An equal result is shown separately as a push; the settlement of a particular market depends on its rules.</p>
+          <p>Historical counts are descriptive. They do not establish a next-game probability, a profitable price or a betting recommendation. Saved and shared settings reload the latest available records.</p>
+        </section>
+      </div>
+      <p class="prop-methodology-source">Built from Gridiron Pulse's published player and team records, sourced from <a href="https://nflverse.nflverse.com/" target="_blank" rel="noopener noreferrer">nflverse</a> and ESPN identity and schedule data. Each result shows its data coverage and update time.</p>
+    </details>
+  </main>
+
+  <footer class="prop-footer">
+    <div class="prop-shell prop-footer-inner">
+      <p><strong>GRIDIRON PULSE</strong><span>Football research with the evidence in view.</span></p>
+      <nav aria-label="Related research">
+        <a href="index.html#player-edge">Player picks</a>
+        <a href="team.html">Team defense</a>
+        <a href="pick-tracker.html">Pick tracker</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
