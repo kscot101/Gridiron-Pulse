@@ -11,6 +11,8 @@ const ROOT = path.resolve(__dirname, '..');
 const NOW = Date.parse('2026-12-09T15:00:00Z'), SHA = 'a'.repeat(40);
 const ENV = {CLOUDFLARE_ACCOUNT_ID: 'b'.repeat(32), CLOUDFLARE_AI_API_TOKEN: 'secret-test-token_' + 'c'.repeat(24), CLOUDFLARE_WORKERS_PLAN: 'free', GITHUB_SHA: SHA};
 const SOURCE_FILES = ['assets/homepage-responsive.css', 'assets/pick-reasons.css', 'assets/homepage-feed.js', 'assets/pick-reasons.js'];
+// The fixed mock proposal needs a fixed baseline independent of live CSS edits.
+const PICK_REASONS_FIXTURE = path.join(__dirname, 'fixtures/pick-reasons.css');
 
 function fixture() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gp-edit-test-'));
@@ -18,7 +20,7 @@ function fixture() {
   fs.mkdirSync(reportDir);
   for (const relative of ['.github/gridiron-improver/edit.md', '.github/gridiron-improver/brief.md', '.github/gridiron-improver/edit-policy.json', 'index.html', ...SOURCE_FILES]) {
     fs.mkdirSync(path.dirname(path.join(root, relative)), {recursive: true});
-    fs.copyFileSync(path.join(ROOT, relative), path.join(root, relative));
+    fs.copyFileSync(relative === 'assets/pick-reasons.css' ? PICK_REASONS_FIXTURE : path.join(ROOT, relative), path.join(root, relative));
   }
   const audit = {schemaVersion: 1, generatedAt: new Date(NOW - 60000).toISOString(), sourceCommit: SHA, mode: 'online',
     summary: {status: 'warning', counts: {pass: 1, warning: 1, fail: 0, unverified: 0}},
