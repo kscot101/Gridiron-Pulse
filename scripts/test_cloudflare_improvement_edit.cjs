@@ -459,7 +459,9 @@ test('CLI prepare-only writes named artifacts and a small JSON status without AI
   try {
     f.audit.generatedAt = new Date().toISOString(); f.saveAudit();
     const env = {...process.env};
-    for (const name of ['CLOUDFLARE_WORKERS_PLAN', 'CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_AI_API_TOKEN', 'GITHUB_SHA']) delete env[name];
+    // This fixture simulates a local preview, even when its test runner is CI.
+    // Production Actions inference is separately tested with a selected queue.
+    for (const name of ['CLOUDFLARE_WORKERS_PLAN', 'CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_AI_API_TOKEN', 'GITHUB_SHA', 'GITHUB_ACTIONS']) delete env[name];
     const result = spawnSync(process.execPath, [path.join(ROOT, 'scripts/cloudflare_improvement_edit.cjs'), '--prepare-only', '--focus', 'usability', '--report-dir', f.reportDir, '--output-dir', f.outputDir], {env, encoding: 'utf8', timeout: 10000});
     assert.equal(result.status, 0, result.stderr);
     assert.deepEqual(JSON.parse(result.stdout), {status: 'prepared', proposed: false, requestCount: 0});
