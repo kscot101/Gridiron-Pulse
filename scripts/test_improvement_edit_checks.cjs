@@ -9,6 +9,7 @@ const P = require('./improvement_edit_policy.cjs');
 const ROOT = path.resolve(__dirname, '..');
 const NOW = Date.parse('2026-12-09T15:00:00Z'), SHA = 'a'.repeat(40);
 const CSS_FILE = 'assets/pick-reasons.css';
+const PICK_REASONS_FIXTURE = path.join(__dirname, 'fixtures/pick-reasons.css');
 const IDS = {node: 'sha256:' + '1'.repeat(64), python: 'sha256:' + '2'.repeat(64)};
 const REGRESSIONS = [
   ['node', 'scripts/test_homepage_feed.js'],
@@ -39,7 +40,7 @@ function fixture() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gp-checks-test-'));
   function copy(relative) {
     fs.mkdirSync(path.dirname(path.join(root, relative)), {recursive: true});
-    fs.copyFileSync(path.join(ROOT, relative), path.join(root, relative));
+    fs.copyFileSync(relative === CSS_FILE ? PICK_REASONS_FIXTURE : path.join(ROOT, relative), path.join(root, relative));
   }
   for (const entry of fs.readdirSync(path.join(ROOT, 'assets'))) copy('assets/' + entry);
   for (const relative of ['.github/gridiron-improver/edit-policy.json', 'index.html', 'projections-2026.html', ...REGRESSIONS.map(([, file]) => file), 'scripts/refresh_homepage_feed.py', 'scripts/resolve_homepage_scoreboard_conflict.py']) copy(relative);

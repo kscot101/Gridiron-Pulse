@@ -18,6 +18,7 @@ const ENV = {GITHUB_ACTIONS: 'true', GITHUB_REPOSITORY: D.REPOSITORY, GITHUB_REF
   GITHUB_RUN_ID: '12345678', GITHUB_RUN_ATTEMPT: '1', GH_TOKEN: 'fixture-token-not-a-credential-1234567890'};
 const APPROVED = ['assets/homepage-feed.js', 'assets/pick-reasons.js', 'assets/homepage-responsive.css', 'assets/pick-reasons.css'];
 const POLICY = '.github/gridiron-improver/edit-policy.json';
+const PICK_REASONS_FIXTURE = path.join(__dirname, 'fixtures/pick-reasons.css');
 const clone = value => structuredClone(value);
 
 function audit() {
@@ -53,7 +54,7 @@ function fixture(t, value = proposal()) {
   t.after(() => fs.rmSync(root, {recursive: true, force: true}));
   for (const relative of [POLICY, ...APPROVED]) {
     fs.mkdirSync(path.dirname(path.join(root, relative)), {recursive: true});
-    fs.copyFileSync(path.join(ROOT, relative), path.join(root, relative));
+    fs.copyFileSync(relative === 'assets/pick-reasons.css' ? PICK_REASONS_FIXTURE : path.join(ROOT, relative), path.join(root, relative));
   }
   const validated = P.validateProposal(value, {root, expectedCommit: BASE, now: NOW});
   const tree = {truncated: false, tree: [POLICY, ...APPROVED].map(relative => ({path: relative, mode: '100644', type: 'blob', sha: D.gitBlob(fs.readFileSync(path.join(root, relative), 'utf8'))}))};

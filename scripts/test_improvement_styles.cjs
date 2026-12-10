@@ -145,9 +145,16 @@ test('real pinned parser accepts both approved existing stylesheets and a small 
   for (const relative of ['assets/homepage-responsive.css', 'assets/pick-reasons.css']) {
     const source = fs.readFileSync(path.join(ROOT, relative), 'utf8');
     assert.deepEqual(checkStyles(valid(source, relative), {parser: realParser}), row(true, relative));
-    const edited = source.replace('min-height:28px', 'min-height:44px');
-    assert.deepEqual(checkStyles(valid(edited, relative), {parser: realParser}), row(true, relative));
   }
+  const source = fs.readFileSync(path.join(ROOT, FILE), 'utf8');
+  const target = /(\.gp-pick-details\s+summary\s*\{[^}]*?\bmin-height\s*:\s*)(\d+(?:\.\d+)?)px\b/g;
+  const matches = [...source.matchAll(target)];
+  assert.equal(matches.length, 1, 'Expected one numeric summary min-height to exercise');
+  const height = Number(matches[0][2]) + 2;
+  const edited = source.replace(matches[0][0], matches[0][1] + height + 'px');
+  assert.notEqual(edited, source, 'The real stylesheet check must exercise an actual edit');
+  assert.equal(Number([...edited.matchAll(target)][0][2]), height);
+  assert.deepEqual(checkStyles(valid(edited, FILE, source), {parser: realParser}), row(true));
 });
 
 test('real pinned parser rejects malformed CSS, resource loading and legacy executable CSS', {skip: !realParser}, () => {
