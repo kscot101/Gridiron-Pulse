@@ -1,9 +1,9 @@
 {
   "ok": true,
   "snapshot": {
-    "id": "2026-2-14-2026-12-12T18:02:21.705Z",
+    "id": "2026-2-14-2026-12-12T20:50:21.529Z",
     "version": "1.4.0",
-    "generatedAt": "2026-12-12T18:02:21.705Z",
+    "generatedAt": "2026-12-12T20:50:21.529Z",
     "mode": "pregame",
     "season": {
       "year": 2026,
@@ -29,7 +29,7 @@
       "availabilityCount": 140,
       "availabilityConcernCount": 140,
       "availabilityImpactCount": 1,
-      "generationMs": 5605
+      "generationMs": 7475
     },
     "refresh": {
       "recommendedBrowserSeconds": 300,
@@ -3845,6 +3845,15 @@
         },
         "injuries": [
           {
+            "athleteId": "2580216",
+            "name": "DeAndre Carter",
+            "team": "DET",
+            "teamId": "8",
+            "status": "Questionable",
+            "type": "questionable",
+            "details": "Abdomen"
+          },
+          {
             "athleteId": "4361861",
             "name": "Tyler Lacy",
             "team": "DET",
@@ -3878,15 +3887,6 @@
             "teamId": "8",
             "status": "Questionable",
             "type": "questionable",
-            "details": "Not Specified"
-          },
-          {
-            "athleteId": "4361529",
-            "name": "Isiah Pacheco",
-            "team": "DET",
-            "teamId": "8",
-            "status": "Injured Reserve",
-            "type": "Injured Reserve",
             "details": "Not Specified"
           },
           {
@@ -4170,6 +4170,15 @@
             "details": "Not Specified"
           },
           {
+            "athleteId": "5150662",
+            "name": "Hayden Large",
+            "team": "CHI",
+            "teamId": "3",
+            "status": "Injured Reserve",
+            "type": "Injured Reserve",
+            "details": "Not Specified"
+          },
+          {
             "athleteId": "4240459",
             "name": "Josh Blackwell",
             "team": "CHI",
@@ -4194,15 +4203,6 @@
             "teamId": "3",
             "status": "Questionable",
             "type": "questionable",
-            "details": "Not Specified"
-          },
-          {
-            "athleteId": "5150662",
-            "name": "Hayden Large",
-            "team": "CHI",
-            "teamId": "3",
-            "status": "Injured Reserve",
-            "type": "Injured Reserve",
             "details": "Not Specified"
           },
           {
@@ -6925,15 +6925,6 @@
         },
         "injuries": [
           {
-            "athleteId": "4432620",
-            "name": "Parker Washington",
-            "team": "JAX",
-            "teamId": "30",
-            "status": "Questionable",
-            "type": "questionable",
-            "details": "Sprain"
-          },
-          {
             "athleteId": "4882093",
             "name": "Bhayshul Tuten",
             "team": "JAX",
@@ -6941,6 +6932,15 @@
             "status": "Questionable",
             "type": "questionable",
             "details": "Not Specified"
+          },
+          {
+            "athleteId": "4432620",
+            "name": "Parker Washington",
+            "team": "JAX",
+            "teamId": "30",
+            "status": "Questionable",
+            "type": "questionable",
+            "details": "Sprain"
           },
           {
             "athleteId": "3916433",
@@ -6970,33 +6970,6 @@
             "details": "Not Specified"
           },
           {
-            "athleteId": "4368304",
-            "name": "Mason McCormick",
-            "team": "PIT",
-            "teamId": "23",
-            "status": "Injured Reserve",
-            "type": "Injured Reserve",
-            "details": "Dislocated"
-          },
-          {
-            "athleteId": "2975674",
-            "name": "Robert Tonyan",
-            "team": "PIT",
-            "teamId": "23",
-            "status": "Questionable",
-            "type": "questionable",
-            "details": "Not Specified"
-          },
-          {
-            "athleteId": "4038815",
-            "name": "Rico Dowdle",
-            "team": "PIT",
-            "teamId": "23",
-            "status": "Questionable",
-            "type": "questionable",
-            "details": "Concussion"
-          },
-          {
             "athleteId": "4608004",
             "name": "Donte Kent",
             "team": "PIT",
@@ -7010,9 +6983,36 @@
             "name": "Jack Sawyer",
             "team": "PIT",
             "teamId": "23",
+            "status": "Out",
+            "type": "out",
+            "details": "Not Specified"
+          },
+          {
+            "athleteId": "4567979",
+            "name": "Brandin Echols",
+            "team": "PIT",
+            "teamId": "23",
+            "status": "Out",
+            "type": "out",
+            "details": "Not Specified"
+          },
+          {
+            "athleteId": "4038815",
+            "name": "Rico Dowdle",
+            "team": "PIT",
+            "teamId": "23",
             "status": "Questionable",
             "type": "questionable",
-            "details": "Not Specified"
+            "details": "Concussion"
+          },
+          {
+            "athleteId": "4368304",
+            "name": "Mason McCormick",
+            "team": "PIT",
+            "teamId": "23",
+            "status": "Injured Reserve",
+            "type": "Injured Reserve",
+            "details": "Dislocated"
           }
         ],
         "drives": [],
@@ -7046,9 +7046,9 @@
             "abbreviation": "RECYDS",
             "leaders": [
               {
-                "name": "Parker Washington",
-                "athleteId": "4432620",
-                "displayValue": "44 REC, 748 YDS, 6 TD",
+                "name": "Jakobi Meyers",
+                "athleteId": "3916433",
+                "displayValue": "48 REC, 636 YDS, 2 TD",
                 "team": ""
               }
             ]
@@ -17476,89 +17476,6 @@
               }
             },
             {
-              "athleteId": "2580216",
-              "name": "DeAndre Carter",
-              "team": "DET",
-              "teamId": "8",
-              "position": "WR",
-              "number": "86",
-              "score": 77,
-              "tier": "WATCH EDGE",
-              "forecast": "5+ catch path \u00b7 55+ receiving-yard path. Limiter: Recent game production has not yet confirmed a full-volume impact role.",
-              "impactPath": "5+ catch path \u00b7 55+ receiving-yard path.",
-              "limitingFactor": "Recent game production has not yet confirmed a full-volume impact role.",
-              "outlook": "MIXED",
-              "accent": "#0076b6",
-              "signals": [
-                {
-                  "label": "Opponent defense",
-                  "detail": "TEN has allowed 265.7 net passing yards per game across 3 recent samples."
-                },
-                {
-                  "label": "Current form",
-                  "detail": "3-game form is steady; latest vs ATL: Live stats pending."
-                },
-                {
-                  "label": "Team scheme",
-                  "detail": "DET's recent yardage mix is 65% passing and 35% rushing. The strongest recent non-QB production has come from RB."
-                },
-                {
-                  "label": "Position history",
-                  "detail": "Comparable WR groups averaged 200 scrimmage yards, 15.7 catches and 0.7 TD across 3 recent games vs TEN."
-                }
-              ],
-              "source": "roster+recent-model",
-              "recent": [],
-              "recentGames": [
-                {
-                  "gameId": "401873098",
-                  "date": "2026-12-06T18:00Z",
-                  "opponent": "ATL",
-                  "headline": "Live stats pending",
-                  "productionScore": 0,
-                  "seasonYear": 2026,
-                  "seasonType": 2,
-                  "seasonWeek": 13
-                },
-                {
-                  "gameId": "401873081",
-                  "date": "2026-11-26T18:00Z",
-                  "opponent": "CHI",
-                  "headline": "Live stats pending",
-                  "productionScore": 0,
-                  "seasonYear": 2026,
-                  "seasonType": 2,
-                  "seasonWeek": 12
-                },
-                {
-                  "gameId": "401873072",
-                  "date": "2026-11-22T18:00Z",
-                  "opponent": "TB",
-                  "headline": "Live stats pending",
-                  "productionScore": 0,
-                  "seasonYear": 2026,
-                  "seasonType": 2,
-                  "seasonWeek": 11
-                }
-              ],
-              "starter": false,
-              "experience": 9,
-              "baselineAvailable": true,
-              "notabilityScore": 12,
-              "notableEvidence": [
-                "multi-game production"
-              ],
-              "starScore": 89,
-              "qbScore": 88,
-              "components": {
-                "opponentDefense": 7.361666666666668,
-                "currentForm": 2,
-                "teamScheme": 5,
-                "positionHistory": 9.666666666666666,
-                "notability": 12
-              }
-            },
-            {
               "athleteId": "4371973",
               "name": "Roger McCreary",
               "team": "DET",
@@ -17661,11 +17578,124 @@
                 "positionHistory": 4,
                 "notability": 15.2
               }
+            },
+            {
+              "athleteId": "4383429",
+              "name": "Jacob Saylors",
+              "team": "DET",
+              "teamId": "8",
+              "position": "RB",
+              "number": "25",
+              "score": 78,
+              "tier": "CLEAR EDGE",
+              "forecast": "65+ rush-yard path \u00b7 receiving/TD upside. Limiter: Recent game production has not yet confirmed a full-volume impact role.",
+              "impactPath": "65+ rush-yard path \u00b7 receiving/TD upside.",
+              "limitingFactor": "Recent game production has not yet confirmed a full-volume impact role.",
+              "outlook": "MIXED",
+              "accent": "#0076b6",
+              "signals": [
+                {
+                  "label": "Opponent defense",
+                  "detail": "TEN has allowed 120 rushing yards per game across 3 recent samples."
+                },
+                {
+                  "label": "Current form",
+                  "detail": "3-game form is steady; latest vs ATL: 1 TOT \u00b7 1 SOLO \u00b7 0 SACKS."
+                },
+                {
+                  "label": "Team scheme",
+                  "detail": "DET's recent yardage mix is 65% passing and 35% rushing. The strongest recent non-QB production has come from RB."
+                },
+                {
+                  "label": "Position history",
+                  "detail": "Comparable RB groups averaged 170 scrimmage yards, 6.7 catches and 2.7 TD across 3 recent games vs TEN."
+                }
+              ],
+              "source": "roster+recent-model",
+              "recent": [
+                {
+                  "label": "TOT",
+                  "value": "1"
+                },
+                {
+                  "label": "SOLO",
+                  "value": "1"
+                },
+                {
+                  "label": "SACKS",
+                  "value": "0"
+                },
+                {
+                  "label": "TFL",
+                  "value": "0"
+                },
+                {
+                  "label": "PD",
+                  "value": "0"
+                }
+              ],
+              "recentGames": [
+                {
+                  "gameId": "401873098",
+                  "date": "2026-12-06T18:00Z",
+                  "opponent": "ATL",
+                  "headline": "1 TOT \u00b7 1 SOLO \u00b7 0 SACKS",
+                  "productionScore": 4,
+                  "seasonYear": 2026,
+                  "seasonType": 2,
+                  "seasonWeek": 13
+                },
+                {
+                  "gameId": "401873081",
+                  "date": "2026-11-26T18:00Z",
+                  "opponent": "CHI",
+                  "headline": "Live stats pending",
+                  "productionScore": 0,
+                  "seasonYear": 2026,
+                  "seasonType": 2,
+                  "seasonWeek": 12
+                },
+                {
+                  "gameId": "401873072",
+                  "date": "2026-11-22T18:00Z",
+                  "opponent": "TB",
+                  "headline": "Live stats pending",
+                  "productionScore": 0,
+                  "seasonYear": 2026,
+                  "seasonType": 2,
+                  "seasonWeek": 11
+                }
+              ],
+              "starter": false,
+              "experience": 2,
+              "baselineAvailable": true,
+              "notabilityScore": 10.17142857142857,
+              "notableEvidence": [
+                "multi-game production"
+              ],
+              "starScore": 88.17142857142858,
+              "qbScore": 86,
+              "components": {
+                "opponentDefense": 6.296296296296296,
+                "currentForm": 2.157142857142857,
+                "teamScheme": 7,
+                "positionHistory": 10.481481481481481,
+                "notability": 10.17142857142857
+              }
             }
           ]
         },
         "evidence": {
           "injuries": [
+            {
+              "athleteId": "2580216",
+              "name": "DeAndre Carter",
+              "team": "DET",
+              "teamId": "8",
+              "status": "Questionable",
+              "type": "questionable",
+              "details": "Abdomen"
+            },
             {
               "athleteId": "4361861",
               "name": "Tyler Lacy",
@@ -17700,15 +17730,6 @@
               "teamId": "8",
               "status": "Questionable",
               "type": "questionable",
-              "details": "Not Specified"
-            },
-            {
-              "athleteId": "4361529",
-              "name": "Isiah Pacheco",
-              "team": "DET",
-              "teamId": "8",
-              "status": "Injured Reserve",
-              "type": "Injured Reserve",
               "details": "Not Specified"
             },
             {
@@ -21161,6 +21182,15 @@
               "details": "Not Specified"
             },
             {
+              "athleteId": "5150662",
+              "name": "Hayden Large",
+              "team": "CHI",
+              "teamId": "3",
+              "status": "Injured Reserve",
+              "type": "Injured Reserve",
+              "details": "Not Specified"
+            },
+            {
               "athleteId": "4240459",
               "name": "Josh Blackwell",
               "team": "CHI",
@@ -21185,15 +21215,6 @@
               "teamId": "3",
               "status": "Questionable",
               "type": "questionable",
-              "details": "Not Specified"
-            },
-            {
-              "athleteId": "5150662",
-              "name": "Hayden Large",
-              "team": "CHI",
-              "teamId": "3",
-              "status": "Injured Reserve",
-              "type": "Injured Reserve",
               "details": "Not Specified"
             },
             {
@@ -50988,17 +51009,17 @@
             "opponent": "JAX"
           },
           {
-            "athleteId": "4432620",
-            "name": "Parker Washington",
+            "athleteId": "3916433",
+            "name": "Jakobi Meyers",
             "team": "JAX",
             "teamId": "30",
             "position": "WR",
-            "number": "11",
-            "score": 76,
+            "number": "3",
+            "score": 77,
             "tier": "TEAM STAR \u00b7 WATCH EDGE",
-            "forecast": "6+ catch path \u00b7 80+ receiving-yard path. Limiter: Questionable \u00b7 questionable \u00b7 Sprain",
-            "impactPath": "6+ catch path \u00b7 80+ receiving-yard path.",
-            "limitingFactor": "Questionable \u00b7 questionable \u00b7 Sprain",
+            "forecast": "5+ catch path \u00b7 60+ receiving-yard path. Limiter: Questionable \u00b7 questionable \u00b7 Not Specified",
+            "impactPath": "5+ catch path \u00b7 60+ receiving-yard path.",
+            "limitingFactor": "Questionable \u00b7 questionable \u00b7 Not Specified",
             "outlook": "MIXED",
             "accent": "#007487",
             "signals": [
@@ -51008,7 +51029,7 @@
               },
               {
                 "label": "Current form",
-                "detail": "1-game form is establishing; latest vs NYG: 8 REC \u00b7 103 YDS \u00b7 0 TD."
+                "detail": "3-game form is rising; latest vs CHI: 9 REC \u00b7 83 YDS \u00b7 0 TD."
               },
               {
                 "label": "Team scheme",
@@ -51023,11 +51044,11 @@
             "recent": [
               {
                 "label": "REC",
-                "value": "8"
+                "value": "6.3"
               },
               {
                 "label": "YDS",
-                "value": "103"
+                "value": "76"
               },
               {
                 "label": "TD",
@@ -51035,36 +51056,57 @@
               },
               {
                 "label": "TGTS",
-                "value": "17"
+                "value": "11"
               }
             ],
             "recentGames": [
               {
+                "gameId": "401873100",
+                "date": "2026-12-06T18:00Z",
+                "opponent": "CHI",
+                "headline": "9 REC \u00b7 83 YDS \u00b7 0 TD",
+                "productionScore": 68.5,
+                "seasonYear": 2026,
+                "seasonType": 2,
+                "seasonWeek": 13
+              },
+              {
+                "gameId": "401873090",
+                "date": "2026-11-29T18:00Z",
+                "opponent": "TEN",
+                "headline": "6 REC \u00b7 60 YDS \u00b7 0 TD",
+                "productionScore": 48,
+                "seasonYear": 2026,
+                "seasonType": 2,
+                "seasonWeek": 12
+              },
+              {
                 "gameId": "401873069",
                 "date": "2026-11-22T21:25Z",
                 "opponent": "NYG",
-                "headline": "8 REC \u00b7 103 YDS \u00b7 0 TD",
-                "productionScore": 75.5,
+                "headline": "4 REC \u00b7 85 YDS \u00b7 0 TD",
+                "productionScore": 54.5,
                 "seasonYear": 2026,
                 "seasonType": 2,
                 "seasonWeek": 11
               }
             ],
             "starter": false,
-            "experience": 4,
+            "experience": 8,
             "baselineAvailable": true,
-            "notabilityScore": 24.47142857142857,
+            "notabilityScore": 27.085714285714285,
             "notableEvidence": [
-              "scoreboard leader"
+              "scoreboard leader",
+              "multi-game production"
             ],
-            "starScore": 100.47142857142858,
-            "qbScore": 86,
+            "starScore": 104.08571428571429,
+            "qbScore": 88,
             "components": {
               "opponentDefense": 1.623333333333334,
-              "currentForm": 7.932142857142857,
+              "currentForm": 8.661904761904761,
               "teamScheme": 9,
               "positionHistory": 9.333333333333334,
-              "notability": 24.47142857142857
+              "notability": 27.085714285714285
             },
             "spotlightRole": "TEAM STAR",
             "edgeBand": "WATCH EDGE",
@@ -51390,17 +51432,17 @@
               "opponent": "PIT"
             },
             "star": {
-              "athleteId": "4432620",
-              "name": "Parker Washington",
+              "athleteId": "3916433",
+              "name": "Jakobi Meyers",
               "team": "JAX",
               "teamId": "30",
               "position": "WR",
-              "number": "11",
-              "score": 76,
+              "number": "3",
+              "score": 77,
               "tier": "TEAM STAR \u00b7 WATCH EDGE",
-              "forecast": "6+ catch path \u00b7 80+ receiving-yard path. Limiter: Questionable \u00b7 questionable \u00b7 Sprain",
-              "impactPath": "6+ catch path \u00b7 80+ receiving-yard path.",
-              "limitingFactor": "Questionable \u00b7 questionable \u00b7 Sprain",
+              "forecast": "5+ catch path \u00b7 60+ receiving-yard path. Limiter: Questionable \u00b7 questionable \u00b7 Not Specified",
+              "impactPath": "5+ catch path \u00b7 60+ receiving-yard path.",
+              "limitingFactor": "Questionable \u00b7 questionable \u00b7 Not Specified",
               "outlook": "MIXED",
               "accent": "#007487",
               "signals": [
@@ -51410,7 +51452,7 @@
                 },
                 {
                   "label": "Current form",
-                  "detail": "1-game form is establishing; latest vs NYG: 8 REC \u00b7 103 YDS \u00b7 0 TD."
+                  "detail": "3-game form is rising; latest vs CHI: 9 REC \u00b7 83 YDS \u00b7 0 TD."
                 },
                 {
                   "label": "Team scheme",
@@ -51425,11 +51467,11 @@
               "recent": [
                 {
                   "label": "REC",
-                  "value": "8"
+                  "value": "6.3"
                 },
                 {
                   "label": "YDS",
-                  "value": "103"
+                  "value": "76"
                 },
                 {
                   "label": "TD",
@@ -51437,36 +51479,57 @@
                 },
                 {
                   "label": "TGTS",
-                  "value": "17"
+                  "value": "11"
                 }
               ],
               "recentGames": [
                 {
+                  "gameId": "401873100",
+                  "date": "2026-12-06T18:00Z",
+                  "opponent": "CHI",
+                  "headline": "9 REC \u00b7 83 YDS \u00b7 0 TD",
+                  "productionScore": 68.5,
+                  "seasonYear": 2026,
+                  "seasonType": 2,
+                  "seasonWeek": 13
+                },
+                {
+                  "gameId": "401873090",
+                  "date": "2026-11-29T18:00Z",
+                  "opponent": "TEN",
+                  "headline": "6 REC \u00b7 60 YDS \u00b7 0 TD",
+                  "productionScore": 48,
+                  "seasonYear": 2026,
+                  "seasonType": 2,
+                  "seasonWeek": 12
+                },
+                {
                   "gameId": "401873069",
                   "date": "2026-11-22T21:25Z",
                   "opponent": "NYG",
-                  "headline": "8 REC \u00b7 103 YDS \u00b7 0 TD",
-                  "productionScore": 75.5,
+                  "headline": "4 REC \u00b7 85 YDS \u00b7 0 TD",
+                  "productionScore": 54.5,
                   "seasonYear": 2026,
                   "seasonType": 2,
                   "seasonWeek": 11
                 }
               ],
               "starter": false,
-              "experience": 4,
+              "experience": 8,
               "baselineAvailable": true,
-              "notabilityScore": 24.47142857142857,
+              "notabilityScore": 27.085714285714285,
               "notableEvidence": [
-                "scoreboard leader"
+                "scoreboard leader",
+                "multi-game production"
               ],
-              "starScore": 100.47142857142858,
-              "qbScore": 86,
+              "starScore": 104.08571428571429,
+              "qbScore": 88,
               "components": {
                 "opponentDefense": 1.623333333333334,
-                "currentForm": 7.932142857142857,
+                "currentForm": 8.661904761904761,
                 "teamScheme": 9,
                 "positionHistory": 9.333333333333334,
-                "notability": 24.47142857142857
+                "notability": 27.085714285714285
               },
               "spotlightRole": "TEAM STAR",
               "edgeBand": "WATCH EDGE",
@@ -52788,98 +52851,14 @@
               "opponent": "PIT"
             },
             {
-              "athleteId": "4432620",
-              "name": "Parker Washington",
-              "team": "JAX",
-              "teamId": "30",
-              "position": "WR",
-              "number": "11",
-              "score": 76,
-              "tier": "TEAM STAR \u00b7 WATCH EDGE",
-              "forecast": "6+ catch path \u00b7 80+ receiving-yard path. Limiter: Questionable \u00b7 questionable \u00b7 Sprain",
-              "impactPath": "6+ catch path \u00b7 80+ receiving-yard path.",
-              "limitingFactor": "Questionable \u00b7 questionable \u00b7 Sprain",
-              "outlook": "MIXED",
-              "accent": "#007487",
-              "signals": [
-                {
-                  "label": "Opponent defense",
-                  "detail": "PIT has allowed 161.3 net passing yards per game across 3 recent samples."
-                },
-                {
-                  "label": "Current form",
-                  "detail": "1-game form is establishing; latest vs NYG: 8 REC \u00b7 103 YDS \u00b7 0 TD."
-                },
-                {
-                  "label": "Team scheme",
-                  "detail": "JAX's recent yardage mix is 70% passing and 30% rushing. The strongest recent non-QB production has come from WR."
-                },
-                {
-                  "label": "Position history",
-                  "detail": "Comparable WR groups averaged 153 scrimmage yards, 14.7 catches and 0.3 TD across 3 recent games vs PIT."
-                }
-              ],
-              "source": "roster+recent-model",
-              "recent": [
-                {
-                  "label": "REC",
-                  "value": "8"
-                },
-                {
-                  "label": "YDS",
-                  "value": "103"
-                },
-                {
-                  "label": "TD",
-                  "value": "0"
-                },
-                {
-                  "label": "TGTS",
-                  "value": "17"
-                }
-              ],
-              "recentGames": [
-                {
-                  "gameId": "401873069",
-                  "date": "2026-11-22T21:25Z",
-                  "opponent": "NYG",
-                  "headline": "8 REC \u00b7 103 YDS \u00b7 0 TD",
-                  "productionScore": 75.5,
-                  "seasonYear": 2026,
-                  "seasonType": 2,
-                  "seasonWeek": 11
-                }
-              ],
-              "starter": false,
-              "experience": 4,
-              "baselineAvailable": true,
-              "notabilityScore": 24.47142857142857,
-              "notableEvidence": [
-                "scoreboard leader"
-              ],
-              "starScore": 100.47142857142858,
-              "qbScore": 86,
-              "components": {
-                "opponentDefense": 1.623333333333334,
-                "currentForm": 7.932142857142857,
-                "teamScheme": 9,
-                "positionHistory": 9.333333333333334,
-                "notability": 24.47142857142857
-              },
-              "spotlightRole": "TEAM STAR",
-              "edgeBand": "WATCH EDGE",
-              "teamName": "Jacksonville Jaguars",
-              "opponent": "PIT"
-            },
-            {
               "athleteId": "3916433",
               "name": "Jakobi Meyers",
               "team": "JAX",
               "teamId": "30",
               "position": "WR",
               "number": "3",
-              "score": 75,
-              "tier": "WATCH EDGE",
+              "score": 77,
+              "tier": "TEAM STAR \u00b7 WATCH EDGE",
               "forecast": "5+ catch path \u00b7 60+ receiving-yard path. Limiter: Questionable \u00b7 questionable \u00b7 Not Specified",
               "impactPath": "5+ catch path \u00b7 60+ receiving-yard path.",
               "limitingFactor": "Questionable \u00b7 questionable \u00b7 Not Specified",
@@ -52957,19 +52936,24 @@
               "starter": false,
               "experience": 8,
               "baselineAvailable": true,
-              "notabilityScore": 17.085714285714285,
+              "notabilityScore": 27.085714285714285,
               "notableEvidence": [
+                "scoreboard leader",
                 "multi-game production"
               ],
-              "starScore": 92.08571428571429,
-              "qbScore": 86,
+              "starScore": 104.08571428571429,
+              "qbScore": 88,
               "components": {
                 "opponentDefense": 1.623333333333334,
                 "currentForm": 8.661904761904761,
                 "teamScheme": 9,
                 "positionHistory": 9.333333333333334,
-                "notability": 17.085714285714285
-              }
+                "notability": 27.085714285714285
+              },
+              "spotlightRole": "TEAM STAR",
+              "edgeBand": "WATCH EDGE",
+              "teamName": "Jacksonville Jaguars",
+              "opponent": "PIT"
             },
             {
               "athleteId": "3919512",
@@ -53073,6 +53057,84 @@
                 "teamScheme": 3,
                 "positionHistory": 4,
                 "notability": 15.785714285714285
+              }
+            },
+            {
+              "athleteId": "4432620",
+              "name": "Parker Washington",
+              "team": "JAX",
+              "teamId": "30",
+              "position": "WR",
+              "number": "11",
+              "score": 74,
+              "tier": "WATCH EDGE",
+              "forecast": "6+ catch path \u00b7 80+ receiving-yard path. Limiter: Questionable \u00b7 questionable \u00b7 Sprain",
+              "impactPath": "6+ catch path \u00b7 80+ receiving-yard path.",
+              "limitingFactor": "Questionable \u00b7 questionable \u00b7 Sprain",
+              "outlook": "MIXED",
+              "accent": "#007487",
+              "signals": [
+                {
+                  "label": "Opponent defense",
+                  "detail": "PIT has allowed 161.3 net passing yards per game across 3 recent samples."
+                },
+                {
+                  "label": "Current form",
+                  "detail": "1-game form is establishing; latest vs NYG: 8 REC \u00b7 103 YDS \u00b7 0 TD."
+                },
+                {
+                  "label": "Team scheme",
+                  "detail": "JAX's recent yardage mix is 70% passing and 30% rushing. The strongest recent non-QB production has come from WR."
+                },
+                {
+                  "label": "Position history",
+                  "detail": "Comparable WR groups averaged 153 scrimmage yards, 14.7 catches and 0.3 TD across 3 recent games vs PIT."
+                }
+              ],
+              "source": "roster+recent-model",
+              "recent": [
+                {
+                  "label": "REC",
+                  "value": "8"
+                },
+                {
+                  "label": "YDS",
+                  "value": "103"
+                },
+                {
+                  "label": "TD",
+                  "value": "0"
+                },
+                {
+                  "label": "TGTS",
+                  "value": "17"
+                }
+              ],
+              "recentGames": [
+                {
+                  "gameId": "401873069",
+                  "date": "2026-11-22T21:25Z",
+                  "opponent": "NYG",
+                  "headline": "8 REC \u00b7 103 YDS \u00b7 0 TD",
+                  "productionScore": 75.5,
+                  "seasonYear": 2026,
+                  "seasonType": 2,
+                  "seasonWeek": 11
+                }
+              ],
+              "starter": false,
+              "experience": 4,
+              "baselineAvailable": true,
+              "notabilityScore": 14.471428571428572,
+              "notableEvidence": [],
+              "starScore": 88.47142857142858,
+              "qbScore": 84,
+              "components": {
+                "opponentDefense": 1.623333333333334,
+                "currentForm": 7.932142857142857,
+                "teamScheme": 9,
+                "positionHistory": 9.333333333333334,
+                "notability": 14.471428571428572
               }
             },
             {
@@ -53890,15 +53952,6 @@
         "evidence": {
           "injuries": [
             {
-              "athleteId": "4432620",
-              "name": "Parker Washington",
-              "team": "JAX",
-              "teamId": "30",
-              "status": "Questionable",
-              "type": "questionable",
-              "details": "Sprain"
-            },
-            {
               "athleteId": "4882093",
               "name": "Bhayshul Tuten",
               "team": "JAX",
@@ -53906,6 +53959,15 @@
               "status": "Questionable",
               "type": "questionable",
               "details": "Not Specified"
+            },
+            {
+              "athleteId": "4432620",
+              "name": "Parker Washington",
+              "team": "JAX",
+              "teamId": "30",
+              "status": "Questionable",
+              "type": "questionable",
+              "details": "Sprain"
             },
             {
               "athleteId": "3916433",
@@ -53935,33 +53997,6 @@
               "details": "Not Specified"
             },
             {
-              "athleteId": "4368304",
-              "name": "Mason McCormick",
-              "team": "PIT",
-              "teamId": "23",
-              "status": "Injured Reserve",
-              "type": "Injured Reserve",
-              "details": "Dislocated"
-            },
-            {
-              "athleteId": "2975674",
-              "name": "Robert Tonyan",
-              "team": "PIT",
-              "teamId": "23",
-              "status": "Questionable",
-              "type": "questionable",
-              "details": "Not Specified"
-            },
-            {
-              "athleteId": "4038815",
-              "name": "Rico Dowdle",
-              "team": "PIT",
-              "teamId": "23",
-              "status": "Questionable",
-              "type": "questionable",
-              "details": "Concussion"
-            },
-            {
               "athleteId": "4608004",
               "name": "Donte Kent",
               "team": "PIT",
@@ -53975,9 +54010,36 @@
               "name": "Jack Sawyer",
               "team": "PIT",
               "teamId": "23",
+              "status": "Out",
+              "type": "out",
+              "details": "Not Specified"
+            },
+            {
+              "athleteId": "4567979",
+              "name": "Brandin Echols",
+              "team": "PIT",
+              "teamId": "23",
+              "status": "Out",
+              "type": "out",
+              "details": "Not Specified"
+            },
+            {
+              "athleteId": "4038815",
+              "name": "Rico Dowdle",
+              "team": "PIT",
+              "teamId": "23",
               "status": "Questionable",
               "type": "questionable",
-              "details": "Not Specified"
+              "details": "Concussion"
+            },
+            {
+              "athleteId": "4368304",
+              "name": "Mason McCormick",
+              "team": "PIT",
+              "teamId": "23",
+              "status": "Injured Reserve",
+              "type": "Injured Reserve",
+              "details": "Dislocated"
             }
           ],
           "news": [],
@@ -53999,7 +54061,7 @@
     "powerRankings": {
       "available": true,
       "status": "ACTIVE",
-      "generatedAt": "2026-12-12T18:02:21.705Z",
+      "generatedAt": "2026-12-12T20:50:21.529Z",
       "seasonYear": 2026,
       "seasonType": 2,
       "seasonWeek": 14,
@@ -81984,7 +82046,7 @@
     "modelPerformance": {
       "available": true,
       "status": "ACTIVE",
-      "generatedAt": "2026-12-12T18:02:21.705Z",
+      "generatedAt": "2026-12-12T20:50:21.529Z",
       "seasonYear": 2026,
       "seasonType": 2,
       "seasonTypeName": "Regular Season",
@@ -82296,7 +82358,7 @@
           "actual": "266 pass yds \u00b7 0 pass TD \u00b7 -1 rush yds",
           "finalScore": "MIN 10 \u00b7 NE 9",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873109|ne|tommy devito|qb impact",
@@ -82314,7 +82376,7 @@
           "actual": "163 pass yds \u00b7 0 pass TD \u00b7 3 rush yds",
           "finalScore": "MIN 10 \u00b7 NE 9",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873109|min|justin jefferson|team star",
@@ -82332,7 +82394,7 @@
           "actual": "83 scrimmage yds \u00b7 0 TD",
           "finalScore": "MIN 10 \u00b7 NE 9",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873109|ne|rhamondre stevenson|team star",
@@ -82350,7 +82412,7 @@
           "actual": "35 scrimmage yds \u00b7 0 TD",
           "finalScore": "MIN 10 \u00b7 NE 9",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873096|kc|patrick mahomes|qb impact",
@@ -82730,14 +82792,14 @@
     "availability": {
       "available": true,
       "status": "ACTIVE",
-      "updatedAt": "2026-12-12T18:02:21.705Z",
+      "updatedAt": "2026-12-12T20:50:21.529Z",
       "count": 140,
       "concernCount": 140,
       "impactCount": 1,
       "summary": {
-        "out": 91,
+        "out": 92,
         "doubtful": 5,
-        "questionable": 44,
+        "questionable": 43,
         "monitor": 0,
         "available": 0
       },
@@ -82763,7 +82825,7 @@
           "details": "Strain",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873112:4905597",
@@ -82786,7 +82848,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873116:4034790",
@@ -82809,7 +82871,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873113:5081432",
@@ -82832,7 +82894,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873114:3843843",
@@ -82855,7 +82917,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873115:4698597",
@@ -82878,7 +82940,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873119:4372070",
@@ -82901,7 +82963,7 @@
           "details": "Sprain",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873110:4431194",
@@ -82924,7 +82986,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873112:4429636",
@@ -82947,7 +83009,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873112:4432208",
@@ -82970,7 +83032,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873110:4876017",
@@ -82993,7 +83055,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873119:4710752",
@@ -83016,7 +83078,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873113:3929865",
@@ -83039,7 +83101,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873115:5081999",
@@ -83062,7 +83124,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873111:4239094",
@@ -83085,7 +83147,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873111:4723086",
@@ -83108,7 +83170,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873117:4240920",
@@ -83131,7 +83193,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873110:3122840",
@@ -83154,7 +83216,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873119:4427834",
@@ -83177,7 +83239,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873112:4066109",
@@ -83200,7 +83262,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873111:5150662",
@@ -83223,7 +83285,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873115:4427132",
@@ -83246,30 +83308,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
-        },
-        {
-          "id": "401873117:4361529",
-          "gameId": "401873117",
-          "matchup": "TEN @ DET",
-          "kickoff": "2026-12-13T18:00Z",
-          "athleteId": "4361529",
-          "name": "Isiah Pacheco",
-          "team": "DET",
-          "teamId": "8",
-          "teamColor": "0076b6",
-          "position": "PLAYER",
-          "number": "\u2014",
-          "headshot": null,
-          "spotlightRole": null,
-          "edgeScore": null,
-          "trackedPlayer": false,
-          "status": "Injured Reserve",
-          "type": "Injured Reserve",
-          "details": "Not Specified",
-          "level": "OUT",
-          "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873119:4240434",
@@ -83292,7 +83331,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873113:4033812",
@@ -83315,7 +83354,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873119:5082630",
@@ -83338,7 +83377,7 @@
           "details": "Sprain",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873111:4430681",
@@ -83361,7 +83400,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873115:4362847",
@@ -83384,7 +83423,7 @@
           "details": "Strain",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873114:4432777",
@@ -83407,7 +83446,7 @@
           "details": "Concussion",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873117:4036507",
@@ -83430,7 +83469,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873112:4687592",
@@ -83453,7 +83492,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873114:2971027",
@@ -83476,7 +83515,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873111:4240459",
@@ -83499,7 +83538,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873116:3915777",
@@ -83522,7 +83561,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873113:4429022",
@@ -83545,7 +83584,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873114:4428992",
@@ -83568,7 +83607,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873116:4371733",
@@ -83591,7 +83630,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873119:4040432",
@@ -83614,7 +83653,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873110:4376288",
@@ -83637,7 +83676,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873116:3916387",
@@ -83660,7 +83699,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873113:3051890",
@@ -83683,7 +83722,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873113:4426948",
@@ -83706,7 +83745,7 @@
           "details": "Stinger",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873111:4242512",
@@ -83729,7 +83768,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873115:4429568",
@@ -83752,7 +83791,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873112:4373656",
@@ -83775,7 +83814,7 @@
           "details": "Concussion",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873110:2515270",
@@ -83798,7 +83837,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873114:4240896",
@@ -83821,7 +83860,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873119:4591008",
@@ -83844,7 +83883,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873119:3051746",
@@ -83867,7 +83906,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873115:4036063",
@@ -83890,7 +83929,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873110:4685702",
@@ -83913,7 +83952,7 @@
           "details": "Concussion",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873114:4245185",
@@ -83936,7 +83975,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873112:4603189",
@@ -83959,7 +83998,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873110:3045527",
@@ -83982,7 +84021,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873114:4686468",
@@ -84005,7 +84044,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873114:4429013",
@@ -84028,7 +84067,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873119:3050481",
@@ -84051,7 +84090,7 @@
           "details": "Strain",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873113:3043109",
@@ -84074,7 +84113,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873116:3052743",
@@ -84097,7 +84136,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873117:4367828",
@@ -84120,7 +84159,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873117:4361861",
@@ -84143,7 +84182,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873116:4697745",
@@ -84166,7 +84205,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873119:4362921",
@@ -84189,7 +84228,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873114:4362523",
@@ -84212,7 +84251,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873118:4241597",
@@ -84235,7 +84274,7 @@
           "details": "Soreness",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873118:4685978",
@@ -84258,7 +84297,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873118:4875295",
@@ -84281,7 +84320,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873118:4430896",
@@ -84304,7 +84343,7 @@
           "details": "Elbow",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873118:4430968",
@@ -84327,7 +84366,7 @@
           "details": "Sprain",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873118:4431414",
@@ -84350,7 +84389,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873121:4245171",
@@ -84373,7 +84412,7 @@
           "details": "Sprain",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873120:16800",
@@ -84396,7 +84435,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873120:4710714",
@@ -84419,7 +84458,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873120:5125875",
@@ -84442,7 +84481,7 @@
           "details": "Dislocated",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873121:4361266",
@@ -84465,7 +84504,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873121:4689114",
@@ -84488,7 +84527,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873121:4429281",
@@ -84511,7 +84550,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873121:4567222",
@@ -84534,7 +84573,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873120:4428550",
@@ -84557,7 +84596,7 @@
           "details": "Sprain",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873121:3929950",
@@ -84580,7 +84619,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873121:4360516",
@@ -84603,7 +84642,7 @@
           "details": "Strain",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873122:4606712",
@@ -84626,7 +84665,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873122:4683059",
@@ -84649,7 +84688,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873122:4568703",
@@ -84672,7 +84711,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873122:4362506",
@@ -84695,7 +84734,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873122:4428037",
@@ -84718,7 +84757,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873122:4242433",
@@ -84741,7 +84780,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873122:4430191",
@@ -84764,7 +84803,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873122:4685347",
@@ -84787,7 +84826,30 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
+        },
+        {
+          "id": "401873123:4567979",
+          "gameId": "401873123",
+          "matchup": "PIT @ JAX",
+          "kickoff": "2026-12-15T01:15Z",
+          "athleteId": "4567979",
+          "name": "Brandin Echols",
+          "team": "PIT",
+          "teamId": "23",
+          "teamColor": "000000",
+          "position": "PLAYER",
+          "number": "\u2014",
+          "headshot": null,
+          "spotlightRole": null,
+          "edgeScore": null,
+          "trackedPlayer": false,
+          "status": "Out",
+          "type": "out",
+          "details": "Not Specified",
+          "level": "OUT",
+          "priority": 4,
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873123:4608004",
@@ -84810,7 +84872,30 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
+        },
+        {
+          "id": "401873123:4431590",
+          "gameId": "401873123",
+          "matchup": "PIT @ JAX",
+          "kickoff": "2026-12-15T01:15Z",
+          "athleteId": "4431590",
+          "name": "Jack Sawyer",
+          "team": "PIT",
+          "teamId": "23",
+          "teamColor": "000000",
+          "position": "PLAYER",
+          "number": "\u2014",
+          "headshot": null,
+          "spotlightRole": null,
+          "edgeScore": null,
+          "trackedPlayer": false,
+          "status": "Out",
+          "type": "out",
+          "details": "Not Specified",
+          "level": "OUT",
+          "priority": 4,
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873123:4368304",
@@ -84833,7 +84918,7 @@
           "details": "Dislocated",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873111:4271632",
@@ -84856,7 +84941,7 @@
           "details": "Not Specified",
           "level": "DOUBTFUL",
           "priority": 3,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873111:4711533",
@@ -84879,7 +84964,7 @@
           "details": "Soreness",
           "level": "DOUBTFUL",
           "priority": 3,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873116:4360939",
@@ -84902,7 +84987,7 @@
           "details": "Not Specified",
           "level": "DOUBTFUL",
           "priority": 3,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873121:3115312",
@@ -84925,7 +85010,7 @@
           "details": "Not Specified",
           "level": "DOUBTFUL",
           "priority": 3,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873120:4572371",
@@ -84948,30 +85033,30 @@
           "details": "Not Specified",
           "level": "DOUBTFUL",
           "priority": 3,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
-          "id": "401873123:4432620",
+          "id": "401873123:3916433",
           "gameId": "401873123",
           "matchup": "PIT @ JAX",
           "kickoff": "2026-12-15T01:15Z",
-          "athleteId": "4432620",
-          "name": "Parker Washington",
+          "athleteId": "3916433",
+          "name": "Jakobi Meyers",
           "team": "JAX",
           "teamId": "30",
           "teamColor": "#007487",
           "position": "WR",
-          "number": "11",
+          "number": "3",
           "headshot": null,
           "spotlightRole": "TEAM STAR",
-          "edgeScore": 76,
+          "edgeScore": 77,
           "trackedPlayer": true,
           "status": "Questionable",
           "type": "questionable",
-          "details": "Sprain",
+          "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873116:3116165",
@@ -84994,7 +85079,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873111:4259545",
@@ -85017,7 +85102,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873113:4366031",
@@ -85040,7 +85125,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873120:3126486",
@@ -85063,7 +85148,7 @@
           "details": "Soreness",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873120:16737",
@@ -85086,30 +85171,30 @@
           "details": "Tendinitis",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
-          "id": "401873123:3916433",
+          "id": "401873123:4432620",
           "gameId": "401873123",
           "matchup": "PIT @ JAX",
           "kickoff": "2026-12-15T01:15Z",
-          "athleteId": "3916433",
-          "name": "Jakobi Meyers",
+          "athleteId": "4432620",
+          "name": "Parker Washington",
           "team": "JAX",
           "teamId": "30",
           "teamColor": "#007487",
           "position": "WR",
-          "number": "3",
+          "number": "11",
           "headshot": null,
           "spotlightRole": null,
-          "edgeScore": 75,
+          "edgeScore": 74,
           "trackedPlayer": true,
           "status": "Questionable",
           "type": "questionable",
-          "details": "Not Specified",
+          "details": "Sprain",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873115:3918310",
@@ -85132,7 +85217,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873117:4710661",
@@ -85155,7 +85240,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873115:5208518",
@@ -85178,7 +85263,7 @@
           "details": "Soreness",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873116:4248545",
@@ -85201,7 +85286,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873111:4431664",
@@ -85224,7 +85309,7 @@
           "details": "Groin",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873115:2576925",
@@ -85247,7 +85332,30 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
+        },
+        {
+          "id": "401873117:2580216",
+          "gameId": "401873117",
+          "matchup": "TEN @ DET",
+          "kickoff": "2026-12-13T18:00Z",
+          "athleteId": "2580216",
+          "name": "DeAndre Carter",
+          "team": "DET",
+          "teamId": "8",
+          "teamColor": "0076b6",
+          "position": "PLAYER",
+          "number": "\u2014",
+          "headshot": null,
+          "spotlightRole": null,
+          "edgeScore": null,
+          "trackedPlayer": false,
+          "status": "Questionable",
+          "type": "questionable",
+          "details": "Abdomen",
+          "level": "QUESTIONABLE",
+          "priority": 2,
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873117:4685461",
@@ -85270,7 +85378,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873114:4722908",
@@ -85293,7 +85401,7 @@
           "details": "Knee",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873117:4566092",
@@ -85316,7 +85424,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873115:4034948",
@@ -85339,7 +85447,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873110:4429014",
@@ -85362,7 +85470,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873112:4361331",
@@ -85385,7 +85493,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873117:3120464",
@@ -85408,7 +85516,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873113:4568617",
@@ -85431,7 +85539,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873112:4692024",
@@ -85454,7 +85562,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873117:4695280",
@@ -85477,7 +85585,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873110:4600415",
@@ -85500,7 +85608,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873116:4832793",
@@ -85523,7 +85631,7 @@
           "details": "Hand",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873110:4360386",
@@ -85546,7 +85654,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873112:4039007",
@@ -85569,7 +85677,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873118:4432665",
@@ -85592,7 +85700,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873118:4426535",
@@ -85615,7 +85723,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873118:4876658",
@@ -85638,7 +85746,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873118:4686612",
@@ -85661,7 +85769,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873120:5092959",
@@ -85684,7 +85792,7 @@
           "details": "Bruise",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873121:3929851",
@@ -85707,7 +85815,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873120:3122132",
@@ -85730,7 +85838,7 @@
           "details": "Strain",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873121:3129308",
@@ -85753,7 +85861,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873120:4565200",
@@ -85776,7 +85884,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873122:4242390",
@@ -85799,7 +85907,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873122:4426411",
@@ -85822,7 +85930,7 @@
           "details": "Ankle",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873123:4882093",
@@ -85845,7 +85953,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873123:4334300",
@@ -85868,30 +85976,7 @@
           "details": "Neck",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
-        },
-        {
-          "id": "401873123:4431590",
-          "gameId": "401873123",
-          "matchup": "PIT @ JAX",
-          "kickoff": "2026-12-15T01:15Z",
-          "athleteId": "4431590",
-          "name": "Jack Sawyer",
-          "team": "PIT",
-          "teamId": "23",
-          "teamColor": "000000",
-          "position": "PLAYER",
-          "number": "\u2014",
-          "headshot": null,
-          "spotlightRole": null,
-          "edgeScore": null,
-          "trackedPlayer": false,
-          "status": "Questionable",
-          "type": "questionable",
-          "details": "Not Specified",
-          "level": "QUESTIONABLE",
-          "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873123:4244049",
@@ -85914,7 +85999,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         },
         {
           "id": "401873123:4038815",
@@ -85937,30 +86022,7 @@
           "details": "Concussion",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
-        },
-        {
-          "id": "401873123:2975674",
-          "gameId": "401873123",
-          "matchup": "PIT @ JAX",
-          "kickoff": "2026-12-15T01:15Z",
-          "athleteId": "2975674",
-          "name": "Robert Tonyan",
-          "team": "PIT",
-          "teamId": "23",
-          "teamColor": "000000",
-          "position": "PLAYER",
-          "number": "\u2014",
-          "headshot": null,
-          "spotlightRole": null,
-          "edgeScore": null,
-          "trackedPlayer": false,
-          "status": "Questionable",
-          "type": "questionable",
-          "details": "Not Specified",
-          "level": "QUESTIONABLE",
-          "priority": 2,
-          "updatedAt": "2026-12-12T18:02:21.705Z"
+          "updatedAt": "2026-12-12T20:50:21.529Z"
         }
       ],
       "message": "140 active availability concerns; 1 involve a current QB or team-star spotlight.",
