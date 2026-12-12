@@ -1,6 +1,6 @@
 {
   "version": "workload-trial-1",
-  "generatedAt": "2026-12-12T04:24:35.849471+00:00",
+  "generatedAt": "2026-12-12T08:35:25.331900+00:00",
   "analysisGeneratedAt": "2026-12-12T04:22:43.150Z",
   "analysisSourceGeneratedAt": "2026-12-12T04:22:43.150Z",
   "season": 2026,
@@ -8,14 +8,13 @@
   "trialOnly": true,
   "autoPromoted": false,
   "newCaptures": 0,
-  "baselineFresh": true,
-  "warnings": [],
-  "skipped": [
-    {
-      "name": "Andy Dalton",
-      "reason": "Fewer than two usable same-team observations"
-    }
+  "baselineFresh": false,
+  "warnings": [
+    "Current analysis failed freshness/slate validation. No new forecasts captured; existing records still evaluated.",
+    "No eligible upcoming players; existing forecasts will still be graded.",
+    "Existing v2.1 feed stale or missing; no new v2.1 comparisons captured this run."
   ],
+  "skipped": [],
   "calibration": {
     "version": "workload-trial-1",
     "parameters": {
@@ -33682,8 +33681,8 @@
   "outcomes": {
     "401872948|4036378|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "ed08bf55f6bc92694ea88832800c134cb53f759462cb13422a7f94ee4bb26b48",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "62a447a88ab3808d57a3643c5ff7a443b683218c29bffcb02f7458d0762aba06",
       "metrics": {
         "passing_yards": {
           "prediction": 195.4,
@@ -33710,8 +33709,8 @@
     },
     "401872948|4036378|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "ed08bf55f6bc92694ea88832800c134cb53f759462cb13422a7f94ee4bb26b48",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "62a447a88ab3808d57a3643c5ff7a443b683218c29bffcb02f7458d0762aba06",
       "metrics": {
         "passing_yards": {
           "prediction": 226.0,
@@ -33731,8 +33730,8 @@
     },
     "401872948|4430807|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "ed08bf55f6bc92694ea88832800c134cb53f759462cb13422a7f94ee4bb26b48",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "62a447a88ab3808d57a3643c5ff7a443b683218c29bffcb02f7458d0762aba06",
       "metrics": {
         "carries": {
           "prediction": 19.0,
@@ -33780,8 +33779,8 @@
     },
     "401872948|4430807|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "ed08bf55f6bc92694ea88832800c134cb53f759462cb13422a7f94ee4bb26b48",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "62a447a88ab3808d57a3643c5ff7a443b683218c29bffcb02f7458d0762aba06",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 128.0,
@@ -33801,8 +33800,8 @@
     },
     "401872948|4248528|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "ed08bf55f6bc92694ea88832800c134cb53f759462cb13422a7f94ee4bb26b48",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "62a447a88ab3808d57a3643c5ff7a443b683218c29bffcb02f7458d0762aba06",
       "metrics": {
         "targets": {
           "prediction": 6.8,
@@ -33836,8 +33835,8 @@
     },
     "401872948|4248528|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "ed08bf55f6bc92694ea88832800c134cb53f759462cb13422a7f94ee4bb26b48",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "62a447a88ab3808d57a3643c5ff7a443b683218c29bffcb02f7458d0762aba06",
       "metrics": {
         "receiving_yards": {
           "prediction": 60.0,
@@ -38582,8 +38581,8 @@
     },
     "401872968|4036378|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "2398f47f94a244c09f2717fb3ebbb883aa11afa00808b96cd33b90084bbfc195",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "30a9a11015b4601448ea646aee19c1297cfb972eed0d0385999a733c4c667b83",
       "metrics": {
         "passing_yards": {
           "prediction": 211.3,
@@ -38610,8 +38609,8 @@
     },
     "401872968|4036378|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "2398f47f94a244c09f2717fb3ebbb883aa11afa00808b96cd33b90084bbfc195",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "30a9a11015b4601448ea646aee19c1297cfb972eed0d0385999a733c4c667b83",
       "metrics": {
         "passing_yards": {
           "prediction": 234.0,
@@ -38631,8 +38630,8 @@
     },
     "401872968|3052587|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "2398f47f94a244c09f2717fb3ebbb883aa11afa00808b96cd33b90084bbfc195",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "30a9a11015b4601448ea646aee19c1297cfb972eed0d0385999a733c4c667b83",
       "metrics": {
         "passing_yards": {
           "prediction": 215.0,
@@ -38659,8 +38658,8 @@
     },
     "401872968|3052587|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "2398f47f94a244c09f2717fb3ebbb883aa11afa00808b96cd33b90084bbfc195",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "30a9a11015b4601448ea646aee19c1297cfb972eed0d0385999a733c4c667b83",
       "metrics": {
         "passing_yards": {
           "prediction": 219.0,
@@ -38680,8 +38679,8 @@
     },
     "401872968|4248528|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "2398f47f94a244c09f2717fb3ebbb883aa11afa00808b96cd33b90084bbfc195",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "30a9a11015b4601448ea646aee19c1297cfb972eed0d0385999a733c4c667b83",
       "metrics": {
         "targets": {
           "prediction": 7.0,
@@ -38715,8 +38714,8 @@
     },
     "401872968|4248528|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "2398f47f94a244c09f2717fb3ebbb883aa11afa00808b96cd33b90084bbfc195",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "30a9a11015b4601448ea646aee19c1297cfb972eed0d0385999a733c4c667b83",
       "metrics": {
         "receiving_yards": {
           "prediction": 60.0,
@@ -38736,8 +38735,8 @@
     },
     "401872968|4596448|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "2398f47f94a244c09f2717fb3ebbb883aa11afa00808b96cd33b90084bbfc195",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "30a9a11015b4601448ea646aee19c1297cfb972eed0d0385999a733c4c667b83",
       "metrics": {
         "carries": {
           "prediction": 15.6,
@@ -38785,8 +38784,8 @@
     },
     "401872968|4596448|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "2398f47f94a244c09f2717fb3ebbb883aa11afa00808b96cd33b90084bbfc195",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "30a9a11015b4601448ea646aee19c1297cfb972eed0d0385999a733c4c667b83",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 88.0,
@@ -40990,8 +40989,8 @@
     },
     "401872990|4036378|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "8489e2ad546b41b149aa4bbb88f7004e35ce30f16a0b6ca0f6e3be39f2e2c293",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "72b5bf8d2af80fbb334e55e420a503ad1b200375b52c422ab16daf00217ef7df",
       "metrics": {
         "passing_yards": {
           "prediction": 216.1,
@@ -41018,8 +41017,8 @@
     },
     "401872990|4036378|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "8489e2ad546b41b149aa4bbb88f7004e35ce30f16a0b6ca0f6e3be39f2e2c293",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "72b5bf8d2af80fbb334e55e420a503ad1b200375b52c422ab16daf00217ef7df",
       "metrics": {
         "passing_yards": {
           "prediction": 230.0,
@@ -41039,8 +41038,8 @@
     },
     "401872990|4608686|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "8489e2ad546b41b149aa4bbb88f7004e35ce30f16a0b6ca0f6e3be39f2e2c293",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "72b5bf8d2af80fbb334e55e420a503ad1b200375b52c422ab16daf00217ef7df",
       "metrics": {
         "carries": {
           "prediction": 11.8,
@@ -41088,8 +41087,8 @@
     },
     "401872990|4608686|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "8489e2ad546b41b149aa4bbb88f7004e35ce30f16a0b6ca0f6e3be39f2e2c293",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "72b5bf8d2af80fbb334e55e420a503ad1b200375b52c422ab16daf00217ef7df",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 54.0,
@@ -41109,8 +41108,8 @@
     },
     "401872990|4248528|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "8489e2ad546b41b149aa4bbb88f7004e35ce30f16a0b6ca0f6e3be39f2e2c293",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "72b5bf8d2af80fbb334e55e420a503ad1b200375b52c422ab16daf00217ef7df",
       "metrics": {
         "targets": {
           "prediction": 6.3,
@@ -41144,8 +41143,8 @@
     },
     "401872990|4248528|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "8489e2ad546b41b149aa4bbb88f7004e35ce30f16a0b6ca0f6e3be39f2e2c293",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "72b5bf8d2af80fbb334e55e420a503ad1b200375b52c422ab16daf00217ef7df",
       "metrics": {
         "receiving_yards": {
           "prediction": 61.0,
@@ -42474,8 +42473,8 @@
     },
     "401872990|4259545|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "8489e2ad546b41b149aa4bbb88f7004e35ce30f16a0b6ca0f6e3be39f2e2c293",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "72b5bf8d2af80fbb334e55e420a503ad1b200375b52c422ab16daf00217ef7df",
       "metrics": {
         "carries": {
           "prediction": 14.9,
@@ -42523,8 +42522,8 @@
     },
     "401872990|4259545|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "8489e2ad546b41b149aa4bbb88f7004e35ce30f16a0b6ca0f6e3be39f2e2c293",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "72b5bf8d2af80fbb334e55e420a503ad1b200375b52c422ab16daf00217ef7df",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 86.0,
@@ -46674,8 +46673,8 @@
     },
     "401873007|2577417|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "3607e3322acf8d6ebd52e4df8e04dacafa6e80a49240155882956285951faead",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "9c980a86d3509b7117fbe5f249c903b9eb944481ce44da0bec86239234255482",
       "metrics": {
         "passing_yards": {
           "prediction": 247.8,
@@ -46702,8 +46701,8 @@
     },
     "401873007|2577417|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "3607e3322acf8d6ebd52e4df8e04dacafa6e80a49240155882956285951faead",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "9c980a86d3509b7117fbe5f249c903b9eb944481ce44da0bec86239234255482",
       "metrics": {
         "passing_yards": {
           "prediction": 261.0,
@@ -46723,8 +46722,8 @@
     },
     "401873007|4036378|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "3607e3322acf8d6ebd52e4df8e04dacafa6e80a49240155882956285951faead",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "9c980a86d3509b7117fbe5f249c903b9eb944481ce44da0bec86239234255482",
       "metrics": {
         "passing_yards": {
           "prediction": 219.9,
@@ -46751,8 +46750,8 @@
     },
     "401873007|4036378|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "3607e3322acf8d6ebd52e4df8e04dacafa6e80a49240155882956285951faead",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "9c980a86d3509b7117fbe5f249c903b9eb944481ce44da0bec86239234255482",
       "metrics": {
         "passing_yards": {
           "prediction": 236.0,
@@ -46772,8 +46771,8 @@
     },
     "401873007|4361579|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "3607e3322acf8d6ebd52e4df8e04dacafa6e80a49240155882956285951faead",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "9c980a86d3509b7117fbe5f249c903b9eb944481ce44da0bec86239234255482",
       "metrics": {
         "carries": {
           "prediction": 13.9,
@@ -46821,8 +46820,8 @@
     },
     "401873007|4361579|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "3607e3322acf8d6ebd52e4df8e04dacafa6e80a49240155882956285951faead",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "9c980a86d3509b7117fbe5f249c903b9eb944481ce44da0bec86239234255482",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 82.0,
@@ -46842,8 +46841,8 @@
     },
     "401873007|4248528|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "3607e3322acf8d6ebd52e4df8e04dacafa6e80a49240155882956285951faead",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "9c980a86d3509b7117fbe5f249c903b9eb944481ce44da0bec86239234255482",
       "metrics": {
         "targets": {
           "prediction": 6.4,
@@ -46877,8 +46876,8 @@
     },
     "401873007|4248528|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "3607e3322acf8d6ebd52e4df8e04dacafa6e80a49240155882956285951faead",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "9c980a86d3509b7117fbe5f249c903b9eb944481ce44da0bec86239234255482",
       "metrics": {
         "receiving_yards": {
           "prediction": 62.0,
@@ -48375,8 +48374,8 @@
     },
     "401873020|4036378|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "b965243137c0aa1bf96de0a54789123e1af32baa61cb8178f796c177d922ded9",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "2bd2a265fa0b3e317153827926dbcec4e9a30af8f58c62f8d145136a3c62b307",
       "metrics": {
         "passing_yards": {
           "prediction": 228.5,
@@ -48403,8 +48402,8 @@
     },
     "401873020|3046779|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "b965243137c0aa1bf96de0a54789123e1af32baa61cb8178f796c177d922ded9",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "2bd2a265fa0b3e317153827926dbcec4e9a30af8f58c62f8d145136a3c62b307",
       "metrics": {
         "passing_yards": {
           "prediction": 294.0,
@@ -48431,8 +48430,8 @@
     },
     "401873020|4248528|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "b965243137c0aa1bf96de0a54789123e1af32baa61cb8178f796c177d922ded9",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "2bd2a265fa0b3e317153827926dbcec4e9a30af8f58c62f8d145136a3c62b307",
       "metrics": {
         "targets": {
           "prediction": 7.1,
@@ -48466,8 +48465,8 @@
     },
     "401873020|4429795|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "b965243137c0aa1bf96de0a54789123e1af32baa61cb8178f796c177d922ded9",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "2bd2a265fa0b3e317153827926dbcec4e9a30af8f58c62f8d145136a3c62b307",
       "metrics": {
         "carries": {
           "prediction": 18.5,
@@ -48718,8 +48717,8 @@
     },
     "401873020|4036378|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "b965243137c0aa1bf96de0a54789123e1af32baa61cb8178f796c177d922ded9",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "2bd2a265fa0b3e317153827926dbcec4e9a30af8f58c62f8d145136a3c62b307",
       "metrics": {
         "passing_yards": {
           "prediction": 229.0,
@@ -48739,8 +48738,8 @@
     },
     "401873020|3046779|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "b965243137c0aa1bf96de0a54789123e1af32baa61cb8178f796c177d922ded9",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "2bd2a265fa0b3e317153827926dbcec4e9a30af8f58c62f8d145136a3c62b307",
       "metrics": {
         "passing_yards": {
           "prediction": 259.0,
@@ -48760,8 +48759,8 @@
     },
     "401873020|4248528|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "b965243137c0aa1bf96de0a54789123e1af32baa61cb8178f796c177d922ded9",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "2bd2a265fa0b3e317153827926dbcec4e9a30af8f58c62f8d145136a3c62b307",
       "metrics": {
         "receiving_yards": {
           "prediction": 61.0,
@@ -48781,8 +48780,8 @@
     },
     "401873020|4429795|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "b965243137c0aa1bf96de0a54789123e1af32baa61cb8178f796c177d922ded9",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "2bd2a265fa0b3e317153827926dbcec4e9a30af8f58c62f8d145136a3c62b307",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 107.0,
@@ -49362,8 +49361,8 @@
     },
     "401873023|4685720|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "238011080ff4673a17584ed308b250b2c1f3b1d4acf811af44543b447c0685c5",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "dc214a5045dca955f8a4d36b5cc1c15b16ed8aaa08f66b176ba5e23c7a36991b",
       "metrics": {
         "passing_yards": {
           "prediction": 253.6,
@@ -49390,8 +49389,8 @@
     },
     "401873023|4685720|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "238011080ff4673a17584ed308b250b2c1f3b1d4acf811af44543b447c0685c5",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "dc214a5045dca955f8a4d36b5cc1c15b16ed8aaa08f66b176ba5e23c7a36991b",
       "metrics": {
         "passing_yards": {
           "prediction": 188.0,
@@ -49411,8 +49410,8 @@
     },
     "401873023|4036378|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "238011080ff4673a17584ed308b250b2c1f3b1d4acf811af44543b447c0685c5",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "dc214a5045dca955f8a4d36b5cc1c15b16ed8aaa08f66b176ba5e23c7a36991b",
       "metrics": {
         "passing_yards": {
           "prediction": 242.3,
@@ -49439,8 +49438,8 @@
     },
     "401873023|4036378|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "238011080ff4673a17584ed308b250b2c1f3b1d4acf811af44543b447c0685c5",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "dc214a5045dca955f8a4d36b5cc1c15b16ed8aaa08f66b176ba5e23c7a36991b",
       "metrics": {
         "passing_yards": {
           "prediction": 224.0,
@@ -49460,8 +49459,8 @@
     },
     "401873023|4241416|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "238011080ff4673a17584ed308b250b2c1f3b1d4acf811af44543b447c0685c5",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "dc214a5045dca955f8a4d36b5cc1c15b16ed8aaa08f66b176ba5e23c7a36991b",
       "metrics": {
         "carries": {
           "prediction": 13.1,
@@ -49509,8 +49508,8 @@
     },
     "401873023|4241416|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "238011080ff4673a17584ed308b250b2c1f3b1d4acf811af44543b447c0685c5",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "dc214a5045dca955f8a4d36b5cc1c15b16ed8aaa08f66b176ba5e23c7a36991b",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 56.0,
@@ -49530,8 +49529,8 @@
     },
     "401873023|4248528|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "238011080ff4673a17584ed308b250b2c1f3b1d4acf811af44543b447c0685c5",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "dc214a5045dca955f8a4d36b5cc1c15b16ed8aaa08f66b176ba5e23c7a36991b",
       "metrics": {
         "targets": {
           "prediction": 7.4,
@@ -49565,8 +49564,8 @@
     },
     "401873023|4248528|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "238011080ff4673a17584ed308b250b2c1f3b1d4acf811af44543b447c0685c5",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "dc214a5045dca955f8a4d36b5cc1c15b16ed8aaa08f66b176ba5e23c7a36991b",
       "metrics": {
         "receiving_yards": {
           "prediction": 58.0,
@@ -54535,8 +54534,8 @@
     },
     "401873049|4036378|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "ba6bed1f713650a9f40181ff772ca5c3c4343477802e78b1fd874e9d51812e25",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "25f1e7151d20ac762119c1bd5a53f146c9dbd7b863223789e30fa201f9cfc492",
       "metrics": {
         "passing_yards": {
           "prediction": 279.6,
@@ -54563,8 +54562,8 @@
     },
     "401873049|4431452|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "ba6bed1f713650a9f40181ff772ca5c3c4343477802e78b1fd874e9d51812e25",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "25f1e7151d20ac762119c1bd5a53f146c9dbd7b863223789e30fa201f9cfc492",
       "metrics": {
         "passing_yards": {
           "prediction": 239.2,
@@ -54591,8 +54590,8 @@
     },
     "401873049|4248528|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "ba6bed1f713650a9f40181ff772ca5c3c4343477802e78b1fd874e9d51812e25",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "25f1e7151d20ac762119c1bd5a53f146c9dbd7b863223789e30fa201f9cfc492",
       "metrics": {
         "targets": {
           "prediction": 8.2,
@@ -54626,8 +54625,8 @@
     },
     "401873049|4569173|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "ba6bed1f713650a9f40181ff772ca5c3c4343477802e78b1fd874e9d51812e25",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "25f1e7151d20ac762119c1bd5a53f146c9dbd7b863223789e30fa201f9cfc492",
       "metrics": {
         "carries": {
           "prediction": 12.0,
@@ -55011,8 +55010,8 @@
     },
     "401873049|4036378|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "ba6bed1f713650a9f40181ff772ca5c3c4343477802e78b1fd874e9d51812e25",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "25f1e7151d20ac762119c1bd5a53f146c9dbd7b863223789e30fa201f9cfc492",
       "metrics": {
         "passing_yards": {
           "prediction": 222.0,
@@ -55032,8 +55031,8 @@
     },
     "401873049|4431452|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "ba6bed1f713650a9f40181ff772ca5c3c4343477802e78b1fd874e9d51812e25",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "25f1e7151d20ac762119c1bd5a53f146c9dbd7b863223789e30fa201f9cfc492",
       "metrics": {
         "passing_yards": {
           "prediction": 242.0,
@@ -55053,8 +55052,8 @@
     },
     "401873049|4248528|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "ba6bed1f713650a9f40181ff772ca5c3c4343477802e78b1fd874e9d51812e25",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "25f1e7151d20ac762119c1bd5a53f146c9dbd7b863223789e30fa201f9cfc492",
       "metrics": {
         "receiving_yards": {
           "prediction": 57.0,
@@ -55074,8 +55073,8 @@
     },
     "401873049|4569173|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "ba6bed1f713650a9f40181ff772ca5c3c4343477802e78b1fd874e9d51812e25",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "25f1e7151d20ac762119c1bd5a53f146c9dbd7b863223789e30fa201f9cfc492",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 70.0,
@@ -56369,8 +56368,8 @@
     },
     "401873060|4036378|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "93748919f492d8c7f0a777cf59dc6830c4511f45fadce353f578f7d218d3dd7d",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "8910f157459a0caa961823bc92bf7bdb2f9e162a199ef7752a50758127d87a1c",
       "metrics": {
         "passing_yards": {
           "prediction": 276.1,
@@ -56397,8 +56396,8 @@
     },
     "401873060|4036378|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "93748919f492d8c7f0a777cf59dc6830c4511f45fadce353f578f7d218d3dd7d",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "8910f157459a0caa961823bc92bf7bdb2f9e162a199ef7752a50758127d87a1c",
       "metrics": {
         "passing_yards": {
           "prediction": 218.0,
@@ -56418,8 +56417,8 @@
     },
     "401873060|3042519|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "93748919f492d8c7f0a777cf59dc6830c4511f45fadce353f578f7d218d3dd7d",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "8910f157459a0caa961823bc92bf7bdb2f9e162a199ef7752a50758127d87a1c",
       "metrics": {
         "carries": {
           "prediction": 14.4,
@@ -56467,8 +56466,8 @@
     },
     "401873060|3042519|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "93748919f492d8c7f0a777cf59dc6830c4511f45fadce353f578f7d218d3dd7d",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "8910f157459a0caa961823bc92bf7bdb2f9e162a199ef7752a50758127d87a1c",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 67.0,
@@ -56488,8 +56487,8 @@
     },
     "401873060|4248528|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "93748919f492d8c7f0a777cf59dc6830c4511f45fadce353f578f7d218d3dd7d",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "8910f157459a0caa961823bc92bf7bdb2f9e162a199ef7752a50758127d87a1c",
       "metrics": {
         "targets": {
           "prediction": 8.2,
@@ -56523,8 +56522,8 @@
     },
     "401873060|4248528|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "93748919f492d8c7f0a777cf59dc6830c4511f45fadce353f578f7d218d3dd7d",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "8910f157459a0caa961823bc92bf7bdb2f9e162a199ef7752a50758127d87a1c",
       "metrics": {
         "receiving_yards": {
           "prediction": 57.0,
@@ -57447,8 +57446,8 @@
     },
     "401873060|3917315|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "93748919f492d8c7f0a777cf59dc6830c4511f45fadce353f578f7d218d3dd7d",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "8910f157459a0caa961823bc92bf7bdb2f9e162a199ef7752a50758127d87a1c",
       "metrics": {
         "passing_yards": {
           "prediction": 168.9,
@@ -57475,8 +57474,8 @@
     },
     "401873060|3917315|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "93748919f492d8c7f0a777cf59dc6830c4511f45fadce353f578f7d218d3dd7d",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "8910f157459a0caa961823bc92bf7bdb2f9e162a199ef7752a50758127d87a1c",
       "metrics": {
         "passing_tds": {
           "prediction": 0.6,
@@ -57573,8 +57572,8 @@
     },
     "401873060|2573079|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "93748919f492d8c7f0a777cf59dc6830c4511f45fadce353f578f7d218d3dd7d",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "8910f157459a0caa961823bc92bf7bdb2f9e162a199ef7752a50758127d87a1c",
       "metrics": {
         "passing_yards": {
           "prediction": 175.6,
@@ -57650,8 +57649,8 @@
     },
     "401873060|2573079|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "93748919f492d8c7f0a777cf59dc6830c4511f45fadce353f578f7d218d3dd7d",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "8910f157459a0caa961823bc92bf7bdb2f9e162a199ef7752a50758127d87a1c",
       "metrics": {
         "passing_tds": {
           "prediction": 0.6,
@@ -61283,8 +61282,8 @@
     },
     "401873079|4036378|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "2d3a29799ad13af9782da9ddaf0a4d6e3051714c34077d038911c574d8031c52",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "6c34384849a3abb9ee452a6ae8b9c8e812c8ec77ebfa5e0fe872be2a31488b08",
       "metrics": {
         "passing_yards": {
           "prediction": 283.6,
@@ -61311,8 +61310,8 @@
     },
     "401873079|12483|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "2d3a29799ad13af9782da9ddaf0a4d6e3051714c34077d038911c574d8031c52",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "6c34384849a3abb9ee452a6ae8b9c8e812c8ec77ebfa5e0fe872be2a31488b08",
       "metrics": {
         "passing_yards": {
           "prediction": 269.2,
@@ -61339,8 +61338,8 @@
     },
     "401873079|4248528|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "2d3a29799ad13af9782da9ddaf0a4d6e3051714c34077d038911c574d8031c52",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "6c34384849a3abb9ee452a6ae8b9c8e812c8ec77ebfa5e0fe872be2a31488b08",
       "metrics": {
         "targets": {
           "prediction": 7.5,
@@ -61374,8 +61373,8 @@
     },
     "401873079|4430737|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "2d3a29799ad13af9782da9ddaf0a4d6e3051714c34077d038911c574d8031c52",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "6c34384849a3abb9ee452a6ae8b9c8e812c8ec77ebfa5e0fe872be2a31488b08",
       "metrics": {
         "carries": {
           "prediction": 14.5,
@@ -64804,8 +64803,8 @@
     },
     "401873099|4036378|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "81635c4d792d57d8ac8eef5e4d8549e92822b9b530ea53072b259c4e22d85363",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "4eae5e7ae4e028fae70da034147f9224a5817e51a7f5c56ef69e76d4405f7e6a",
       "metrics": {
         "passing_yards": {
           "prediction": 267.8,
@@ -64832,8 +64831,8 @@
     },
     "401873099|4361370|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "81635c4d792d57d8ac8eef5e4d8549e92822b9b530ea53072b259c4e22d85363",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "4eae5e7ae4e028fae70da034147f9224a5817e51a7f5c56ef69e76d4405f7e6a",
       "metrics": {
         "targets": {
           "prediction": 9.6,
@@ -65252,8 +65251,8 @@
     },
     "401873099|4248528|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "81635c4d792d57d8ac8eef5e4d8549e92822b9b530ea53072b259c4e22d85363",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "4eae5e7ae4e028fae70da034147f9224a5817e51a7f5c56ef69e76d4405f7e6a",
       "metrics": {
         "targets": {
           "prediction": 6.8,
@@ -65567,8 +65566,8 @@
     },
     "401873099|4036378|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "81635c4d792d57d8ac8eef5e4d8549e92822b9b530ea53072b259c4e22d85363",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "4eae5e7ae4e028fae70da034147f9224a5817e51a7f5c56ef69e76d4405f7e6a",
       "metrics": {
         "passing_yards": {
           "prediction": 219.0,
@@ -65588,8 +65587,8 @@
     },
     "401873099|4248528|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "81635c4d792d57d8ac8eef5e4d8549e92822b9b530ea53072b259c4e22d85363",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "4eae5e7ae4e028fae70da034147f9224a5817e51a7f5c56ef69e76d4405f7e6a",
       "metrics": {
         "receiving_yards": {
           "prediction": 57.0,
@@ -65609,8 +65608,8 @@
     },
     "401873099|4361370|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-12T04:23:34.879539+00:00",
-      "actualSourceHash": "81635c4d792d57d8ac8eef5e4d8549e92822b9b530ea53072b259c4e22d85363",
+      "evaluatedAt": "2026-12-12T08:34:43.401961+00:00",
+      "actualSourceHash": "4eae5e7ae4e028fae70da034147f9224a5817e51a7f5c56ef69e76d4405f7e6a",
       "metrics": {
         "receiving_yards": {
           "prediction": 70.0,
