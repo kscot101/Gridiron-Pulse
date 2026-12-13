@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "fetchedAt": "2026-12-13T21:58:57.818512+00:00",
+  "fetchedAt": "2026-12-13T23:04:25.380492+00:00",
   "source": "ESPN public scoreboard",
   "scoreboard": {
     "leagues": [
@@ -497,7 +497,7 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lv.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lv.png"
                 },
-                "score": "6",
+                "score": "9",
                 "linescores": [
                   {
                     "value": 3.0,
@@ -508,6 +508,11 @@
                     "value": 3.0,
                     "displayValue": "3",
                     "period": 2
+                  },
+                  {
+                    "value": 3.0,
+                    "displayValue": "3",
+                    "period": 3
                   }
                 ],
                 "statistics": [],
@@ -638,7 +643,7 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lac.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lac.png"
                 },
-                "score": "14",
+                "score": "21",
                 "linescores": [
                   {
                     "value": 14.0,
@@ -646,9 +651,14 @@
                     "period": 1
                   },
                   {
+                    "value": 7.0,
+                    "displayValue": "7",
+                    "period": 2
+                  },
+                  {
                     "value": 0.0,
                     "displayValue": "0",
-                    "period": 2
+                    "period": 3
                   }
                 ],
                 "statistics": [],
@@ -678,52 +688,52 @@
             "notes": [],
             "situation": {
               "lastPlay": {
-                "id": "4018731181485",
+                "id": "4018731182923",
                 "type": {
-                  "id": "24",
-                  "text": "Pass Reception",
-                  "abbreviation": "REC"
+                  "id": "5",
+                  "text": "Rush",
+                  "abbreviation": "RUSH"
                 },
-                "text": " (Shotgun) J.Herbert pass short middle to D.Njoku to LV 1 for 19 yards (J.Chinn).",
+                "text": " M.Washington left tackle to LAC 35 for 2 yards (J.Eboigbe).",
                 "scoreValue": 0,
                 "team": {
-                  "id": "24"
+                  "id": "13"
                 },
                 "probability": {
                   "tiePercentage": 0.0,
-                  "homeWinPercentage": 0.1161,
-                  "awayWinPercentage": 0.8839,
+                  "homeWinPercentage": 0.1355,
+                  "awayWinPercentage": 0.8645,
                   "secondsLeft": 0
                 },
-                "statYardage": 19,
+                "statYardage": 2,
                 "drive": {
-                  "description": "7 plays, 72 yards, 3:19",
+                  "description": "9 plays, 47 yards, 3:34",
                   "start": {
-                    "yardLine": 73,
-                    "text": "LAC 27"
+                    "yardLine": 18,
+                    "text": "LV 18"
                   },
                   "timeElapsed": {
-                    "displayValue": "3:19"
+                    "displayValue": "3:34"
                   }
                 },
                 "start": {
-                  "yardLine": 20,
+                  "yardLine": 63,
                   "team": {
-                    "id": "24"
+                    "id": "13"
                   }
                 },
                 "end": {
-                  "yardLine": 1,
+                  "yardLine": 65,
                   "team": {
-                    "id": "24"
+                    "id": "13"
                   }
                 },
                 "athletesInvolved": [
                   {
-                    "id": "3123076",
-                    "fullName": "David Njoku",
-                    "displayName": "David Njoku",
-                    "shortName": "D. Njoku",
+                    "id": "4686658",
+                    "fullName": "Mike Washington Jr.",
+                    "displayName": "Mike Washington Jr.",
+                    "shortName": "M. Washington Jr.",
                     "links": [
                       {
                         "rel": [
@@ -731,41 +741,41 @@
                           "desktop",
                           "athlete"
                         ],
-                        "href": "https://www.espn.com/nfl/player/_/id/3123076/david-njoku"
+                        "href": "https://www.espn.com/nfl/player/_/id/4686658/mike-washington-jr"
                       }
                     ],
-                    "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/3123076.png",
-                    "jersey": "83",
-                    "position": "TE",
+                    "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4686658.png",
+                    "jersey": "4",
+                    "position": "RB",
                     "team": {
-                      "id": "24"
+                      "id": "13"
                     }
                   }
                 ]
               },
-              "down": 1,
-              "yardLine": 1,
-              "distance": 1,
-              "downDistanceText": "1st & Goal at LV 1",
-              "shortDownDistanceText": "1st & Goal",
-              "possessionText": "LV 1",
-              "isRedZone": true,
+              "down": 3,
+              "yardLine": 65,
+              "distance": 4,
+              "downDistanceText": "3rd & 4 at LAC 35",
+              "shortDownDistanceText": "3rd & 4",
+              "possessionText": "LAC 35",
+              "isRedZone": false,
               "homeTimeouts": 3,
               "awayTimeouts": 3,
-              "possession": "24"
+              "possession": "13"
             },
             "status": {
-              "clock": 588.0,
-              "displayClock": "9:48",
-              "period": 2,
+              "clock": 330.0,
+              "displayClock": "5:30",
+              "period": 3,
               "type": {
                 "id": "2",
                 "name": "STATUS_IN_PROGRESS",
                 "state": "in",
                 "completed": false,
                 "description": "In Progress",
-                "detail": "9:48 - 2nd Quarter",
-                "shortDetail": "9:48 - 2nd"
+                "detail": "5:30 - 3rd Quarter",
+                "shortDetail": "5:30 - 3rd"
               },
               "isTBDFlex": false
             },
@@ -785,8 +795,8 @@
                 "abbreviation": "PYDS",
                 "leaders": [
                   {
-                    "displayValue": "8/11, 151 YDS, 2 TD",
-                    "value": 151.0,
+                    "displayValue": "12/18, 214 YDS, 2 TD, 1 INT",
+                    "value": 214.0,
                     "athlete": {
                       "id": "4038941",
                       "fullName": "Justin Herbert",
@@ -825,8 +835,8 @@
                 "abbreviation": "RYDS",
                 "leaders": [
                   {
-                    "displayValue": "7 CAR, 34 YDS",
-                    "value": 34.0,
+                    "displayValue": "15 CAR, 46 YDS",
+                    "value": 46.0,
                     "athlete": {
                       "id": "4890973",
                       "fullName": "Ashton Jeanty",
@@ -865,8 +875,8 @@
                 "abbreviation": "RECYDS",
                 "leaders": [
                   {
-                    "displayValue": "2 REC, 80 YDS, 1 TD",
-                    "value": 80.0,
+                    "displayValue": "4 REC, 131 YDS, 1 TD",
+                    "value": 131.0,
                     "athlete": {
                       "id": "4429025",
                       "fullName": "Quentin Johnston",
@@ -971,10 +981,10 @@
           }
         ],
         "weather": {
-          "displayValue": "2",
-          "temperature": 47,
-          "highTemperature": 47,
-          "conditionId": "Mostly sunny",
+          "displayValue": "1",
+          "temperature": 48,
+          "highTemperature": 48,
+          "conditionId": "Sunny",
           "link": {
             "language": "en-US",
             "rel": [
@@ -988,17 +998,17 @@
           }
         },
         "status": {
-          "clock": 588.0,
-          "displayClock": "9:48",
-          "period": 2,
+          "clock": 330.0,
+          "displayClock": "5:30",
+          "period": 3,
           "type": {
             "id": "2",
             "name": "STATUS_IN_PROGRESS",
             "state": "in",
             "completed": false,
             "description": "In Progress",
-            "detail": "9:48 - 2nd Quarter",
-            "shortDetail": "9:48 - 2nd"
+            "detail": "5:30 - 3rd Quarter",
+            "shortDetail": "5:30 - 3rd"
           }
         }
       },
@@ -1147,12 +1157,22 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sf.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/sf.png"
                 },
-                "score": "7",
+                "score": "24",
                 "linescores": [
                   {
                     "value": 7.0,
                     "displayValue": "7",
                     "period": 1
+                  },
+                  {
+                    "value": 10.0,
+                    "displayValue": "10",
+                    "period": 2
+                  },
+                  {
+                    "value": 7.0,
+                    "displayValue": "7",
+                    "period": 3
                   }
                 ],
                 "statistics": [],
@@ -1283,12 +1303,22 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lar.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lar.png"
                 },
-                "score": "3",
+                "score": "6",
                 "linescores": [
                   {
                     "value": 3.0,
                     "displayValue": "3",
                     "period": 1
+                  },
+                  {
+                    "value": 3.0,
+                    "displayValue": "3",
+                    "period": 2
+                  },
+                  {
+                    "value": 0.0,
+                    "displayValue": "0",
+                    "period": 3
                   }
                 ],
                 "statistics": [],
@@ -1318,70 +1348,75 @@
             "notes": [],
             "situation": {
               "lastPlay": {
-                "id": "401873120836",
+                "id": "4018731201995",
                 "type": {
-                  "id": "21",
-                  "text": "Timeout",
-                  "abbreviation": "TO"
+                  "id": "74",
+                  "text": "Official Timeout",
+                  "abbreviation": "Off TO"
                 },
-                "text": "Timeout #1 by LA at 00:47.",
+                "text": "Official Timeout at 11:57.",
                 "scoreValue": 0,
                 "team": {
-                  "id": "14"
+                  "id": "25"
                 },
                 "probability": {
                   "tiePercentage": 0.0,
-                  "homeWinPercentage": 0.6233,
-                  "awayWinPercentage": 0.37670000000000003,
+                  "homeWinPercentage": 0.9801,
+                  "awayWinPercentage": 0.01990000000000003,
                   "secondsLeft": 0
                 },
                 "statYardage": 0,
                 "drive": {
-                  "description": "5 plays, 63 yards, 3:28",
+                  "description": "6 plays, 73 yards, 3:03",
                   "start": {
-                    "yardLine": 72,
-                    "text": "LAR 28"
+                    "yardLine": 27,
+                    "text": "SF 27"
+                  },
+                  "end": {
+                    "yardLine": 100,
+                    "text": "LAR 0"
                   },
                   "timeElapsed": {
-                    "displayValue": "3:28"
-                  }
+                    "displayValue": "3:03"
+                  },
+                  "result": "TD"
                 },
                 "start": {
-                  "yardLine": 9,
+                  "yardLine": 76,
                   "team": {
-                    "id": "14"
+                    "id": "25"
                   }
                 },
                 "end": {
-                  "yardLine": 9,
+                  "yardLine": 76,
                   "team": {
-                    "id": "14"
+                    "id": "25"
                   }
                 }
               },
-              "down": 2,
-              "yardLine": 9,
-              "distance": 7,
-              "downDistanceText": "2nd & 7 at SF 9",
-              "shortDownDistanceText": "2nd & 7",
-              "possessionText": "SF 9",
-              "isRedZone": true,
-              "homeTimeouts": 3,
-              "awayTimeouts": 2,
-              "possession": "14"
+              "down": 1,
+              "yardLine": 76,
+              "distance": 10,
+              "downDistanceText": "1st & 10 at LAR 24",
+              "shortDownDistanceText": "1st & 10",
+              "possessionText": "LAR 24",
+              "isRedZone": false,
+              "homeTimeouts": 2,
+              "awayTimeouts": 3,
+              "possession": "25"
             },
             "status": {
-              "clock": 47.0,
-              "displayClock": "0:47",
-              "period": 1,
+              "clock": 717.0,
+              "displayClock": "11:57",
+              "period": 3,
               "type": {
                 "id": "2",
                 "name": "STATUS_IN_PROGRESS",
                 "state": "in",
                 "completed": false,
                 "description": "In Progress",
-                "detail": "0:47 - 1st Quarter",
-                "shortDetail": "0:47 - 1st"
+                "detail": "11:57 - 3rd Quarter",
+                "shortDetail": "11:57 - 3rd"
               },
               "isTBDFlex": false
             },
@@ -1401,8 +1436,8 @@
                 "abbreviation": "PYDS",
                 "leaders": [
                   {
-                    "displayValue": "5/6, 89 YDS, 1 TD",
-                    "value": 89.0,
+                    "displayValue": "14/18, 191 YDS, 2 TD",
+                    "value": 191.0,
                     "athlete": {
                       "id": "4361741",
                       "fullName": "Brock Purdy",
@@ -1441,8 +1476,8 @@
                 "abbreviation": "RYDS",
                 "leaders": [
                   {
-                    "displayValue": "5 CAR, 68 YDS",
-                    "value": 68.0,
+                    "displayValue": "7 CAR, 82 YDS",
+                    "value": 82.0,
                     "athlete": {
                       "id": "4429096",
                       "fullName": "Blake Corum",
@@ -1481,8 +1516,8 @@
                 "abbreviation": "RECYDS",
                 "leaders": [
                   {
-                    "displayValue": "2 REC, 57 YDS",
-                    "value": 57.0,
+                    "displayValue": "4 REC, 71 YDS",
+                    "value": 71.0,
                     "athlete": {
                       "id": "3126486",
                       "fullName": "Deebo Samuel Sr.",
@@ -1588,8 +1623,8 @@
         ],
         "weather": {
           "displayValue": "1",
-          "temperature": 57,
-          "highTemperature": 57,
+          "temperature": 59,
+          "highTemperature": 59,
           "conditionId": "Sunny",
           "link": {
             "language": "en-US",
@@ -1604,17 +1639,17 @@
           }
         },
         "status": {
-          "clock": 47.0,
-          "displayClock": "0:47",
-          "period": 1,
+          "clock": 717.0,
+          "displayClock": "11:57",
+          "period": 3,
           "type": {
             "id": "2",
             "name": "STATUS_IN_PROGRESS",
             "state": "in",
             "completed": false,
             "description": "In Progress",
-            "detail": "0:47 - 1st Quarter",
-            "shortDetail": "0:47 - 1st"
+            "detail": "11:57 - 3rd Quarter",
+            "shortDetail": "11:57 - 3rd"
           }
         },
         "tuneInPrompt": {
@@ -1823,12 +1858,17 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sea.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/sea.png"
                 },
-                "score": "7",
+                "score": "17",
                 "linescores": [
                   {
                     "value": 7.0,
                     "displayValue": "7",
                     "period": 1
+                  },
+                  {
+                    "value": 10.0,
+                    "displayValue": "10",
+                    "period": 2
                   }
                 ],
                 "statistics": [],
@@ -1959,12 +1999,17 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyg.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/nyg.png"
                 },
-                "score": "7",
+                "score": "10",
                 "linescores": [
                   {
                     "value": 7.0,
                     "displayValue": "7",
                     "period": 1
+                  },
+                  {
+                    "value": 3.0,
+                    "displayValue": "3",
+                    "period": 2
                   }
                 ],
                 "statistics": [],
@@ -1994,94 +2039,71 @@
             "notes": [],
             "situation": {
               "lastPlay": {
-                "id": "401873121897",
+                "id": "4018731212138",
                 "type": {
-                  "id": "8",
-                  "text": "Penalty",
-                  "abbreviation": "PEN"
+                  "id": "65",
+                  "text": "End of Half",
+                  "abbreviation": "EH"
                 },
-                "text": " PENALTY on SEA-A.Barner, False Start, 5 yards, enforced at NYG 49 - No Play.",
+                "text": "END QUARTER 2",
                 "scoreValue": 0,
                 "team": {
-                  "id": "26"
+                  "id": "19"
                 },
                 "probability": {
                   "tiePercentage": 0.0,
-                  "homeWinPercentage": 0.7677,
-                  "awayWinPercentage": 0.23229999999999995,
+                  "homeWinPercentage": 0.8618,
+                  "awayWinPercentage": 0.1382,
                   "secondsLeft": 0
                 },
-                "statYardage": -5,
+                "statYardage": 0,
                 "drive": {
-                  "description": "0 plays, -5 yards, 0:07",
+                  "description": "8 plays, 60 yards, 1:04",
                   "start": {
-                    "yardLine": 51,
-                    "text": "NYG 49"
+                    "yardLine": 67,
+                    "text": "NYG 33"
+                  },
+                  "end": {
+                    "yardLine": 7,
+                    "text": "SEA 7"
                   },
                   "timeElapsed": {
-                    "displayValue": "0:07"
-                  }
+                    "displayValue": "1:04"
+                  },
+                  "result": "FG"
                 },
                 "start": {
-                  "yardLine": 51,
+                  "yardLine": 65,
                   "team": {
-                    "id": "26"
+                    "id": "19"
                   }
                 },
                 "end": {
-                  "yardLine": 46,
+                  "yardLine": 65,
                   "team": {
-                    "id": "26"
+                    "id": "19"
                   }
-                },
-                "athletesInvolved": [
-                  {
-                    "id": "4576297",
-                    "fullName": "AJ Barner",
-                    "displayName": "AJ Barner",
-                    "shortName": "A. Barner",
-                    "links": [
-                      {
-                        "rel": [
-                          "playercard",
-                          "desktop",
-                          "athlete"
-                        ],
-                        "href": "https://www.espn.com/nfl/player/_/id/4576297/aj-barner"
-                      }
-                    ],
-                    "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4576297.png",
-                    "jersey": "88",
-                    "position": "TE",
-                    "team": {
-                      "id": "26"
-                    }
-                  }
-                ]
+                }
               },
               "down": 1,
-              "yardLine": 46,
-              "distance": 15,
-              "downDistanceText": "1st & 15 at SEA 46",
-              "shortDownDistanceText": "1st & 15",
-              "possessionText": "SEA 46",
+              "yardLine": 65,
+              "distance": 10,
               "isRedZone": false,
               "homeTimeouts": 3,
-              "awayTimeouts": 3,
-              "possession": "26"
+              "awayTimeouts": 3
             },
             "status": {
-              "clock": 89.0,
-              "displayClock": "1:29",
-              "period": 1,
+              "clock": 0.0,
+              "displayClock": "0:00",
+              "period": 2,
               "type": {
-                "id": "2",
-                "name": "STATUS_IN_PROGRESS",
+                "id": "23",
+                "name": "STATUS_HALFTIME",
                 "state": "in",
                 "completed": false,
-                "description": "In Progress",
-                "detail": "1:29 - 1st Quarter",
-                "shortDetail": "1:29 - 1st"
+                "description": "Halftime",
+                "detail": "Halftime",
+                "shortDetail": "Halftime"
               },
               "isTBDFlex": false
             },
@@ -2101,8 +2123,8 @@
                 "abbreviation": "PYDS",
                 "leaders": [
                   {
-                    "displayValue": "5/6, 45 YDS, 1 TD",
-                    "value": 45.0,
+                    "displayValue": "11/17, 117 YDS, 1 TD",
+                    "value": 117.0,
                     "athlete": {
                       "id": "4433970",
                       "fullName": "J.J. McCarthy",
@@ -2141,13 +2163,13 @@
                 "abbreviation": "RYDS",
                 "leaders": [
                   {
-                    "displayValue": "5 CAR, 31 YDS",
-                    "value": 31.0,
+                    "displayValue": "12 CAR, 45 YDS",
+                    "value": 45.0,
                     "athlete": {
-                      "id": "4696981",
-                      "fullName": "Cam Skattebo",
-                      "displayName": "Cam Skattebo",
-                      "shortName": "C. Skattebo",
+                      "id": "4426385",
+                      "fullName": "Zach Charbonnet",
+                      "displayName": "Zach Charbonnet",
+                      "shortName": "Z. Charbonnet",
                       "links": [
                         {
                           "rel": [
@@ -2155,21 +2177,21 @@
                             "desktop",
                             "athlete"
                           ],
-                          "href": "https://www.espn.com/nfl/player/_/id/4696981/cam-skattebo"
+                          "href": "https://www.espn.com/nfl/player/_/id/4426385/zach-charbonnet"
                         }
                       ],
-                      "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4696981.png",
-                      "jersey": "44",
+                      "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4426385.png",
+                      "jersey": "26",
                       "position": {
                         "abbreviation": "RB"
                       },
                       "team": {
-                        "id": "19"
+                        "id": "26"
                       },
                       "active": true
                     },
                     "team": {
-                      "id": "19"
+                      "id": "26"
                     }
                   }
                 ]
@@ -2181,13 +2203,13 @@
                 "abbreviation": "RECYDS",
                 "leaders": [
                   {
-                    "displayValue": "3 REC, 34 YDS, 1 TD",
-                    "value": 34.0,
+                    "displayValue": "5 REC, 48 YDS",
+                    "value": 48.0,
                     "athlete": {
-                      "id": "4361050",
-                      "fullName": "Isaiah Likely",
-                      "displayName": "Isaiah Likely",
-                      "shortName": "I. Likely",
+                      "id": "4595348",
+                      "fullName": "Malik Nabers",
+                      "displayName": "Malik Nabers",
+                      "shortName": "M. Nabers",
                       "links": [
                         {
                           "rel": [
@@ -2195,13 +2217,13 @@
                             "desktop",
                             "athlete"
                           ],
-                          "href": "https://www.espn.com/nfl/player/_/id/4361050/isaiah-likely"
+                          "href": "https://www.espn.com/nfl/player/_/id/4595348/malik-nabers"
                         }
                       ],
-                      "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4361050.png",
-                      "jersey": "9",
+                      "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4595348.png",
+                      "jersey": "1",
                       "position": {
-                        "abbreviation": "TE"
+                        "abbreviation": "WR"
                       },
                       "team": {
                         "id": "19"
@@ -2287,10 +2309,10 @@
           }
         ],
         "weather": {
-          "displayValue": "12",
-          "temperature": 47,
-          "highTemperature": 47,
-          "conditionId": "Light rain",
+          "displayValue": "18",
+          "temperature": 46,
+          "highTemperature": 46,
+          "conditionId": "Rain",
           "link": {
             "language": "en-US",
             "rel": [
@@ -2304,17 +2326,17 @@
           }
         },
         "status": {
-          "clock": 89.0,
-          "displayClock": "1:29",
-          "period": 1,
+          "clock": 0.0,
+          "displayClock": "0:00",
+          "period": 2,
           "type": {
-            "id": "2",
-            "name": "STATUS_IN_PROGRESS",
+            "id": "23",
+            "name": "STATUS_HALFTIME",
             "state": "in",
             "completed": false,
-            "description": "In Progress",
-            "detail": "1:29 - 1st Quarter",
-            "shortDetail": "1:29 - 1st"
+            "description": "Halftime",
+            "detail": "Halftime",
+            "shortDetail": "Halftime"
           }
         }
       },
@@ -3662,6 +3684,124 @@
                 "region": "us"
               }
             ],
+            "highlights": [
+              {
+                "id": 50773130,
+                "cerebroId": "6b1f0f8e57b9b7623500ad40",
+                "source": "espn",
+                "headline": "Atlanta Falcons vs. Cleveland Browns: Game Highlights",
+                "description": "Atlanta Falcons vs. Cleveland Browns: Game Highlights",
+                "lastModified": "2026-12-13T21:37:01Z",
+                "originalPublishDate": "2026-12-13T21:35:11Z",
+                "duration": 58,
+                "timeRestrictions": {
+                  "embargoDate": "2026-12-13T21:35:09Z",
+                  "expirationDate": "2026-12-15T21:35:09Z"
+                },
+                "deviceRestrictions": {
+                  "devices": [
+                    "settop",
+                    "tablet",
+                    "handset",
+                    "ipad",
+                    "desktop"
+                  ],
+                  "type": "whitelist"
+                },
+                "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848.jpg",
+                "links": {
+                  "api": {
+                    "artwork": {
+                      "href": "https://artwork.api.espn.com/artwork/collections/media/2f15af3c-e476-47ad-8492-62645103558c"
+                    },
+                    "self": {
+                      "href": "https://content.core.api.espn.com/v1/video/clips/50773130"
+                    }
+                  },
+                  "mobile": {
+                    "href": "https://watch.auth.api.espn.com/video/auth/brightcove/2f15af3c-e476-47ad-8492-62645103558c/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773130/game-highlights",
+                    "alert": {
+                      "href": "https://m.espn.com/general/video/videoAlert?vid=50773130"
+                    },
+                    "progressiveDownload": {
+                      "href": "https://watch.auth.api.espn.com/video/auth/brightcove/2f15af3c-e476-47ad-8492-62645103558c/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773130/game-highlights"
+                    },
+                    "source": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848.mp4"
+                    },
+                    "streaming": {
+                      "href": "https://watch.auth.api.espn.com/video/auth/brightcove/2f15af3c-e476-47ad-8492-62645103558c/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773130/game-highlights"
+                    }
+                  },
+                  "source": {
+                    "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848.mp4",
+                    "HD": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848.mp4"
+                    },
+                    "HLS": {
+                      "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848/playlist.m3u8",
+                      "9x16": {
+                        "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848/playlist.m3u8"
+                      },
+                      "HD": {
+                        "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848/playlist.m3u8"
+                      },
+                      "cmaf": {
+                        "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848/playlist.m3u8",
+                        "9x16": {
+                          "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848/playlist.m3u8"
+                        },
+                        "cmb": {
+                          "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848/playlist.m3u8"
+                        }
+                      },
+                      "cmb": {
+                        "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848/playlist.m3u8"
+                      },
+                      "shield": {
+                        "href": "https://watch.auth.api.espn.com/video/auth/media/2f15af3c-e476-47ad-8492-62645103558c/asset"
+                      }
+                    },
+                    "flash": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848.mp4"
+                    },
+                    "full": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848.mp4"
+                    },
+                    "mezzanine": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848.mp4"
+                    }
+                  },
+                  "sportscenter": {
+                    "href": "sportscenter://x-callback-url/showVideo?videoID=50773130&videoDSI=e039d6beef6db"
+                  },
+                  "web": {
+                    "href": "https://www.espn.com/video/clip/_/id/50773130/game-highlights",
+                    "self": {
+                      "href": "https://www.espn.com/video/clip/_/id/50773130/game-highlights",
+                      "dsi": {
+                        "href": "https://www.espn.com/video/clip?id=e039d6beef6db"
+                      }
+                    },
+                    "short": {
+                      "href": "https://www.espn.com/video/clip/_/id/50773130/game-highlights"
+                    }
+                  }
+                },
+                "ad": {
+                  "bundle": "nfl_one_plays",
+                  "sport": "nfl"
+                },
+                "tracking": {
+                  "coverageType": "Final Game Highlight",
+                  "leagueName": "NFL",
+                  "program": "espnnfl",
+                  "sportName": "football",
+                  "trackingId": "dm_20261213_NFL_atlanta_falcons_vs_cleveland_browns_game_highlights",
+                  "trackingName": "NFL_One-Play (Atlanta Falcons vs. Cleveland Browns: Game Highlights) 2026/12/13 ESHEET"
+                }
+              }
+            ],
             "headlines": [
               {
                 "type": "Recap",
@@ -3770,121 +3910,6 @@
                     }
                   }
                 ]
-              }
-            ],
-            "highlights": [
-              {
-                "id": 50773130,
-                "cerebroId": "6b1f0f8e57b9b7623500ad40",
-                "source": "espn",
-                "headline": "Atlanta Falcons vs. Cleveland Browns: Game Highlights",
-                "description": "Atlanta Falcons vs. Cleveland Browns: Game Highlights",
-                "lastModified": "2026-12-13T21:37:01Z",
-                "originalPublishDate": "2026-12-13T21:35:11Z",
-                "duration": 58,
-                "timeRestrictions": {
-                  "embargoDate": "2026-12-13T21:35:09Z",
-                  "expirationDate": "2026-12-15T21:35:09Z"
-                },
-                "deviceRestrictions": {
-                  "devices": [
-                    "settop",
-                    "tablet",
-                    "handset",
-                    "ipad",
-                    "desktop"
-                  ],
-                  "type": "whitelist"
-                },
-                "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848.jpg",
-                "links": {
-                  "api": {
-                    "artwork": {
-                      "href": "https://artwork.api.espn.com/artwork/collections/media/2f15af3c-e476-47ad-8492-62645103558c"
-                    },
-                    "self": {
-                      "href": "https://content.core.api.espn.com/v1/video/clips/50773130"
-                    }
-                  },
-                  "mobile": {
-                    "href": "https://watch.auth.api.espn.com/video/auth/brightcove/2f15af3c-e476-47ad-8492-62645103558c/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773130/game-highlights",
-                    "alert": {
-                      "href": "https://m.espn.com/general/video/videoAlert?vid=50773130"
-                    },
-                    "progressiveDownload": {
-                      "href": "https://watch.auth.api.espn.com/video/auth/brightcove/2f15af3c-e476-47ad-8492-62645103558c/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773130/game-highlights"
-                    },
-                    "source": {
-                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848.mp4"
-                    },
-                    "streaming": {
-                      "href": "https://watch.auth.api.espn.com/video/auth/brightcove/2f15af3c-e476-47ad-8492-62645103558c/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773130/game-highlights"
-                    }
-                  },
-                  "source": {
-                    "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848.mp4",
-                    "HD": {
-                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848.mp4"
-                    },
-                    "HLS": {
-                      "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848/playlist.m3u8",
-                      "9x16": {
-                        "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848/playlist.m3u8"
-                      },
-                      "HD": {
-                        "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848/playlist.m3u8"
-                      },
-                      "cmaf": {
-                        "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848/playlist.m3u8",
-                        "9x16": {
-                          "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848/playlist.m3u8"
-                        },
-                        "cmb": {
-                          "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848/playlist.m3u8"
-                        }
-                      },
-                      "cmb": {
-                        "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848/playlist.m3u8"
-                      },
-                      "shield": {
-                        "href": "https://watch.auth.api.espn.com/video/auth/media/2f15af3c-e476-47ad-8492-62645103558c/asset"
-                      }
-                    },
-                    "flash": {
-                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848.mp4"
-                    },
-                    "full": {
-                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848.mp4"
-                    },
-                    "mezzanine": {
-                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/5931e302-9c8e-497c-8a71-83eb25944848/5931e302-9c8e-497c-8a71-83eb25944848.mp4"
-                    }
-                  },
-                  "sportscenter": {
-                    "href": "sportscenter://x-callback-url/showVideo?videoID=50773130&videoDSI=e039d6beef6db"
-                  },
-                  "web": {
-                    "href": "https://www.espn.com/video/clip/_/id/50773130/game-highlights",
-                    "self": {
-                      "href": "https://www.espn.com/video/clip/_/id/50773130/game-highlights",
-                      "dsi": {
-                        "href": "https://www.espn.com/video/clip?id=e039d6beef6db"
-                      }
-                    }
-                  }
-                },
-                "ad": {
-                  "bundle": "nfl_one_plays",
-                  "sport": "nfl"
-                },
-                "tracking": {
-                  "coverageType": "Final Game Highlight",
-                  "leagueName": "NFL",
-                  "program": "espnnfl",
-                  "sportName": "football",
-                  "trackingId": "dm_20261213_NFL_atlanta_falcons_vs_cleveland_browns_game_highlights",
-                  "trackingName": "NFL_One-Play (Atlanta Falcons vs. Cleveland Browns: Game Highlights) 2026/12/13 ESHEET"
-                }
               }
             ]
           }
@@ -4488,116 +4513,6 @@
                 "region": "us"
               }
             ],
-            "headlines": [
-              {
-                "type": "Recap",
-                "description": "\u2014 Jameson Williams dropped a perfect pass, which Jared Goff lofted in the air for 50-plus yards, to raise more concerns about his unreliable hands.",
-                "shortLinkText": "Lions top Titans 31-24, pull into 2nd-place tie with Vikings before next week's matchup in Minnesota",
-                "video": [
-                  {
-                    "id": 50773053,
-                    "source": "espn",
-                    "headline": "Tennessee Titans vs. Detroit Lions: Game Highlights",
-                    "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee.jpg",
-                    "duration": 55,
-                    "tracking": {
-                      "coverageType": "Final Game Highlight",
-                      "leagueName": "NFL",
-                      "program": "espnnfl",
-                      "sportName": "football",
-                      "trackingId": "dm_20261213_NFL_tennessee_titans_vs_detroit_lions_game_highlights",
-                      "trackingName": "NFL_Highlight (Tennessee Titans vs. Detroit Lions: Game Highlights) 2026/12/13 ESHEET"
-                    },
-                    "deviceRestrictions": {
-                      "devices": [
-                        "settop",
-                        "tablet",
-                        "handset",
-                        "ipad",
-                        "desktop"
-                      ],
-                      "type": "whitelist"
-                    },
-                    "links": {
-                      "api": {
-                        "artwork": {
-                          "href": "https://artwork.api.espn.com/artwork/collections/media/05b59df0-e4cc-4b41-bdc4-6e80e80613cf"
-                        },
-                        "self": {
-                          "href": "https://content.core.api.espn.com/v1/video/clips/50773053"
-                        }
-                      },
-                      "mobile": {
-                        "href": "https://watch.auth.api.espn.com/video/auth/brightcove/05b59df0-e4cc-4b41-bdc4-6e80e80613cf/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773053/game-highlights",
-                        "alert": {
-                          "href": "https://m.espn.com/general/video/videoAlert?vid=50773053"
-                        },
-                        "progressiveDownload": {
-                          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/05b59df0-e4cc-4b41-bdc4-6e80e80613cf/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773053/game-highlights"
-                        },
-                        "source": {
-                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee.mp4"
-                        },
-                        "streaming": {
-                          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/05b59df0-e4cc-4b41-bdc4-6e80e80613cf/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773053/game-highlights"
-                        }
-                      },
-                      "source": {
-                        "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee.mp4",
-                        "HD": {
-                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee.mp4"
-                        },
-                        "HLS": {
-                          "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/playlist.m3u8",
-                          "9x16": {
-                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/playlist.m3u8"
-                          },
-                          "HD": {
-                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/playlist.m3u8"
-                          },
-                          "cmaf": {
-                            "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/playlist.m3u8",
-                            "9x16": {
-                              "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/playlist.m3u8"
-                            },
-                            "cmb": {
-                              "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/playlist.m3u8"
-                            }
-                          },
-                          "cmb": {
-                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/playlist.m3u8"
-                          },
-                          "shield": {
-                            "href": "https://watch.auth.api.espn.com/video/auth/media/05b59df0-e4cc-4b41-bdc4-6e80e80613cf/asset"
-                          }
-                        },
-                        "flash": {
-                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee.mp4"
-                        },
-                        "full": {
-                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee.mp4"
-                        },
-                        "mezzanine": {
-                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee.mp4"
-                        }
-                      },
-                      "sportscenter": {
-                        "href": "sportscenter://x-callback-url/showVideo?videoID=50773053&videoDSI=ed6c7b11ef811"
-                      },
-                      "web": {
-                        "href": "https://www.espn.com/video/clip/_/id/50773053/game-highlights",
-                        "self": {
-                          "href": "https://www.espn.com/video/clip/_/id/50773053/game-highlights",
-                          "dsi": {
-                            "href": "https://www.espn.com/video/clip?id=ed6c7b11ef811"
-                          }
-                        }
-                      }
-                    }
-                  }
-                ]
-              }
-            ],
             "highlights": [
               {
                 "id": 50773053,
@@ -4711,6 +4626,116 @@
                   "trackingId": "dm_20261213_NFL_tennessee_titans_vs_detroit_lions_game_highlights",
                   "trackingName": "NFL_Highlight (Tennessee Titans vs. Detroit Lions: Game Highlights) 2026/12/13 ESHEET"
                 }
+              }
+            ],
+            "headlines": [
+              {
+                "type": "Recap",
+                "description": "\u2014 Jameson Williams dropped a perfect pass, which Jared Goff lofted in the air for 50-plus yards, to raise more concerns about his unreliable hands.",
+                "shortLinkText": "Lions top Titans 31-24, pull into 2nd-place tie with Vikings before next week's matchup in Minnesota",
+                "video": [
+                  {
+                    "id": 50773053,
+                    "source": "espn",
+                    "headline": "Tennessee Titans vs. Detroit Lions: Game Highlights",
+                    "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee.jpg",
+                    "duration": 55,
+                    "tracking": {
+                      "coverageType": "Final Game Highlight",
+                      "leagueName": "NFL",
+                      "program": "espnnfl",
+                      "sportName": "football",
+                      "trackingId": "dm_20261213_NFL_tennessee_titans_vs_detroit_lions_game_highlights",
+                      "trackingName": "NFL_Highlight (Tennessee Titans vs. Detroit Lions: Game Highlights) 2026/12/13 ESHEET"
+                    },
+                    "deviceRestrictions": {
+                      "devices": [
+                        "settop",
+                        "tablet",
+                        "handset",
+                        "ipad",
+                        "desktop"
+                      ],
+                      "type": "whitelist"
+                    },
+                    "links": {
+                      "api": {
+                        "artwork": {
+                          "href": "https://artwork.api.espn.com/artwork/collections/media/05b59df0-e4cc-4b41-bdc4-6e80e80613cf"
+                        },
+                        "self": {
+                          "href": "https://content.core.api.espn.com/v1/video/clips/50773053"
+                        }
+                      },
+                      "mobile": {
+                        "href": "https://watch.auth.api.espn.com/video/auth/brightcove/05b59df0-e4cc-4b41-bdc4-6e80e80613cf/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773053/game-highlights",
+                        "alert": {
+                          "href": "https://m.espn.com/general/video/videoAlert?vid=50773053"
+                        },
+                        "progressiveDownload": {
+                          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/05b59df0-e4cc-4b41-bdc4-6e80e80613cf/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773053/game-highlights"
+                        },
+                        "source": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee.mp4"
+                        },
+                        "streaming": {
+                          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/05b59df0-e4cc-4b41-bdc4-6e80e80613cf/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773053/game-highlights"
+                        }
+                      },
+                      "source": {
+                        "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee.mp4",
+                        "HD": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee.mp4"
+                        },
+                        "HLS": {
+                          "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/playlist.m3u8",
+                          "9x16": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/playlist.m3u8"
+                          },
+                          "HD": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/playlist.m3u8"
+                          },
+                          "cmaf": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/playlist.m3u8",
+                            "9x16": {
+                              "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/playlist.m3u8"
+                            },
+                            "cmb": {
+                              "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/playlist.m3u8"
+                            }
+                          },
+                          "cmb": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/playlist.m3u8"
+                          },
+                          "shield": {
+                            "href": "https://watch.auth.api.espn.com/video/auth/media/05b59df0-e4cc-4b41-bdc4-6e80e80613cf/asset"
+                          }
+                        },
+                        "flash": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee.mp4"
+                        },
+                        "full": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee.mp4"
+                        },
+                        "mezzanine": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/2f321a3c-eb77-4c37-9489-ddb9d77a14ee/2f321a3c-eb77-4c37-9489-ddb9d77a14ee.mp4"
+                        }
+                      },
+                      "sportscenter": {
+                        "href": "sportscenter://x-callback-url/showVideo?videoID=50773053&videoDSI=ed6c7b11ef811"
+                      },
+                      "web": {
+                        "href": "https://www.espn.com/video/clip/_/id/50773053/game-highlights",
+                        "self": {
+                          "href": "https://www.espn.com/video/clip/_/id/50773053/game-highlights",
+                          "dsi": {
+                            "href": "https://www.espn.com/video/clip?id=ed6c7b11ef811"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -5412,6 +5437,9 @@
                       "dsi": {
                         "href": "https://www.espn.com/video/clip?id=eb2e021ae3af8"
                       }
+                    },
+                    "short": {
+                      "href": "https://www.espn.com/video/clip/_/id/50773390/game-highlight"
                     }
                   }
                 },
@@ -5432,8 +5460,8 @@
             "headlines": [
               {
                 "type": "Recap",
-                "description": "\u2014 Caleb Williams threw two touchdown passes, including what became a deflected 58-yard heave to Luther Burden III while evading what looked like a certain...",
-                "shortLinkText": "Williams' highlight-reel TD pass helps Bears hold off Dolphins, 29-23 and extend win streak to 8",
+                "description": "\u2014 For the Chicago Bears, it might have been the play of the year.",
+                "shortLinkText": "Williams' highlight-reel TD pass helps Bears hold off Dolphins 29-23 and extend win streak to 8",
                 "video": [
                   {
                     "id": 50773390,
@@ -6969,12 +6997,232 @@
                 "region": "us"
               }
             ],
-            "highlights": [],
+            "highlights": [
+              {
+                "id": 50773686,
+                "cerebroId": "6b1f184470a57a04f3ef45d2",
+                "source": "espn",
+                "headline": "Indianapolis Colts vs. Philadelphia Eagles - Game Highlights",
+                "description": "Indianapolis Colts vs. Philadelphia Eagles - Game Highlights ",
+                "lastModified": "2026-12-13T22:14:29Z",
+                "originalPublishDate": "2026-12-13T22:12:20Z",
+                "duration": 68,
+                "timeRestrictions": {
+                  "embargoDate": "2026-12-13T22:12:19Z",
+                  "expirationDate": "2026-12-15T22:12:00Z"
+                },
+                "deviceRestrictions": {
+                  "devices": [
+                    "settop",
+                    "tablet",
+                    "handset",
+                    "ipad",
+                    "desktop"
+                  ],
+                  "type": "whitelist"
+                },
+                "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c.jpg",
+                "links": {
+                  "api": {
+                    "artwork": {
+                      "href": "https://artwork.api.espn.com/artwork/collections/media/03aedf91-8012-4015-abf4-ad3409a3ef31"
+                    },
+                    "self": {
+                      "href": "https://content.core.api.espn.com/v1/video/clips/50773686"
+                    }
+                  },
+                  "mobile": {
+                    "href": "https://watch.auth.api.espn.com/video/auth/brightcove/03aedf91-8012-4015-abf4-ad3409a3ef31/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773686/indianapolis-colts-vs-philadelphia-eagles-game-highlights",
+                    "alert": {
+                      "href": "https://m.espn.com/general/video/videoAlert?vid=50773686"
+                    },
+                    "progressiveDownload": {
+                      "href": "https://watch.auth.api.espn.com/video/auth/brightcove/03aedf91-8012-4015-abf4-ad3409a3ef31/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773686/indianapolis-colts-vs-philadelphia-eagles-game-highlights"
+                    },
+                    "source": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c.mp4"
+                    },
+                    "streaming": {
+                      "href": "https://watch.auth.api.espn.com/video/auth/brightcove/03aedf91-8012-4015-abf4-ad3409a3ef31/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773686/indianapolis-colts-vs-philadelphia-eagles-game-highlights"
+                    }
+                  },
+                  "source": {
+                    "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c.mp4",
+                    "HD": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c.mp4"
+                    },
+                    "HLS": {
+                      "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/playlist.m3u8",
+                      "9x16": {
+                        "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/playlist.m3u8"
+                      },
+                      "HD": {
+                        "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/playlist.m3u8"
+                      },
+                      "cmaf": {
+                        "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/playlist.m3u8",
+                        "9x16": {
+                          "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/playlist.m3u8"
+                        },
+                        "cmb": {
+                          "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/playlist.m3u8"
+                        }
+                      },
+                      "cmb": {
+                        "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/playlist.m3u8"
+                      },
+                      "shield": {
+                        "href": "https://watch.auth.api.espn.com/video/auth/media/03aedf91-8012-4015-abf4-ad3409a3ef31/asset"
+                      }
+                    },
+                    "flash": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c.mp4"
+                    },
+                    "full": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c.mp4"
+                    },
+                    "mezzanine": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c.mp4"
+                    }
+                  },
+                  "sportscenter": {
+                    "href": "sportscenter://x-callback-url/showVideo?videoID=50773686&videoDSI=040f7dfe5c564"
+                  },
+                  "web": {
+                    "href": "https://www.espn.com/video/clip/_/id/50773686/indianapolis-colts-vs-philadelphia-eagles-game-highlights",
+                    "self": {
+                      "href": "https://www.espn.com/video/clip/_/id/50773686/indianapolis-colts-vs-philadelphia-eagles-game-highlights",
+                      "dsi": {
+                        "href": "https://www.espn.com/video/clip?id=040f7dfe5c564"
+                      }
+                    },
+                    "short": {
+                      "href": "https://www.espn.com/video/clip/_/id/50773686/indianapolis-colts-vs-philadelphia-eagles-game-highlights"
+                    }
+                  }
+                },
+                "ad": {
+                  "bundle": "nfl_one_plays",
+                  "sport": "nfl"
+                },
+                "tracking": {
+                  "coverageType": "Final Game Highlight",
+                  "leagueName": "NFL",
+                  "program": "espnnfl",
+                  "sportName": "football",
+                  "trackingId": "dm_20261213_NFL_indianapolis_colts_vs_philadelphia_eagles_game_highlights_",
+                  "trackingName": "NFL_One-Play (Indianapolis Colts vs. Philadelphia Eagles - Game Highlights) 2026/12/13 ESHEET"
+                }
+              }
+            ],
             "headlines": [
               {
                 "type": "Recap",
-                "description": "\u2014 Anthony Richardson threw for 210 yards and three touchdowns and Jonathan Taylor rushed for 107 yards to lead the Indianapolis Colts to a 27-0 win over the Philadelphia Eagles on Sunday.",
-                "shortLinkText": "Anthony Richardson throws 3 TD passes and Colts hand Eagles their first shutout in 9 years, 27-0"
+                "description": "\u2014 Anthony Richardson sat on the bench and could not hold back tears as clock approached zero in his first win as a starter since 2024. Richardson stood up and draped a towel over his head...",
+                "shortLinkText": "Anthony Richardson throws 3 TD passes and Colts hand Eagles their first shutout in 9 years, 27-0",
+                "video": [
+                  {
+                    "id": 50773686,
+                    "source": "espn",
+                    "headline": "Indianapolis Colts vs. Philadelphia Eagles - Game Highlights",
+                    "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c.jpg",
+                    "duration": 68,
+                    "tracking": {
+                      "coverageType": "Final Game Highlight",
+                      "leagueName": "NFL",
+                      "program": "espnnfl",
+                      "sportName": "football",
+                      "trackingId": "dm_20261213_NFL_indianapolis_colts_vs_philadelphia_eagles_game_highlights_",
+                      "trackingName": "NFL_One-Play (Indianapolis Colts vs. Philadelphia Eagles - Game Highlights) 2026/12/13 ESHEET"
+                    },
+                    "deviceRestrictions": {
+                      "devices": [
+                        "settop",
+                        "tablet",
+                        "handset",
+                        "ipad",
+                        "desktop"
+                      ],
+                      "type": "whitelist"
+                    },
+                    "links": {
+                      "api": {
+                        "artwork": {
+                          "href": "https://artwork.api.espn.com/artwork/collections/media/03aedf91-8012-4015-abf4-ad3409a3ef31"
+                        },
+                        "self": {
+                          "href": "https://content.core.api.espn.com/v1/video/clips/50773686"
+                        }
+                      },
+                      "mobile": {
+                        "href": "https://watch.auth.api.espn.com/video/auth/brightcove/03aedf91-8012-4015-abf4-ad3409a3ef31/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773686/indianapolis-colts-vs-philadelphia-eagles-game-highlights",
+                        "alert": {
+                          "href": "https://m.espn.com/general/video/videoAlert?vid=50773686"
+                        },
+                        "progressiveDownload": {
+                          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/03aedf91-8012-4015-abf4-ad3409a3ef31/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773686/indianapolis-colts-vs-philadelphia-eagles-game-highlights"
+                        },
+                        "source": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c.mp4"
+                        },
+                        "streaming": {
+                          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/03aedf91-8012-4015-abf4-ad3409a3ef31/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773686/indianapolis-colts-vs-philadelphia-eagles-game-highlights"
+                        }
+                      },
+                      "source": {
+                        "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c.mp4",
+                        "HD": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c.mp4"
+                        },
+                        "HLS": {
+                          "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/playlist.m3u8",
+                          "9x16": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/playlist.m3u8"
+                          },
+                          "HD": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/playlist.m3u8"
+                          },
+                          "cmaf": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/playlist.m3u8",
+                            "9x16": {
+                              "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/playlist.m3u8"
+                            },
+                            "cmb": {
+                              "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/playlist.m3u8"
+                            }
+                          },
+                          "cmb": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/playlist.m3u8"
+                          },
+                          "shield": {
+                            "href": "https://watch.auth.api.espn.com/video/auth/media/03aedf91-8012-4015-abf4-ad3409a3ef31/asset"
+                          }
+                        },
+                        "flash": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c.mp4"
+                        },
+                        "full": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c.mp4"
+                        },
+                        "mezzanine": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c/fa4f9ce8-15fd-48a1-832a-ba0c9e24c04c.mp4"
+                        }
+                      },
+                      "sportscenter": {
+                        "href": "sportscenter://x-callback-url/showVideo?videoID=50773686&videoDSI=040f7dfe5c564"
+                      },
+                      "web": {
+                        "href": "https://www.espn.com/video/clip/_/id/50773686/indianapolis-colts-vs-philadelphia-eagles-game-highlights",
+                        "self": {
+                          "href": "https://www.espn.com/video/clip/_/id/50773686/indianapolis-colts-vs-philadelphia-eagles-game-highlights",
+                          "dsi": {
+                            "href": "https://www.espn.com/video/clip?id=040f7dfe5c564"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -7589,12 +7837,232 @@
                 "region": "us"
               }
             ],
-            "highlights": [],
+            "highlights": [
+              {
+                "id": 50773590,
+                "cerebroId": "6b1f16f0b6dd03530d15085e",
+                "source": "espn",
+                "headline": "Houston Texans vs. Washington Commanders: Game Highlight",
+                "description": "Houston Texans vs. Washington Commanders: Game Highlight",
+                "lastModified": "2026-12-13T22:09:39Z",
+                "originalPublishDate": "2026-12-13T22:06:40Z",
+                "duration": 60,
+                "timeRestrictions": {
+                  "embargoDate": "2026-12-13T22:06:38Z",
+                  "expirationDate": "2026-12-15T22:06:38Z"
+                },
+                "deviceRestrictions": {
+                  "devices": [
+                    "settop",
+                    "tablet",
+                    "handset",
+                    "ipad",
+                    "desktop"
+                  ],
+                  "type": "whitelist"
+                },
+                "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9.jpg",
+                "links": {
+                  "api": {
+                    "artwork": {
+                      "href": "https://artwork.api.espn.com/artwork/collections/media/c6595078-ae06-4a67-b49a-cb0b3e372404"
+                    },
+                    "self": {
+                      "href": "https://content.core.api.espn.com/v1/video/clips/50773590"
+                    }
+                  },
+                  "mobile": {
+                    "href": "https://watch.auth.api.espn.com/video/auth/brightcove/c6595078-ae06-4a67-b49a-cb0b3e372404/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773590/game-highlight",
+                    "alert": {
+                      "href": "https://m.espn.com/general/video/videoAlert?vid=50773590"
+                    },
+                    "progressiveDownload": {
+                      "href": "https://watch.auth.api.espn.com/video/auth/brightcove/c6595078-ae06-4a67-b49a-cb0b3e372404/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773590/game-highlight"
+                    },
+                    "source": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9.mp4"
+                    },
+                    "streaming": {
+                      "href": "https://watch.auth.api.espn.com/video/auth/brightcove/c6595078-ae06-4a67-b49a-cb0b3e372404/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773590/game-highlight"
+                    }
+                  },
+                  "source": {
+                    "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9.mp4",
+                    "HD": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9.mp4"
+                    },
+                    "HLS": {
+                      "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9/playlist.m3u8",
+                      "9x16": {
+                        "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9/playlist.m3u8"
+                      },
+                      "HD": {
+                        "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9/playlist.m3u8"
+                      },
+                      "cmaf": {
+                        "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9/playlist.m3u8",
+                        "9x16": {
+                          "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9/playlist.m3u8"
+                        },
+                        "cmb": {
+                          "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9/playlist.m3u8"
+                        }
+                      },
+                      "cmb": {
+                        "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9/playlist.m3u8"
+                      },
+                      "shield": {
+                        "href": "https://watch.auth.api.espn.com/video/auth/media/c6595078-ae06-4a67-b49a-cb0b3e372404/asset"
+                      }
+                    },
+                    "flash": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9.mp4"
+                    },
+                    "full": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9.mp4"
+                    },
+                    "mezzanine": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9.mp4"
+                    }
+                  },
+                  "sportscenter": {
+                    "href": "sportscenter://x-callback-url/showVideo?videoID=50773590&videoDSI=6e31cbcf97a7b"
+                  },
+                  "web": {
+                    "href": "https://www.espn.com/video/clip/_/id/50773590/game-highlight",
+                    "self": {
+                      "href": "https://www.espn.com/video/clip/_/id/50773590/game-highlight",
+                      "dsi": {
+                        "href": "https://www.espn.com/video/clip?id=6e31cbcf97a7b"
+                      }
+                    },
+                    "short": {
+                      "href": "https://www.espn.com/video/clip/_/id/50773590/game-highlight"
+                    }
+                  }
+                },
+                "ad": {
+                  "bundle": "nfl_one_plays",
+                  "sport": "nfl"
+                },
+                "tracking": {
+                  "coverageType": "Final Game Highlight",
+                  "leagueName": "NFL",
+                  "program": "espnnfl",
+                  "sportName": "football",
+                  "trackingId": "dm_20261213_NFL_houston_texans_vs_washington_commanders_game_highlight",
+                  "trackingName": "COM_NFL Highlight (Houston Texans vs. Washington Commanders: Game Highlight) 2026/12/13 ESHEET"
+                }
+              }
+            ],
             "headlines": [
               {
                 "type": "Recap",
                 "description": "\u2014 Jayden Daniels broke off a 29-yard rush in overtime to set up a game-ending 35-yard field goal by Drew Stevens, and the Washington Commanders beat the Houston Texans 22-19 on Sunday.",
-                "shortLinkText": "Jayden Daniels leads Commanders' winning drive in OT for 22-19 victory over Texans"
+                "shortLinkText": "Jayden Daniels leads Commanders' winning drive in OT for 22-19 victory over Texans",
+                "video": [
+                  {
+                    "id": 50773590,
+                    "source": "espn",
+                    "headline": "Houston Texans vs. Washington Commanders: Game Highlight",
+                    "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9.jpg",
+                    "duration": 60,
+                    "tracking": {
+                      "coverageType": "Final Game Highlight",
+                      "leagueName": "NFL",
+                      "program": "espnnfl",
+                      "sportName": "football",
+                      "trackingId": "dm_20261213_NFL_houston_texans_vs_washington_commanders_game_highlight",
+                      "trackingName": "COM_NFL Highlight (Houston Texans vs. Washington Commanders: Game Highlight) 2026/12/13 ESHEET"
+                    },
+                    "deviceRestrictions": {
+                      "devices": [
+                        "settop",
+                        "tablet",
+                        "handset",
+                        "ipad",
+                        "desktop"
+                      ],
+                      "type": "whitelist"
+                    },
+                    "links": {
+                      "api": {
+                        "artwork": {
+                          "href": "https://artwork.api.espn.com/artwork/collections/media/c6595078-ae06-4a67-b49a-cb0b3e372404"
+                        },
+                        "self": {
+                          "href": "https://content.core.api.espn.com/v1/video/clips/50773590"
+                        }
+                      },
+                      "mobile": {
+                        "href": "https://watch.auth.api.espn.com/video/auth/brightcove/c6595078-ae06-4a67-b49a-cb0b3e372404/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773590/game-highlight",
+                        "alert": {
+                          "href": "https://m.espn.com/general/video/videoAlert?vid=50773590"
+                        },
+                        "progressiveDownload": {
+                          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/c6595078-ae06-4a67-b49a-cb0b3e372404/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773590/game-highlight"
+                        },
+                        "source": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9.mp4"
+                        },
+                        "streaming": {
+                          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/c6595078-ae06-4a67-b49a-cb0b3e372404/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50773590/game-highlight"
+                        }
+                      },
+                      "source": {
+                        "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9.mp4",
+                        "HD": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9.mp4"
+                        },
+                        "HLS": {
+                          "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9/playlist.m3u8",
+                          "9x16": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9/playlist.m3u8"
+                          },
+                          "HD": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9/playlist.m3u8"
+                          },
+                          "cmaf": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9/playlist.m3u8",
+                            "9x16": {
+                              "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9/playlist.m3u8"
+                            },
+                            "cmb": {
+                              "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9/playlist.m3u8"
+                            }
+                          },
+                          "cmb": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9/playlist.m3u8"
+                          },
+                          "shield": {
+                            "href": "https://watch.auth.api.espn.com/video/auth/media/c6595078-ae06-4a67-b49a-cb0b3e372404/asset"
+                          }
+                        },
+                        "flash": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9.mp4"
+                        },
+                        "full": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9.mp4"
+                        },
+                        "mezzanine": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1213/e72453c7-d921-485b-95a7-e64d129146a9/e72453c7-d921-485b-95a7-e64d129146a9.mp4"
+                        }
+                      },
+                      "sportscenter": {
+                        "href": "sportscenter://x-callback-url/showVideo?videoID=50773590&videoDSI=6e31cbcf97a7b"
+                      },
+                      "web": {
+                        "href": "https://www.espn.com/video/clip/_/id/50773590/game-highlight",
+                        "self": {
+                          "href": "https://www.espn.com/video/clip/_/id/50773590/game-highlight",
+                          "dsi": {
+                            "href": "https://www.espn.com/video/clip?id=6e31cbcf97a7b"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -8505,66 +8973,6 @@
             "detail": "Final",
             "shortDetail": "Final"
           }
-        },
-        "tuneInPrompt": {
-          "id": "8da099a80dfb0",
-          "isAutomated": false,
-          "title": "Big Day",
-          "description": "Tune-in Prompt 401873115",
-          "caption": "Chuba Hubbard has 3 total TDs.",
-          "dateModified": "2026-12-13T21:00:27Z",
-          "rating": "Unrated",
-          "shortText": "Chuba Hubbard has 3 total TDs.",
-          "longText": "Chuba Hubbard has 3 total TDs.",
-          "images": [
-            {
-              "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4241416.png",
-              "alt": "Chuba Hubbard"
-            }
-          ],
-          "imageType": "playerHeadshot",
-          "backgroundImages": [
-            {
-              "href": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
-              "width": 500,
-              "height": 500,
-              "rel": [
-                "full",
-                "default"
-              ]
-            },
-            {
-              "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/car.png",
-              "width": 500,
-              "height": 500,
-              "rel": [
-                "full",
-                "dark"
-              ]
-            },
-            {
-              "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/car.png",
-              "width": 500,
-              "height": 500,
-              "rel": [
-                "full",
-                "scoreboard"
-              ]
-            },
-            {
-              "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/car.png",
-              "width": 500,
-              "height": 500,
-              "rel": [
-                "full",
-                "scoreboard",
-                "dark"
-              ]
-            }
-          ],
-          "color": "0085ca",
-          "alternateColor": "000000",
-          "categoryGuid": "7c6b0551-49b5-aa13-9e26-7db2f9dad46f"
         }
       },
       {
@@ -9391,66 +9799,6 @@
             "detail": "Final",
             "shortDetail": "Final"
           }
-        },
-        "tuneInPrompt": {
-          "id": "5c79b097d32ae",
-          "isAutomated": false,
-          "title": "Chasing Five",
-          "description": "Tune-in Prompt 401873116",
-          "caption": "Baker Mayfield has 4 TD passes.",
-          "dateModified": "2026-12-13T21:23:44Z",
-          "rating": "Unrated",
-          "shortText": "Baker Mayfield has 4 TD passes.",
-          "longText": "Baker Mayfield has 4 TD passes.",
-          "images": [
-            {
-              "href": "https://a.espncdn.com/i/headshots/nfl/players/full/3052587.png",
-              "alt": "Baker Mayfield"
-            }
-          ],
-          "imageType": "playerHeadshot",
-          "backgroundImages": [
-            {
-              "href": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png",
-              "width": 500,
-              "height": 500,
-              "rel": [
-                "full",
-                "default"
-              ]
-            },
-            {
-              "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/tb.png",
-              "width": 500,
-              "height": 500,
-              "rel": [
-                "full",
-                "dark"
-              ]
-            },
-            {
-              "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/tb.png",
-              "width": 500,
-              "height": 500,
-              "rel": [
-                "full",
-                "scoreboard"
-              ]
-            },
-            {
-              "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/tb.png",
-              "width": 500,
-              "height": 500,
-              "rel": [
-                "full",
-                "scoreboard",
-                "dark"
-              ]
-            }
-          ],
-          "color": "bd1c36",
-          "alternateColor": "3e3a35",
-          "categoryGuid": "5bb4376a-d089-e3e4-e49a-44f1d709a012"
         }
       },
       {
@@ -9854,24 +10202,6 @@
                   "current": 99
                 },
                 "statistics": [],
-                "records": [
-                  {
-                    "name": "overall",
-                    "abbreviation": "Any",
-                    "type": "total",
-                    "summary": "10-2"
-                  },
-                  {
-                    "name": "Home",
-                    "type": "home",
-                    "summary": "5-1"
-                  },
-                  {
-                    "name": "Road",
-                    "type": "road",
-                    "summary": "5-1"
-                  }
-                ],
                 "leaders": [
                   {
                     "name": "passingLeader",
@@ -9992,6 +10322,24 @@
                         }
                       }
                     ]
+                  }
+                ],
+                "records": [
+                  {
+                    "name": "overall",
+                    "abbreviation": "Any",
+                    "type": "total",
+                    "summary": "10-2"
+                  },
+                  {
+                    "name": "Home",
+                    "type": "home",
+                    "summary": "5-1"
+                  },
+                  {
+                    "name": "Road",
+                    "type": "road",
+                    "summary": "5-1"
                   }
                 ]
               }
@@ -10153,7 +10501,7 @@
             "tickets": [
               {
                 "summary": "Tickets as low as $91",
-                "numberAvailable": 1514,
+                "numberAvailable": 1086,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/green-bay-packers-tickets-green-bay-lambeau-field-3-5-2026/production/6489941?wsUser=717"
@@ -10271,7 +10619,7 @@
                   },
                   "away": {
                     "close": {
-                      "odds": "-150",
+                      "odds": "-151",
                       "link": {
                         "language": "en-US",
                         "rel": [
@@ -11891,7 +12239,7 @@
             "tickets": [
               {
                 "summary": "Tickets as low as $183",
-                "numberAvailable": 1586,
+                "numberAvailable": 1557,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/jacksonville-jaguars-tickets-jacksonville-everbank-stadium-3-5-2026/production/6490156?wsUser=717"
@@ -11978,7 +12326,7 @@
                   "shortDisplayName": "ML",
                   "home": {
                     "close": {
-                      "odds": "-284",
+                      "odds": "-285",
                       "link": {
                         "language": "en-US",
                         "rel": [
@@ -13213,14 +13561,14 @@
                 "region": "us"
               }
             ],
-            "highlights": [],
             "headlines": [
               {
                 "type": "Recap",
                 "description": "\u2014 When the Kansas City Chiefs absolutely needed a fourth-down completion deep in Rams territory in the fourth quarter of a defensive battle, Patrick Mahomes got the ball to Travis Kelce.",
                 "shortLinkText": "Kenneth Walker's 4th-quarter TD run and a strong defense send Chiefs to 17-10 win over Rams"
               }
-            ]
+            ],
+            "highlights": []
           }
         ],
         "links": [
@@ -20388,14 +20736,14 @@
                 "region": "us"
               }
             ],
+            "highlights": [],
             "headlines": [
               {
                 "type": "Recap",
                 "description": "\u2014 The Pittsburgh Steelers weren't seeking revenge against Houston on Sunday night, but validation.",
                 "shortLinkText": "Rudolph leads Steelers to another win as Boswell hits last-second FG to beat Texans 13-10"
               }
-            ],
-            "highlights": []
+            ]
           }
         ],
         "links": [
