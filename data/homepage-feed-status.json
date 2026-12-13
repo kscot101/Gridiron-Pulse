@@ -1,42 +1,30 @@
 {
-  "checkedAt": "2026-12-13T09:09:24.120299+00:00",
-  "workflowRun": "49090987757",
+  "checkedAt": "2026-12-13T21:58:58.057322+00:00",
+  "workflowRun": "49169403785",
   "ok": true,
   "refreshed": true,
   "refreshPasses": [
     {
-      "generatedAt": "2026-12-13T09:09:24.707Z",
-      "teamsWithHistory": 28,
-      "teamsMeetingSampleTarget": 19,
-      "fallbackSignalCount": 1,
-      "warnings": []
+      "generatedAt": "2026-12-13T21:58:58.972Z",
+      "teamsWithHistory": 4,
+      "teamsMeetingSampleTarget": 3,
+      "fallbackSignalCount": 0,
+      "warnings": [
+        "Current rosters were refreshed. Multi-game form and position history will warm up on scheduled refreshes."
+      ]
     },
     {
-      "generatedAt": "2026-12-13T09:10:35.283Z",
-      "teamsWithHistory": 28,
-      "teamsMeetingSampleTarget": 19,
-      "fallbackSignalCount": 1,
-      "warnings": []
-    },
-    {
-      "generatedAt": "2026-12-13T09:11:45.420Z",
-      "teamsWithHistory": 28,
-      "teamsMeetingSampleTarget": 19,
-      "fallbackSignalCount": 1,
-      "warnings": []
-    },
-    {
-      "generatedAt": "2026-12-13T09:12:55.574Z",
-      "teamsWithHistory": 28,
-      "teamsMeetingSampleTarget": 19,
-      "fallbackSignalCount": 1,
+      "generatedAt": "2026-12-13T22:00:10.876Z",
+      "teamsWithHistory": 4,
+      "teamsMeetingSampleTarget": 3,
+      "fallbackSignalCount": 0,
       "warnings": []
     }
   ],
   "expectedSeason": 2026,
   "expectedSeasonType": 2,
   "expectedWeek": 14,
-  "previousGeneratedAt": "2026-12-13T07:34:32.981Z",
+  "previousGeneratedAt": "2026-12-13T09:12:55.574Z",
   "previousSeason": {
     "year": 2026,
     "type": 2,
@@ -92,8 +80,8 @@
     ],
     "note": "Small samples remain small samples. A missing player history is not evidence of zero production. Sample counts can include prior-season games under the existing agent policy."
   },
-  "generatedAt": "2026-12-13T09:12:55.574Z",
-  "validatedAt": "2026-12-13T09:13:00.702459+00:00",
+  "generatedAt": "2026-12-13T22:00:10.876Z",
+  "validatedAt": "2026-12-13T22:00:17.809972+00:00",
   "sourceGeneratedAt": null,
   "sourceTimestampStatus": "missing",
   "season": {
@@ -105,48 +93,24 @@
     "label": "2026 Regular Season \u00b7 Week 14"
   },
   "gameCount": 15,
-  "resultCount": 4,
+  "resultCount": 40,
   "analysisInputs": {
     "historyReady": false,
     "targetRecentGamesPerTeam": 3,
-    "pregameTeams": 28,
-    "teamsWithHistory": 28,
-    "teamsMeetingSampleTarget": 19,
+    "pregameTeams": 4,
+    "teamsWithHistory": 4,
+    "teamsMeetingSampleTarget": 3,
     "teamSamples": {
-      "KC": 3,
-      "CIN": 3,
-      "ATL": 2,
-      "CLE": 2,
-      "TEN": 3,
-      "DET": 3,
-      "CHI": 3,
-      "MIA": 3,
-      "DEN": 3,
-      "NYJ": 2,
-      "IND": 2,
-      "PHI": 3,
-      "HOU": 3,
-      "WSH": 3,
-      "NO": 3,
-      "CAR": 3,
-      "TB": 3,
-      "BAL": 2,
-      "LAC": 3,
-      "LV": 2,
-      "LAR": 2,
-      "SF": 3,
-      "NYG": 3,
-      "SEA": 2,
       "BUF": 3,
       "GB": 2,
       "PIT": 3,
       "JAX": 3
     },
-    "playerPicks": 56,
-    "picksWithGameHistory": 56,
+    "playerPicks": 8,
+    "picksWithGameHistory": 8,
     "playersWithoutGameHistory": [],
-    "signalCount": 224,
-    "fallbackSignalCount": 1,
+    "signalCount": 32,
+    "fallbackSignalCount": 0,
     "sampleSeasons": [
       "2026"
     ],
@@ -207,63 +171,6 @@
         {
           "label": "Position history",
           "detail": "Opposing QBs averaged 245.3 passing yards, 1 passing TD and 0.3 INT across 3 recent games vs CIN."
-        }
-      ]
-    },
-    {
-      "name": "Travis Kelce",
-      "team": "KC",
-      "position": "TE",
-      "score": 75,
-      "baselineAvailable": true,
-      "recentGames": [
-        {
-          "gameId": "401873096",
-          "date": "2026-12-04T01:15Z",
-          "opponent": "LAR",
-          "headline": "3 REC \u00b7 14 YDS \u00b7 0 TD",
-          "productionScore": 16,
-          "seasonYear": 2026,
-          "seasonType": 2,
-          "seasonWeek": 13
-        },
-        {
-          "gameId": "401873082",
-          "date": "2026-11-27T01:20Z",
-          "opponent": "BUF",
-          "headline": "4 REC \u00b7 71 YDS \u00b7 0 TD",
-          "productionScore": 47.5,
-          "seasonYear": 2026,
-          "seasonType": 2,
-          "seasonWeek": 12
-        },
-        {
-          "gameId": "401873067",
-          "date": "2026-11-22T18:00Z",
-          "opponent": "ARI",
-          "headline": "6 REC \u00b7 74 YDS \u00b7 2 TD",
-          "productionScore": 83,
-          "seasonYear": 2026,
-          "seasonType": 2,
-          "seasonWeek": 11
-        }
-      ],
-      "signals": [
-        {
-          "label": "Opponent defense",
-          "detail": "CIN has allowed 233.7 net passing yards per game across 3 recent samples."
-        },
-        {
-          "label": "Current form",
-          "detail": "3-game form is cooling; latest vs LAR: 3 REC \u00b7 14 YDS \u00b7 0 TD."
-        },
-        {
-          "label": "Team scheme",
-          "detail": "KC's recent yardage mix is 74% passing and 26% rushing. The strongest recent non-QB production has come from RB."
-        },
-        {
-          "label": "Position history",
-          "detail": "CIN's recent results against comparable TE roles are still being established."
         }
       ]
     }
