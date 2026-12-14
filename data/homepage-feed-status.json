@@ -1,28 +1,23 @@
 {
-  "checkedAt": "2026-12-14T01:03:39.653493+00:00",
-  "workflowRun": "49189088889",
+  "checkedAt": "2026-12-14T10:38:54.006727+00:00",
+  "workflowRun": "49267089193",
   "ok": true,
   "refreshed": true,
   "refreshPasses": [
     {
-      "generatedAt": "2026-12-14T01:03:40.661Z",
-      "teamsWithHistory": 4,
-      "teamsMeetingSampleTarget": 3,
+      "generatedAt": "2026-12-14T10:38:54.721Z",
+      "teamsWithHistory": 2,
+      "teamsMeetingSampleTarget": 2,
       "fallbackSignalCount": 0,
-      "warnings": []
-    },
-    {
-      "generatedAt": "2026-12-14T01:04:50.878Z",
-      "teamsWithHistory": 4,
-      "teamsMeetingSampleTarget": 3,
-      "fallbackSignalCount": 0,
-      "warnings": []
+      "warnings": [
+        "Current rosters were refreshed. Multi-game form and position history will warm up on scheduled refreshes."
+      ]
     }
   ],
   "expectedSeason": 2026,
   "expectedSeasonType": 2,
   "expectedWeek": 14,
-  "previousGeneratedAt": "2026-12-13T23:09:10.391Z",
+  "previousGeneratedAt": "2026-12-14T01:04:50.878Z",
   "previousSeason": {
     "year": 2026,
     "type": 2,
@@ -31,7 +26,7 @@
     "week": 14,
     "label": "2026 Regular Season \u00b7 Week 14"
   },
-  "previousResultCount": 40,
+  "previousResultCount": 52,
   "previousAnalysisInputs": {
     "historyReady": false,
     "targetRecentGamesPerTeam": 3,
@@ -54,8 +49,8 @@
     ],
     "note": "Small samples remain small samples. A missing player history is not evidence of zero production. Sample counts can include prior-season games under the existing agent policy."
   },
-  "generatedAt": "2026-12-14T01:04:50.878Z",
-  "validatedAt": "2026-12-14T01:04:56.219217+00:00",
+  "generatedAt": "2026-12-14T10:38:54.721Z",
+  "validatedAt": "2026-12-14T10:39:01.791330+00:00",
   "sourceGeneratedAt": null,
   "sourceTimestampStatus": "missing",
   "season": {
@@ -67,23 +62,21 @@
     "label": "2026 Regular Season \u00b7 Week 14"
   },
   "gameCount": 15,
-  "resultCount": 52,
+  "resultCount": 56,
   "analysisInputs": {
-    "historyReady": false,
+    "historyReady": true,
     "targetRecentGamesPerTeam": 3,
-    "pregameTeams": 4,
-    "teamsWithHistory": 4,
-    "teamsMeetingSampleTarget": 3,
+    "pregameTeams": 2,
+    "teamsWithHistory": 2,
+    "teamsMeetingSampleTarget": 2,
     "teamSamples": {
-      "BUF": 3,
-      "GB": 2,
       "PIT": 3,
       "JAX": 3
     },
-    "playerPicks": 8,
-    "picksWithGameHistory": 8,
+    "playerPicks": 4,
+    "picksWithGameHistory": 4,
     "playersWithoutGameHistory": [],
-    "signalCount": 32,
+    "signalCount": 16,
     "fallbackSignalCount": 0,
     "sampleSeasons": [
       "2026"
@@ -149,10 +142,8 @@
       ]
     }
   ],
-  "warnings": [],
-  "historyWarmupComplete": false,
-  "analysisWarning": "History warm-up is incomplete; a fresh timestamp alone does not mean complete analysis.",
-  "partialRefresh": true,
-  "refreshWarning": "Homepage source returned HTTP 503",
-  "retainedValidatedSnapshot": true
+  "warnings": [
+    "Current rosters were refreshed. Multi-game form and position history will warm up on scheduled refreshes."
+  ],
+  "historyWarmupComplete": true
 }
