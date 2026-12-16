@@ -1,9 +1,9 @@
 {
-  "testedAt": "2026-12-16T03:41:43.276Z",
+  "testedAt": "2026-12-16T06:40:04.509Z",
   "version": "trial-verifier-20261204-consistency",
   "mode": "Independent upcoming eligibility, saved-data UI checks and live homepage diagnostics; isolated unavailable/stale fixtures tested separately",
-  "trialForecasts": 723,
-  "baselineForecasts": 589,
+  "trialForecasts": 771,
+  "baselineForecasts": 635,
   "noBackfill": true,
   "positionFilter": true,
   "followPersists": true,
@@ -13,38 +13,38 @@
   "trialMobileOverflow": false,
   "homepage": {
     "feedStatus": {
-      "available": true,
-      "analysisCurrent": true,
+      "available": false,
+      "analysisCurrent": false,
       "statusConflict": false,
-      "mode": "agent",
-      "gamesCheckedAt": "2026-12-16T03:39:56.343Z",
-      "analysisGeneratedAt": "2026-12-16T03:39:56.343Z",
+      "mode": "unavailable",
+      "gamesCheckedAt": "2026-12-16T03:39:55.403141+00:00",
+      "analysisGeneratedAt": "2026-12-16T06:39:26.371Z",
       "analysisSourceGeneratedAt": null,
-      "modelRecordAsOf": "2026-12-16T03:39:56.343Z",
-      "scoreSource": "analysis-feed",
-      "scheduleCurrent": true,
-      "liveScoresCurrent": true,
+      "modelRecordAsOf": "2026-12-16T06:39:26.371Z",
+      "scoreSource": "saved-upcoming-schedule",
+      "scheduleCurrent": false,
+      "liveScoresCurrent": false,
       "savedSchedule": false
     },
-    "gameCount": 15,
-    "forecastCount": 1312,
-    "statusText": "2026 Regular Season · Week 14 | Game snapshot generated Dec 15, 10:39 PM | Matchup analysis generated Dec 15, 10:39 PM | Input freshness unverified (source timestamp unavailable)"
+    "gameCount": 0,
+    "forecastCount": 1406,
+    "statusText": "2026 Regular Season - Week 14 | Game updates temporarily unavailable; last schedule saved Dec 15, 10:39 PM | Matchup analysis awaiting update; last updated Dec 16, 1:39 AM | Input freshness unverified (source timestamp unavailable)"
   },
   "homepageModes": [
     {
       "model": "workload-trial-1",
       "expected": [],
       "actual": [],
-      "edgeCards": 6,
-      "analysisCurrent": true,
+      "edgeCards": 0,
+      "analysisCurrent": false,
       "values": true
     },
     {
       "model": "v2.1-tracked-1",
       "expected": [],
       "actual": [],
-      "edgeCards": 6,
-      "analysisCurrent": true,
+      "edgeCards": 0,
+      "analysisCurrent": false,
       "values": true
     }
   ],
