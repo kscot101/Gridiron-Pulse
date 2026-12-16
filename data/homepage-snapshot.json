@@ -1,9 +1,9 @@
 {
   "ok": true,
   "snapshot": {
-    "id": "2026-2-14-2026-12-15T14:12:56.606Z",
+    "id": "2026-2-14-2026-12-16T03:39:56.343Z",
     "version": "1.4.0",
-    "generatedAt": "2026-12-15T14:12:56.606Z",
+    "generatedAt": "2026-12-16T03:39:56.343Z",
     "mode": "postgame",
     "season": {
       "year": 2026,
@@ -29,7 +29,7 @@
       "availabilityCount": 0,
       "availabilityConcernCount": 0,
       "availabilityImpactCount": 0,
-      "generationMs": 3585
+      "generationMs": 5296
     },
     "refresh": {
       "recommendedBrowserSeconds": 300,
@@ -2944,22 +2944,31 @@
         },
         "injuries": [
           {
-            "athleteId": "4921438",
-            "name": "Caleb Lomu",
+            "athleteId": "4047646",
+            "name": "A.J. Brown",
             "team": "NE",
             "teamId": "17",
-            "status": "Doubtful",
-            "type": "doubtful",
+            "status": "Injured Reserve",
+            "type": "Injured Reserve",
             "details": "Not Specified"
           },
           {
-            "athleteId": "4431452",
-            "name": "Drake Maye",
+            "athleteId": "4432710",
+            "name": "TreVeyon Henderson",
+            "team": "NE",
+            "teamId": "17",
+            "status": "Injured Reserve",
+            "type": "Injured Reserve",
+            "details": "Not Specified"
+          },
+          {
+            "athleteId": "3122793",
+            "name": "Harold Landry III",
             "team": "NE",
             "teamId": "17",
             "status": "Out",
             "type": "out",
-            "details": "Fracture"
+            "details": "Not Specified"
           },
           {
             "athleteId": "4240391",
@@ -2971,22 +2980,31 @@
             "details": "Not Specified"
           },
           {
-            "athleteId": "4241720",
-            "name": "Marcus Jones",
+            "athleteId": "4921438",
+            "name": "Caleb Lomu",
             "team": "NE",
             "teamId": "17",
-            "status": "Questionable",
-            "type": "questionable",
+            "status": "Doubtful",
+            "type": "doubtful",
             "details": "Not Specified"
           },
           {
-            "athleteId": "4432710",
-            "name": "TreVeyon Henderson",
-            "team": "NE",
-            "teamId": "17",
+            "athleteId": "4708049",
+            "name": "Gavin Bartholomew",
+            "team": "MIN",
+            "teamId": "16",
             "status": "Injured Reserve",
             "type": "Injured Reserve",
-            "details": "Not Specified"
+            "details": "Sprain"
+          },
+          {
+            "athleteId": "3133487",
+            "name": "Andrew Van Ginkel",
+            "team": "MIN",
+            "teamId": "16",
+            "status": "Injured Reserve",
+            "type": "Injured Reserve",
+            "details": "Surgery"
           },
           {
             "athleteId": "4430656",
@@ -3007,15 +3025,6 @@
             "details": "Not Specified"
           },
           {
-            "athleteId": "3133487",
-            "name": "Andrew Van Ginkel",
-            "team": "MIN",
-            "teamId": "16",
-            "status": "Out",
-            "type": "out",
-            "details": "Surgery"
-          },
-          {
             "athleteId": "3921690",
             "name": "Josh Oliver",
             "team": "MIN",
@@ -3023,15 +3032,6 @@
             "status": "Injured Reserve",
             "type": "Injured Reserve",
             "details": "Surgery"
-          },
-          {
-            "athleteId": "4708049",
-            "name": "Gavin Bartholomew",
-            "team": "MIN",
-            "teamId": "16",
-            "status": "Out",
-            "type": "out",
-            "details": "Sprain"
           }
         ],
         "drives": [
@@ -5801,7 +5801,7 @@
             "teamId": "12",
             "status": "Questionable",
             "type": "questionable",
-            "details": "Not Specified"
+            "details": "Strain"
           },
           {
             "athleteId": "4040432",
@@ -11205,6 +11205,24 @@
         },
         "injuries": [
           {
+            "athleteId": "4035270",
+            "name": "Devin Cochran",
+            "team": "DET",
+            "teamId": "8",
+            "status": "Out",
+            "type": "out",
+            "details": "Not Specified"
+          },
+          {
+            "athleteId": "4429795",
+            "name": "Jahmyr Gibbs",
+            "team": "DET",
+            "teamId": "8",
+            "status": "Questionable",
+            "type": "questionable",
+            "details": "Sprain"
+          },
+          {
             "athleteId": "4566092",
             "name": "Ennis Rakestraw Jr.",
             "team": "DET",
@@ -11230,24 +11248,6 @@
             "status": "Questionable",
             "type": "questionable",
             "details": "Not Specified"
-          },
-          {
-            "athleteId": "2580216",
-            "name": "DeAndre Carter",
-            "team": "DET",
-            "teamId": "8",
-            "status": "Questionable",
-            "type": "questionable",
-            "details": "Not Specified"
-          },
-          {
-            "athleteId": "4429795",
-            "name": "Jahmyr Gibbs",
-            "team": "DET",
-            "teamId": "8",
-            "status": "Questionable",
-            "type": "questionable",
-            "details": "Sprain"
           },
           {
             "athleteId": "4367828",
@@ -14161,15 +14161,6 @@
         },
         "injuries": [
           {
-            "athleteId": "4430681",
-            "name": "Jared Wayne",
-            "team": "MIA",
-            "teamId": "15",
-            "status": "Questionable",
-            "type": "questionable",
-            "details": "Not Specified"
-          },
-          {
             "athleteId": "4271632",
             "name": "Austin Jackson",
             "team": "MIA",
@@ -14206,8 +14197,44 @@
             "details": "Surgery"
           },
           {
-            "athleteId": "4259545",
-            "name": "D'Andre Swift",
+            "athleteId": "4880236",
+            "name": "Will Kacmarek",
+            "team": "MIA",
+            "teamId": "15",
+            "status": "Questionable",
+            "type": "questionable",
+            "details": "Not Specified"
+          },
+          {
+            "athleteId": "4258595",
+            "name": "Cole Kmet",
+            "team": "CHI",
+            "teamId": "3",
+            "status": "Injured Reserve",
+            "type": "Injured Reserve",
+            "details": "Not Specified"
+          },
+          {
+            "athleteId": "5150662",
+            "name": "Hayden Large",
+            "team": "CHI",
+            "teamId": "3",
+            "status": "Injured Reserve",
+            "type": "Injured Reserve",
+            "details": "Not Specified"
+          },
+          {
+            "athleteId": "4429067",
+            "name": "Clark Phillips III",
+            "team": "CHI",
+            "teamId": "3",
+            "status": "Questionable",
+            "type": "questionable",
+            "details": "Knee"
+          },
+          {
+            "athleteId": "4683553",
+            "name": "Austin Booker",
             "team": "CHI",
             "teamId": "3",
             "status": "Questionable",
@@ -14215,40 +14242,13 @@
             "details": "Not Specified"
           },
           {
-            "athleteId": "3916577",
-            "name": "Cam Lewis",
+            "athleteId": "4432595",
+            "name": "Ozzy Trapilo",
             "team": "CHI",
             "teamId": "3",
-            "status": "Doubtful",
-            "type": "doubtful",
-            "details": "Sprain"
-          },
-          {
-            "athleteId": "3948283",
-            "name": "Stephen Carlson",
-            "team": "CHI",
-            "teamId": "3",
-            "status": "Out",
-            "type": "out",
-            "details": "Surgery"
-          },
-          {
-            "athleteId": "4723086",
-            "name": "Colston Loveland",
-            "team": "CHI",
-            "teamId": "3",
-            "status": "Out",
-            "type": "out",
-            "details": "Sprain"
-          },
-          {
-            "athleteId": "4036261",
-            "name": "Devin Bush",
-            "team": "CHI",
-            "teamId": "3",
-            "status": "Out",
-            "type": "out",
-            "details": "Surgery"
+            "status": "Questionable",
+            "type": "questionable",
+            "details": "Foot"
           }
         ],
         "drives": [
@@ -16897,8 +16897,8 @@
             "name": "Blake Freeland",
             "team": "NYJ",
             "teamId": "20",
-            "status": "Questionable",
-            "type": "questionable",
+            "status": "Injured Reserve",
+            "type": "Injured Reserve",
             "details": "Not Specified"
           },
           {
@@ -19660,31 +19660,13 @@
         },
         "injuries": [
           {
-            "athleteId": "4245185",
-            "name": "Riq Woolen",
+            "athleteId": "3121023",
+            "name": "Dallas Goedert",
             "team": "PHI",
             "teamId": "21",
             "status": "Questionable",
             "type": "questionable",
             "details": "Not Specified"
-          },
-          {
-            "athleteId": "4428992",
-            "name": "Kelee Ringo",
-            "team": "PHI",
-            "teamId": "21",
-            "status": "Questionable",
-            "type": "questionable",
-            "details": "Not Specified"
-          },
-          {
-            "athleteId": "4432777",
-            "name": "Jeremiah Trotter Jr.",
-            "team": "PHI",
-            "teamId": "21",
-            "status": "Questionable",
-            "type": "questionable",
-            "details": "Concussion"
           },
           {
             "athleteId": "2971027",
@@ -19696,13 +19678,31 @@
             "details": "Not Specified"
           },
           {
-            "athleteId": "3121023",
-            "name": "Dallas Goedert",
+            "athleteId": "4685759",
+            "name": "Jalen Carter",
             "team": "PHI",
             "teamId": "21",
-            "status": "Doubtful",
-            "type": "doubtful",
-            "details": "Not Specified"
+            "status": "Questionable",
+            "type": "questionable",
+            "details": "Neck"
+          },
+          {
+            "athleteId": "4432777",
+            "name": "Jeremiah Trotter Jr.",
+            "team": "PHI",
+            "teamId": "21",
+            "status": "Questionable",
+            "type": "questionable",
+            "details": "Concussion"
+          },
+          {
+            "athleteId": "4685287",
+            "name": "Jihaad Campbell",
+            "team": "PHI",
+            "teamId": "21",
+            "status": "Questionable",
+            "type": "questionable",
+            "details": "Knee"
           },
           {
             "athleteId": "3843843",
@@ -22509,6 +22509,15 @@
             "details": "Stinger"
           },
           {
+            "athleteId": "4432699",
+            "name": "Blake Fisher",
+            "team": "HOU",
+            "teamId": "34",
+            "status": "Out",
+            "type": "out",
+            "details": "Strain"
+          },
+          {
             "athleteId": "3043109",
             "name": "Trent Brown",
             "team": "HOU",
@@ -22538,15 +22547,6 @@
           {
             "athleteId": "4429022",
             "name": "Kayshon Boutte",
-            "team": "HOU",
-            "teamId": "34",
-            "status": "Questionable",
-            "type": "questionable",
-            "details": "Not Specified"
-          },
-          {
-            "athleteId": "4432699",
-            "name": "Blake Fisher",
             "team": "HOU",
             "teamId": "34",
             "status": "Questionable",
@@ -25209,6 +25209,15 @@
         },
         "injuries": [
           {
+            "athleteId": "4243256",
+            "name": "Devin Lloyd",
+            "team": "CAR",
+            "teamId": "29",
+            "status": "Out",
+            "type": "out",
+            "details": "Strain"
+          },
+          {
             "athleteId": "2576925",
             "name": "Darren Waller",
             "team": "CAR",
@@ -25224,15 +25233,6 @@
             "teamId": "29",
             "status": "Questionable",
             "type": "questionable",
-            "details": "Not Specified"
-          },
-          {
-            "athleteId": "4243256",
-            "name": "Devin Lloyd",
-            "team": "CAR",
-            "teamId": "29",
-            "status": "Out",
-            "type": "out",
             "details": "Not Specified"
           },
           {
@@ -27929,6 +27929,15 @@
         },
         "injuries": [
           {
+            "athleteId": "3916387",
+            "name": "Lamar Jackson",
+            "team": "BAL",
+            "teamId": "33",
+            "status": "Injured Reserve",
+            "type": "Injured Reserve",
+            "details": "Surgery"
+          },
+          {
             "athleteId": "4832793",
             "name": "Olaivavega Ioane",
             "team": "BAL",
@@ -27958,15 +27967,6 @@
           {
             "athleteId": "4601278",
             "name": "Nate Wiggins",
-            "team": "BAL",
-            "teamId": "33",
-            "status": "Questionable",
-            "type": "questionable",
-            "details": "Concussion"
-          },
-          {
-            "athleteId": "4694334",
-            "name": "Keyon Martin",
             "team": "BAL",
             "teamId": "33",
             "status": "Questionable",
@@ -30649,21 +30649,21 @@
             "details": "Surgery"
           },
           {
-            "athleteId": "4430968",
-            "name": "Kimani Vidal",
+            "athleteId": "4242283",
+            "name": "Rashawn Slater",
             "team": "LAC",
             "teamId": "24",
-            "status": "Doubtful",
-            "type": "doubtful",
-            "details": "Sprain"
+            "status": "Injured Reserve",
+            "type": "Injured Reserve",
+            "details": "Surgery"
           },
           {
-            "athleteId": "4686612",
-            "name": "Tre' Harris",
+            "athleteId": "3691739",
+            "name": "Derwin James Jr.",
             "team": "LAC",
             "teamId": "24",
-            "status": "Questionable",
-            "type": "questionable",
+            "status": "Injured Reserve",
+            "type": "Injured Reserve",
             "details": "Not Specified"
           },
           {
@@ -30676,21 +30676,21 @@
             "details": "Soreness"
           },
           {
-            "athleteId": "2579621",
-            "name": "Denzel Perryman",
+            "athleteId": "4430968",
+            "name": "Kimani Vidal",
             "team": "LAC",
             "teamId": "24",
-            "status": "Injured Reserve",
-            "type": "Injured Reserve",
-            "details": "Not Specified"
+            "status": "Doubtful",
+            "type": "doubtful",
+            "details": "Sprain"
           },
           {
-            "athleteId": "3691739",
-            "name": "Derwin James Jr.",
+            "athleteId": "3123076",
+            "name": "David Njoku",
             "team": "LAC",
             "teamId": "24",
-            "status": "Injured Reserve",
-            "type": "Injured Reserve",
+            "status": "Questionable",
+            "type": "questionable",
             "details": "Not Specified"
           }
         ],
@@ -33403,24 +33403,6 @@
         },
         "injuries": [
           {
-            "athleteId": "4242488",
-            "name": "Deommodore Lenoir",
-            "team": "SF",
-            "teamId": "25",
-            "status": "Questionable",
-            "type": "questionable",
-            "details": "Not Specified"
-          },
-          {
-            "athleteId": "3916903",
-            "name": "Dre Greenlaw",
-            "team": "SF",
-            "teamId": "25",
-            "status": "Questionable",
-            "type": "questionable",
-            "details": "Not Specified"
-          },
-          {
             "athleteId": "4241464",
             "name": "Mac Jones",
             "team": "SF",
@@ -33430,8 +33412,26 @@
             "details": "Not Specified"
           },
           {
-            "athleteId": "5092959",
-            "name": "Dominick Puni",
+            "athleteId": "4242488",
+            "name": "Deommodore Lenoir",
+            "team": "SF",
+            "teamId": "25",
+            "status": "Questionable",
+            "type": "questionable",
+            "details": "Sprain"
+          },
+          {
+            "athleteId": "4710714",
+            "name": "De'Zhaun Stribling",
+            "team": "SF",
+            "teamId": "25",
+            "status": "Injured Reserve",
+            "type": "Injured Reserve",
+            "details": "Surgery"
+          },
+          {
+            "athleteId": "3126486",
+            "name": "Deebo Samuel Sr.",
             "team": "SF",
             "teamId": "25",
             "status": "Questionable",
@@ -33439,13 +33439,13 @@
             "details": "Not Specified"
           },
           {
-            "athleteId": "4565200",
-            "name": "Upton Stout",
+            "athleteId": "16737",
+            "name": "Mike Evans",
             "team": "SF",
             "teamId": "25",
             "status": "Questionable",
             "type": "questionable",
-            "details": "Not Specified"
+            "details": "Tendinitis"
           },
           {
             "athleteId": "4428550",
@@ -36235,13 +36235,13 @@
         },
         "injuries": [
           {
-            "athleteId": "4567222",
-            "name": "Nehemiah Pritchett",
+            "athleteId": "4245171",
+            "name": "Abraham Lucas",
             "team": "SEA",
             "teamId": "26",
             "status": "Questionable",
             "type": "questionable",
-            "details": "Not Specified"
+            "details": "Sprain"
           },
           {
             "athleteId": "3115312",
@@ -36253,22 +36253,13 @@
             "details": "Not Specified"
           },
           {
-            "athleteId": "4245171",
-            "name": "Abraham Lucas",
+            "athleteId": "16802",
+            "name": "DeMarcus Lawrence",
             "team": "SEA",
             "teamId": "26",
             "status": "Questionable",
             "type": "questionable",
-            "details": "Sprain"
-          },
-          {
-            "athleteId": "4247808",
-            "name": "Ty Okada",
-            "team": "SEA",
-            "teamId": "26",
-            "status": "Doubtful",
-            "type": "doubtful",
-            "details": "Fracture"
+            "details": "Shoulder"
           },
           {
             "athleteId": "3929636",
@@ -36278,6 +36269,15 @@
             "status": "Questionable",
             "type": "questionable",
             "details": "Concussion"
+          },
+          {
+            "athleteId": "3129308",
+            "name": "Quenton Nelson",
+            "team": "SEA",
+            "teamId": "26",
+            "status": "Questionable",
+            "type": "questionable",
+            "details": "Knee"
           },
           {
             "athleteId": "4426489",
@@ -39109,6 +39109,15 @@
         },
         "injuries": [
           {
+            "athleteId": "5076652",
+            "name": "Brandon Cisse",
+            "team": "GB",
+            "teamId": "9",
+            "status": "Out",
+            "type": "out",
+            "details": "Sprain"
+          },
+          {
             "athleteId": "4430191",
             "name": "Skyy Moore",
             "team": "GB",
@@ -39145,13 +39154,13 @@
             "details": "Concussion"
           },
           {
-            "athleteId": "4572680",
-            "name": "Tucker Kraft",
-            "team": "GB",
-            "teamId": "9",
-            "status": "Out",
-            "type": "out",
-            "details": "Surgery"
+            "athleteId": "4688552",
+            "name": "Keleki Latu",
+            "team": "BUF",
+            "teamId": "2",
+            "status": "Questionable",
+            "type": "questionable",
+            "details": "Thumb"
           },
           {
             "athleteId": "4362506",
@@ -39163,15 +39172,6 @@
             "details": "Not Specified"
           },
           {
-            "athleteId": "4401823",
-            "name": "Dee Alford",
-            "team": "BUF",
-            "teamId": "2",
-            "status": "Out",
-            "type": "out",
-            "details": "Surgery"
-          },
-          {
             "athleteId": "4242433",
             "name": "Joshua Palmer",
             "team": "BUF",
@@ -39181,21 +39181,21 @@
             "details": "Not Specified"
           },
           {
+            "athleteId": "4401823",
+            "name": "Dee Alford",
+            "team": "BUF",
+            "teamId": "2",
+            "status": "Injured Reserve",
+            "type": "Injured Reserve",
+            "details": "Surgery"
+          },
+          {
             "athleteId": "4606712",
             "name": "Ar'maj Reed-Adams",
             "team": "BUF",
             "teamId": "2",
             "status": "Injured Reserve",
             "type": "Injured Reserve",
-            "details": "Not Specified"
-          },
-          {
-            "athleteId": "4568703",
-            "name": "Dorian Strong",
-            "team": "BUF",
-            "teamId": "2",
-            "status": "Out",
-            "type": "out",
             "details": "Not Specified"
           }
         ],
@@ -42058,6 +42058,15 @@
         },
         "injuries": [
           {
+            "athleteId": "4576129",
+            "name": "Jalen McLeod",
+            "team": "JAX",
+            "teamId": "30",
+            "status": "Questionable",
+            "type": "questionable",
+            "details": "Concussion"
+          },
+          {
             "athleteId": "4432620",
             "name": "Parker Washington",
             "team": "JAX",
@@ -42092,15 +42101,6 @@
             "status": "Injured Reserve",
             "type": "Injured Reserve",
             "details": "Not Specified"
-          },
-          {
-            "athleteId": "4426448",
-            "name": "Jarrian Jones",
-            "team": "JAX",
-            "teamId": "30",
-            "status": "Injured Reserve",
-            "type": "Injured Reserve",
-            "details": "Surgery"
           },
           {
             "athleteId": "4431590",
@@ -56465,7 +56465,7 @@
     "powerRankings": {
       "available": true,
       "status": "ACTIVE",
-      "generatedAt": "2026-12-15T14:12:56.606Z",
+      "generatedAt": "2026-12-16T03:39:56.343Z",
       "seasonYear": 2026,
       "seasonType": 2,
       "seasonWeek": 14,
@@ -85100,7 +85100,7 @@
     "modelPerformance": {
       "available": true,
       "status": "ACTIVE",
-      "generatedAt": "2026-12-15T14:12:56.606Z",
+      "generatedAt": "2026-12-16T03:39:56.343Z",
       "seasonYear": 2026,
       "seasonType": 2,
       "seasonTypeName": "Regular Season",
@@ -85412,7 +85412,7 @@
           "actual": "266 pass yds \u00b7 0 pass TD \u00b7 -1 rush yds",
           "finalScore": "MIN 10 \u00b7 NE 9",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873109|ne|tommy devito|qb impact",
@@ -85430,7 +85430,7 @@
           "actual": "163 pass yds \u00b7 0 pass TD \u00b7 3 rush yds",
           "finalScore": "MIN 10 \u00b7 NE 9",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873109|min|justin jefferson|team star",
@@ -85448,7 +85448,7 @@
           "actual": "83 scrimmage yds \u00b7 0 TD",
           "finalScore": "MIN 10 \u00b7 NE 9",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873109|ne|rhamondre stevenson|team star",
@@ -85466,7 +85466,7 @@
           "actual": "35 scrimmage yds \u00b7 0 TD",
           "finalScore": "MIN 10 \u00b7 NE 9",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873119|kc|patrick mahomes|qb impact",
@@ -85484,7 +85484,7 @@
           "actual": "243 pass yds \u00b7 2 pass TD \u00b7 22 rush yds",
           "finalScore": "KC 20 \u00b7 CIN 30",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873119|cin|joe burrow|qb impact",
@@ -85502,7 +85502,7 @@
           "actual": "217 pass yds \u00b7 0 pass TD \u00b7 20 rush yds",
           "finalScore": "KC 20 \u00b7 CIN 30",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873119|kc|kenneth walker iii|team star",
@@ -85520,7 +85520,7 @@
           "actual": "75 scrimmage yds \u00b7 0 TD",
           "finalScore": "KC 20 \u00b7 CIN 30",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873119|cin|ja'marr chase|team star",
@@ -85538,7 +85538,7 @@
           "actual": "80 scrimmage yds \u00b7 0 TD",
           "finalScore": "KC 20 \u00b7 CIN 30",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873110|atl|andy dalton|qb impact",
@@ -85556,7 +85556,7 @@
           "actual": "250 pass yds \u00b7 2 pass TD",
           "finalScore": "ATL 13 \u00b7 CLE 27",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873110|cle|shedeur sanders|qb impact",
@@ -85574,7 +85574,7 @@
           "actual": "235 pass yds \u00b7 1 pass TD \u00b7 23 rush yds",
           "finalScore": "ATL 13 \u00b7 CLE 27",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873110|atl|drake london|team star",
@@ -85592,7 +85592,7 @@
           "actual": "126 scrimmage yds \u00b7 1 TD",
           "finalScore": "ATL 13 \u00b7 CLE 27",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873110|cle|jerry jeudy|team star",
@@ -85610,7 +85610,7 @@
           "actual": "15 scrimmage yds \u00b7 0 TD",
           "finalScore": "ATL 13 \u00b7 CLE 27",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873117|ten|cam ward|qb impact",
@@ -85628,7 +85628,7 @@
           "actual": "256 pass yds \u00b7 2 pass TD \u00b7 33 rush yds",
           "finalScore": "TEN 24 \u00b7 DET 31",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873117|det|jared goff|qb impact",
@@ -85646,7 +85646,7 @@
           "actual": "286 pass yds \u00b7 2 pass TD \u00b7 4 rush yds",
           "finalScore": "TEN 24 \u00b7 DET 31",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873117|ten|carnell tate|team star",
@@ -85664,7 +85664,7 @@
           "actual": "112 scrimmage yds \u00b7 1 TD",
           "finalScore": "TEN 24 \u00b7 DET 31",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873117|det|jahmyr gibbs|team star",
@@ -85682,7 +85682,7 @@
           "actual": "Player line unavailable",
           "finalScore": "TEN 24 \u00b7 DET 31",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873111|chi|caleb williams|qb impact",
@@ -85700,7 +85700,7 @@
           "actual": "222 pass yds \u00b7 2 pass TD \u00b7 20 rush yds",
           "finalScore": "CHI 29 \u00b7 MIA 23",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873111|mia|kyle mccord|qb impact",
@@ -85718,7 +85718,7 @@
           "actual": "315 pass yds \u00b7 1 pass TD \u00b7 15 rush yds",
           "finalScore": "CHI 29 \u00b7 MIA 23",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873111|chi|rome odunze|team star",
@@ -85736,7 +85736,7 @@
           "actual": "63 scrimmage yds \u00b7 0 TD",
           "finalScore": "CHI 29 \u00b7 MIA 23",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873111|mia|caleb douglas|team star",
@@ -85754,7 +85754,7 @@
           "actual": "34 scrimmage yds \u00b7 1 TD",
           "finalScore": "CHI 29 \u00b7 MIA 23",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873112|den|bo nix|qb impact",
@@ -85772,7 +85772,7 @@
           "actual": "314 pass yds \u00b7 1 pass TD \u00b7 6 rush yds",
           "finalScore": "DEN 24 \u00b7 NYJ 22",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873112|nyj|geno smith|qb impact",
@@ -85790,7 +85790,7 @@
           "actual": "171 pass yds \u00b7 1 pass TD \u00b7 26 rush yds",
           "finalScore": "DEN 24 \u00b7 NYJ 22",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873112|den|pat bryant|team star",
@@ -85808,7 +85808,7 @@
           "actual": "79 scrimmage yds \u00b7 1 TD",
           "finalScore": "DEN 24 \u00b7 NYJ 22",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         },
         {
           "id": "401873112|nyj|garrett wilson|team star",
@@ -85826,7 +85826,7 @@
           "actual": "46 scrimmage yds \u00b7 0 TD",
           "finalScore": "DEN 24 \u00b7 NYJ 22",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-15T14:12:56.606Z"
+          "updatedAt": "2026-12-16T03:39:56.343Z"
         }
       ],
       "message": "397-246 across 643 graded pregame Player Edge calls.",
@@ -85846,7 +85846,7 @@
     "availability": {
       "available": false,
       "status": "CLEAR",
-      "updatedAt": "2026-12-15T14:12:56.606Z",
+      "updatedAt": "2026-12-16T03:39:56.343Z",
       "count": 0,
       "concernCount": 0,
       "impactCount": 0,
