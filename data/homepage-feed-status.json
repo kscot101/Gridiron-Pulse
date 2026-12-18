@@ -1,39 +1,20 @@
 {
-  "checkedAt": "2026-12-18T05:05:50.898681+00:00",
-  "workflowRun": "50229517274",
+  "checkedAt": "2026-12-18T09:46:47.086813+00:00",
+  "workflowRun": "50269410960",
   "ok": true,
   "refreshed": true,
   "refreshPasses": [
     {
-      "generatedAt": "2026-12-18T05:05:51.469Z",
+      "generatedAt": "2026-12-18T09:46:47.790Z",
       "teamsWithHistory": 30,
       "teamsMeetingSampleTarget": 24,
       "fallbackSignalCount": 2,
-      "warnings": []
+      "warnings": [
+        "Current rosters were refreshed. Multi-game form and position history will warm up on scheduled refreshes."
+      ]
     },
     {
-      "generatedAt": "2026-12-18T05:07:01.923Z",
-      "teamsWithHistory": 30,
-      "teamsMeetingSampleTarget": 24,
-      "fallbackSignalCount": 2,
-      "warnings": []
-    },
-    {
-      "generatedAt": "2026-12-18T05:08:12.479Z",
-      "teamsWithHistory": 30,
-      "teamsMeetingSampleTarget": 24,
-      "fallbackSignalCount": 2,
-      "warnings": []
-    },
-    {
-      "generatedAt": "2026-12-18T05:09:24.039Z",
-      "teamsWithHistory": 30,
-      "teamsMeetingSampleTarget": 24,
-      "fallbackSignalCount": 2,
-      "warnings": []
-    },
-    {
-      "generatedAt": "2026-12-18T05:10:34.716Z",
+      "generatedAt": "2026-12-18T09:47:59.336Z",
       "teamsWithHistory": 30,
       "teamsMeetingSampleTarget": 24,
       "fallbackSignalCount": 2,
@@ -43,7 +24,7 @@
   "expectedSeason": 2026,
   "expectedSeasonType": 2,
   "expectedWeek": 15,
-  "previousGeneratedAt": "2026-12-18T02:32:40.353Z",
+  "previousGeneratedAt": "2026-12-18T05:10:34.716Z",
   "previousSeason": {
     "year": 2026,
     "type": 2,
@@ -52,7 +33,7 @@
     "week": 15,
     "label": "2026 Regular Season \u00b7 Week 15"
   },
-  "previousResultCount": 0,
+  "previousResultCount": 4,
   "previousAnalysisInputs": {
     "historyReady": false,
     "targetRecentGamesPerTeam": 3,
@@ -101,8 +82,8 @@
     ],
     "note": "Small samples remain small samples. A missing player history is not evidence of zero production. Sample counts can include prior-season games under the existing agent policy."
   },
-  "generatedAt": "2026-12-18T05:10:34.716Z",
-  "validatedAt": "2026-12-18T05:10:40.666725+00:00",
+  "generatedAt": "2026-12-18T09:47:59.336Z",
+  "validatedAt": "2026-12-18T09:48:06.517432+00:00",
   "sourceGeneratedAt": null,
   "sourceTimestampStatus": "missing",
   "season": {
@@ -307,5 +288,8 @@
   ],
   "warnings": [],
   "historyWarmupComplete": false,
-  "analysisWarning": "History warm-up is incomplete; a fresh timestamp alone does not mean complete analysis."
+  "analysisWarning": "History warm-up is incomplete; a fresh timestamp alone does not mean complete analysis.",
+  "partialRefresh": true,
+  "refreshWarning": "Homepage source returned HTTP 503",
+  "retainedValidatedSnapshot": true
 }
