@@ -130,7 +130,7 @@
     if(!fs.analysisCurrent){
       ['meta-edges','meta-concerns'].forEach(function(id){var e=doc.getElementById(id);if(e)e.textContent='\u2014';});
       var head=doc.querySelector('.spotlight-card-head b');if(head)head.textContent='Current matchup - analysis awaiting refresh';
-      var read=doc.querySelector('.spotlight-read p');if(read)read.textContent=(fs.savedSchedule?'This matchup comes from the saved upcoming schedule. ':fs.available?'The current schedule is available. ':'Game updates are temporarily unavailable. ')+'Matchup signals will appear after the analysis is refreshed.';
+      var read=doc.querySelector('.spotlight-read p');if(read)read.textContent=(fs.savedSchedule?'This matchup comes from the saved upcoming schedule. ':fs.available?'The current schedule is available. ':'Game updates are temporarily unavailable. ')+'Matchup signals will appear once the next analysis is refreshed.';
       var edges=doc.getElementById('edge-grid');if(edges)edges.innerHTML='<div class="empty" style="grid-column:1/-1">Fresh matchup analysis is awaiting an update. Verified saved pregame forecasts appear separately when available.</div>';
     }
     var record=doc.getElementById('model-feed-status');if(record)record.textContent='Saved model record as of '+date(fs.modelRecordAsOf)+'. Only originally locked picks are graded; missing weeks are not backfilled with invented predictions.';
