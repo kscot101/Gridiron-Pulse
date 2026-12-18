@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "fetchedAt": "2026-12-18T02:27:45.524699+00:00",
+  "fetchedAt": "2026-12-18T05:05:50.768296+00:00",
   "source": "ESPN public scoreboard",
   "scoreboard": {
     "leagues": [
@@ -319,7 +319,7 @@
             "id": "401873124",
             "uid": "s:20~l:28~e:401873124~c:401873124",
             "date": "2026-12-18T01:15Z",
-            "attendance": 0,
+            "attendance": 72740,
             "type": {
               "id": "1",
               "abbreviation": "STD"
@@ -346,6 +346,7 @@
                 "type": "team",
                 "order": 0,
                 "homeAway": "home",
+                "winner": false,
                 "team": {
                   "id": "24",
                   "uid": "s:20~l:28~t:24",
@@ -445,7 +446,7 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lac.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lac.png"
                 },
-                "score": "7",
+                "score": "21",
                 "linescores": [
                   {
                     "value": 7.0,
@@ -456,6 +457,16 @@
                     "value": 0.0,
                     "displayValue": "0",
                     "period": 2
+                  },
+                  {
+                    "value": 0.0,
+                    "displayValue": "0",
+                    "period": 3
+                  },
+                  {
+                    "value": 14.0,
+                    "displayValue": "14",
+                    "period": 4
                   }
                 ],
                 "statistics": [],
@@ -465,14 +476,14 @@
                 "records": [
                   {
                     "name": "overall",
-                    "abbreviation": "Any",
+                    "abbreviation": "Game",
                     "type": "total",
-                    "summary": "2-11"
+                    "summary": "2-12"
                   },
                   {
                     "name": "Home",
                     "type": "home",
-                    "summary": "0-6"
+                    "summary": "0-7"
                   },
                   {
                     "name": "Road",
@@ -487,6 +498,7 @@
                 "type": "team",
                 "order": 1,
                 "homeAway": "away",
+                "winner": true,
                 "team": {
                   "id": "25",
                   "uid": "s:20~l:28~t:25",
@@ -586,7 +598,7 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sf.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/sf.png"
                 },
-                "score": "21",
+                "score": "31",
                 "linescores": [
                   {
                     "value": 14.0,
@@ -597,6 +609,16 @@
                     "value": 7.0,
                     "displayValue": "7",
                     "period": 2
+                  },
+                  {
+                    "value": 7.0,
+                    "displayValue": "7",
+                    "period": 3
+                  },
+                  {
+                    "value": 3.0,
+                    "displayValue": "3",
+                    "period": 4
                   }
                 ],
                 "statistics": [],
@@ -606,9 +628,9 @@
                 "records": [
                   {
                     "name": "overall",
-                    "abbreviation": "Any",
+                    "abbreviation": "Game",
                     "type": "total",
-                    "summary": "12-1"
+                    "summary": "13-1"
                   },
                   {
                     "name": "Home",
@@ -618,102 +640,24 @@
                   {
                     "name": "Road",
                     "type": "road",
-                    "summary": "4-1"
+                    "summary": "5-1"
                   }
                 ]
               }
             ],
             "notes": [],
-            "situation": {
-              "lastPlay": {
-                "id": "4018731241756",
-                "type": {
-                  "id": "24",
-                  "text": "Pass Reception",
-                  "abbreviation": "REC"
-                },
-                "text": "B.Purdy pass short middle to K.Juszczyk to LAC 48 for no gain (T.Tuipulotu).",
-                "scoreValue": 0,
-                "team": {
-                  "id": "25"
-                },
-                "probability": {
-                  "tiePercentage": 0.0,
-                  "homeWinPercentage": 0.0323,
-                  "awayWinPercentage": 0.9677,
-                  "secondsLeft": 0
-                },
-                "statYardage": 0,
-                "drive": {
-                  "description": "1 play, 0 yards, 0:00",
-                  "start": {
-                    "yardLine": 48,
-                    "text": "LAC 48"
-                  },
-                  "timeElapsed": {
-                    "displayValue": "0:00"
-                  }
-                },
-                "start": {
-                  "yardLine": 48,
-                  "team": {
-                    "id": "25"
-                  }
-                },
-                "end": {
-                  "yardLine": 48,
-                  "team": {
-                    "id": "25"
-                  }
-                },
-                "athletesInvolved": [
-                  {
-                    "id": "16002",
-                    "fullName": "Kyle Juszczyk",
-                    "displayName": "Kyle Juszczyk",
-                    "shortName": "K. Juszczyk",
-                    "links": [
-                      {
-                        "rel": [
-                          "playercard",
-                          "desktop",
-                          "athlete"
-                        ],
-                        "href": "https://www.espn.com/nfl/player/_/id/16002/kyle-juszczyk"
-                      }
-                    ],
-                    "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/16002.png",
-                    "jersey": "44",
-                    "position": "FB",
-                    "team": {
-                      "id": "25"
-                    }
-                  }
-                ]
-              },
-              "down": 2,
-              "yardLine": 48,
-              "distance": 10,
-              "downDistanceText": "2nd & 10 at LAC 48",
-              "shortDownDistanceText": "2nd & 10",
-              "possessionText": "LAC 48",
-              "isRedZone": false,
-              "homeTimeouts": 3,
-              "awayTimeouts": 3,
-              "possession": "25"
-            },
             "status": {
-              "clock": 176.0,
-              "displayClock": "2:56",
-              "period": 2,
+              "clock": 0.0,
+              "displayClock": "0:00",
+              "period": 4,
               "type": {
-                "id": "2",
-                "name": "STATUS_IN_PROGRESS",
-                "state": "in",
-                "completed": false,
-                "description": "In Progress",
-                "detail": "2:56 - 2nd Quarter",
-                "shortDetail": "2:56 - 2nd"
+                "id": "3",
+                "name": "STATUS_FINAL",
+                "state": "post",
+                "completed": true,
+                "description": "Final",
+                "detail": "Final",
+                "shortDetail": "Final"
               },
               "isTBDFlex": false
             },
@@ -733,8 +677,8 @@
                 "abbreviation": "PYDS",
                 "leaders": [
                   {
-                    "displayValue": "13/15, 206 YDS, 2 TD",
-                    "value": 206.0,
+                    "displayValue": "24/33, 327 YDS, 3 TD, 1 INT",
+                    "value": 327.0,
                     "athlete": {
                       "id": "4361741",
                       "fullName": "Brock Purdy",
@@ -773,8 +717,8 @@
                 "abbreviation": "RYDS",
                 "leaders": [
                   {
-                    "displayValue": "11 CAR, 41 YDS",
-                    "value": 41.0,
+                    "displayValue": "12 CAR, 44 YDS",
+                    "value": 44.0,
                     "athlete": {
                       "id": "4685382",
                       "fullName": "Omarion Hampton",
@@ -813,8 +757,8 @@
                 "abbreviation": "RECYDS",
                 "leaders": [
                   {
-                    "displayValue": "4 REC, 91 YDS, 1 TD",
-                    "value": 91.0,
+                    "displayValue": "7 REC, 113 YDS, 1 TD",
+                    "value": 113.0,
                     "athlete": {
                       "id": "3117251",
                       "fullName": "Christian McCaffrey",
@@ -874,18 +818,242 @@
                 "region": "us"
               }
             ],
-            "highlights": []
+            "highlights": [
+              {
+                "id": 50815370,
+                "cerebroId": "6b24b361afb6f80e2a2b2720",
+                "source": "espn",
+                "headline": "49ers take down Chargers to improve to 13-1",
+                "description": "49ers take down Chargers to improve to 13-1",
+                "lastModified": "2026-12-18T04:24:11Z",
+                "originalPublishDate": "2026-12-18T04:15:30Z",
+                "duration": 66,
+                "timeRestrictions": {
+                  "embargoDate": "2026-12-18T04:15:28Z",
+                  "expirationDate": "2026-12-20T04:15:28Z"
+                },
+                "deviceRestrictions": {
+                  "devices": [
+                    "settop",
+                    "tablet",
+                    "handset",
+                    "ipad",
+                    "desktop"
+                  ],
+                  "type": "whitelist"
+                },
+                "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52.jpg",
+                "links": {
+                  "api": {
+                    "artwork": {
+                      "href": "https://artwork.api.espn.com/artwork/collections/media/665cb271-0730-43c3-b5d1-d0b089fc9de6"
+                    },
+                    "self": {
+                      "href": "https://content.core.api.espn.com/v1/video/clips/50815370"
+                    }
+                  },
+                  "mobile": {
+                    "href": "https://watch.auth.api.espn.com/video/auth/brightcove/665cb271-0730-43c3-b5d1-d0b089fc9de6/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50815370/49ers-take-chargers-improve-13-1",
+                    "alert": {
+                      "href": "https://m.espn.com/general/video/videoAlert?vid=50815370"
+                    },
+                    "progressiveDownload": {
+                      "href": "https://watch.auth.api.espn.com/video/auth/brightcove/665cb271-0730-43c3-b5d1-d0b089fc9de6/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50815370/49ers-take-chargers-improve-13-1"
+                    },
+                    "source": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52.mp4"
+                    },
+                    "streaming": {
+                      "href": "https://watch.auth.api.espn.com/video/auth/brightcove/665cb271-0730-43c3-b5d1-d0b089fc9de6/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50815370/49ers-take-chargers-improve-13-1"
+                    }
+                  },
+                  "source": {
+                    "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52.mp4",
+                    "HD": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52.mp4"
+                    },
+                    "HLS": {
+                      "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52/playlist.m3u8",
+                      "9x16": {
+                        "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52/playlist.m3u8"
+                      },
+                      "HD": {
+                        "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52/playlist.m3u8"
+                      },
+                      "cmaf": {
+                        "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52/playlist.m3u8",
+                        "9x16": {
+                          "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52/playlist.m3u8"
+                        },
+                        "cmb": {
+                          "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52/playlist.m3u8"
+                        }
+                      },
+                      "cmb": {
+                        "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52/playlist.m3u8"
+                      },
+                      "shield": {
+                        "href": "https://watch.auth.api.espn.com/video/auth/media/665cb271-0730-43c3-b5d1-d0b089fc9de6/asset"
+                      }
+                    },
+                    "flash": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52.mp4"
+                    },
+                    "full": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52.mp4"
+                    },
+                    "mezzanine": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52.mp4"
+                    }
+                  },
+                  "sportscenter": {
+                    "href": "sportscenter://x-callback-url/showVideo?videoID=50815370&videoDSI=102849bfdcae6"
+                  },
+                  "web": {
+                    "href": "https://www.espn.com/video/clip/_/id/50815370/49ers-take-chargers-improve-13-1",
+                    "self": {
+                      "href": "https://www.espn.com/video/clip/_/id/50815370/49ers-take-chargers-improve-13-1",
+                      "dsi": {
+                        "href": "https://www.espn.com/video/clip?id=102849bfdcae6"
+                      }
+                    }
+                  }
+                },
+                "ad": {
+                  "bundle": "nfl_one_plays",
+                  "sport": "nfl"
+                },
+                "tracking": {
+                  "coverageType": "Final Game Highlight",
+                  "leagueName": "NFL",
+                  "program": "espnnfl",
+                  "sportName": "football",
+                  "trackingId": "dm_20261218_NFL_49ers_blow_out_chargers_to_improve_to_131",
+                  "trackingName": "COM_NFL Highlight (49ers take down Chargers to improve to 13-1) 2026/12/18 ESHEET"
+                }
+              }
+            ],
+            "headlines": [
+              {
+                "type": "Recap",
+                "description": "\u2014 Brock Purdy threw for three touchdowns, giving him a career-high 32 on the season, and the NFC West champion San Francisco 49ers beat the Los Angeles Chargers 31-21 on Thursday night.",
+                "shortLinkText": "Brock Purdy throws for 3 TDs as the 49ers beat the Chargers 31-21 for a 13-1 start",
+                "video": [
+                  {
+                    "id": 50815370,
+                    "source": "espn",
+                    "headline": "49ers take down Chargers to improve to 13-1",
+                    "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52.jpg",
+                    "duration": 66,
+                    "tracking": {
+                      "coverageType": "Final Game Highlight",
+                      "leagueName": "NFL",
+                      "program": "espnnfl",
+                      "sportName": "football",
+                      "trackingId": "dm_20261218_NFL_49ers_blow_out_chargers_to_improve_to_131",
+                      "trackingName": "COM_NFL Highlight (49ers take down Chargers to improve to 13-1) 2026/12/18 ESHEET"
+                    },
+                    "deviceRestrictions": {
+                      "devices": [
+                        "settop",
+                        "tablet",
+                        "handset",
+                        "ipad",
+                        "desktop"
+                      ],
+                      "type": "whitelist"
+                    },
+                    "links": {
+                      "api": {
+                        "artwork": {
+                          "href": "https://artwork.api.espn.com/artwork/collections/media/665cb271-0730-43c3-b5d1-d0b089fc9de6"
+                        },
+                        "self": {
+                          "href": "https://content.core.api.espn.com/v1/video/clips/50815370"
+                        }
+                      },
+                      "mobile": {
+                        "href": "https://watch.auth.api.espn.com/video/auth/brightcove/665cb271-0730-43c3-b5d1-d0b089fc9de6/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50815370/49ers-take-chargers-improve-13-1",
+                        "alert": {
+                          "href": "https://m.espn.com/general/video/videoAlert?vid=50815370"
+                        },
+                        "progressiveDownload": {
+                          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/665cb271-0730-43c3-b5d1-d0b089fc9de6/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50815370/49ers-take-chargers-improve-13-1"
+                        },
+                        "source": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52.mp4"
+                        },
+                        "streaming": {
+                          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/665cb271-0730-43c3-b5d1-d0b089fc9de6/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50815370/49ers-take-chargers-improve-13-1"
+                        }
+                      },
+                      "source": {
+                        "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52.mp4",
+                        "HD": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52.mp4"
+                        },
+                        "HLS": {
+                          "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52/playlist.m3u8",
+                          "9x16": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52/playlist.m3u8"
+                          },
+                          "HD": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52/playlist.m3u8"
+                          },
+                          "cmaf": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52/playlist.m3u8",
+                            "9x16": {
+                              "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52/playlist.m3u8"
+                            },
+                            "cmb": {
+                              "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52/playlist.m3u8"
+                            }
+                          },
+                          "cmb": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52/playlist.m3u8"
+                          },
+                          "shield": {
+                            "href": "https://watch.auth.api.espn.com/video/auth/media/665cb271-0730-43c3-b5d1-d0b089fc9de6/asset"
+                          }
+                        },
+                        "flash": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52.mp4"
+                        },
+                        "full": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52.mp4"
+                        },
+                        "mezzanine": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1218/7b212462-e316-4c1c-8bcf-c7127431ff52/7b212462-e316-4c1c-8bcf-c7127431ff52.mp4"
+                        }
+                      },
+                      "sportscenter": {
+                        "href": "sportscenter://x-callback-url/showVideo?videoID=50815370&videoDSI=102849bfdcae6"
+                      },
+                      "web": {
+                        "href": "https://www.espn.com/video/clip/_/id/50815370/49ers-take-chargers-improve-13-1",
+                        "self": {
+                          "href": "https://www.espn.com/video/clip/_/id/50815370/49ers-take-chargers-improve-13-1",
+                          "dsi": {
+                            "href": "https://www.espn.com/video/clip?id=102849bfdcae6"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
           }
         ],
         "links": [
           {
             "language": "en-US",
             "rel": [
-              "live",
+              "summary",
               "desktop",
               "event"
             ],
-            "href": "https://www.espn.com/nfl/game?gameId=401873124",
+            "href": "https://www.espn.com/nfl/game/_/gameId/401873124/49ers-chargers",
             "text": "Gamecast",
             "shortText": "Gamecast",
             "isExternal": false,
@@ -907,6 +1075,18 @@
           {
             "language": "en-US",
             "rel": [
+              "highlights",
+              "desktop"
+            ],
+            "href": "https://www.espn.com/nfl/video?gameId=401873124",
+            "text": "Highlights",
+            "shortText": "Highlights",
+            "isExternal": false,
+            "isPremium": false
+          },
+          {
+            "language": "en-US",
+            "rel": [
               "pbp",
               "desktop",
               "event"
@@ -916,37 +1096,33 @@
             "shortText": "Play-by-Play",
             "isExternal": false,
             "isPremium": false
-          }
-        ],
-        "weather": {
-          "displayValue": "33",
-          "temperature": 63,
-          "highTemperature": 63,
-          "conditionId": "Clear",
-          "link": {
+          },
+          {
             "language": "en-US",
             "rel": [
-              "90301"
+              "recap",
+              "desktop",
+              "event"
             ],
-            "href": "http://www.accuweather.com/en/us/sofi-stadium-ca/90301/current-weather/209205_poi?lang=en-us",
-            "text": "Weather",
-            "shortText": "Weather",
-            "isExternal": true,
+            "href": "https://www.espn.com/nfl/recap?gameId=401873124",
+            "text": "Recap",
+            "shortText": "Recap",
+            "isExternal": false,
             "isPremium": false
           }
-        },
+        ],
         "status": {
-          "clock": 176.0,
-          "displayClock": "2:56",
-          "period": 2,
+          "clock": 0.0,
+          "displayClock": "0:00",
+          "period": 4,
           "type": {
-            "id": "2",
-            "name": "STATUS_IN_PROGRESS",
-            "state": "in",
-            "completed": false,
-            "description": "In Progress",
-            "detail": "2:56 - 2nd Quarter",
-            "shortDetail": "2:56 - 2nd"
+            "id": "3",
+            "name": "STATUS_FINAL",
+            "state": "post",
+            "completed": true,
+            "description": "Final",
+            "detail": "Final",
+            "shortDetail": "Final"
           }
         }
       },
@@ -1649,8 +1825,8 @@
             },
             "tickets": [
               {
-                "summary": "Tickets as low as $52",
-                "numberAvailable": 2043,
+                "summary": "Tickets as low as $47",
+                "numberAvailable": 2034,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/philadelphia-eagles-tickets-philadelphia-lincoln-financial-field-3-5-2027/production/6494988?wsUser=717"
@@ -1684,7 +1860,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -1700,7 +1876,7 @@
                       ]
                     }
                   ],
-                  "displayName": "Draft Kings"
+                  "displayName": "DraftKings"
                 },
                 "details": "SEA -11.5",
                 "overUnder": 38.5,
@@ -1736,14 +1912,14 @@
                   "shortDisplayName": "ML",
                   "home": {
                     "close": {
-                      "odds": "+474",
+                      "odds": "+473",
                       "link": {
                         "language": "en-US",
                         "rel": [
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118079%3Foutcomes%3D0ML84695512_1",
                         "text": "Home Bet",
@@ -1775,7 +1951,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118079%3Foutcomes%3D0ML84695512_3",
                         "text": "Away Bet",
@@ -2730,8 +2906,8 @@
             },
             "tickets": [
               {
-                "summary": "Tickets as low as $433",
-                "numberAvailable": 1412,
+                "summary": "Tickets as low as $390",
+                "numberAvailable": 1383,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/buffalo-bills-tickets-orchard-park-highmark-stadium-3-7-2026/production/6488375?wsUser=717"
@@ -2765,7 +2941,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -2823,7 +2999,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118217%3Foutcomes%3D0ML84695650_1",
                         "text": "Home Bet",
@@ -2855,7 +3031,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118217%3Foutcomes%3D0ML84695650_3",
                         "text": "Away Bet",
@@ -3810,8 +3986,8 @@
             },
             "tickets": [
               {
-                "summary": "Tickets as low as $130",
-                "numberAvailable": 1459,
+                "summary": "Tickets as low as $128",
+                "numberAvailable": 1436,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/green-bay-packers-tickets-green-bay-lambeau-field-3-7-2026/production/6489958?wsUser=717"
@@ -3845,7 +4021,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -3903,7 +4079,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118190%3Foutcomes%3D0ML84695623_1",
                         "text": "Home Bet",
@@ -3928,14 +4104,14 @@
                   },
                   "away": {
                     "close": {
-                      "odds": "+596",
+                      "odds": "+595",
                       "link": {
                         "language": "en-US",
                         "rel": [
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118190%3Foutcomes%3D0ML84695623_3",
                         "text": "Away Bet",
@@ -4890,8 +5066,8 @@
             },
             "tickets": [
               {
-                "summary": "Tickets as low as $15",
-                "numberAvailable": 1797,
+                "summary": "Tickets as low as $16",
+                "numberAvailable": 1808,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/tennessee-titans-tickets-nashville-nissan-stadium-3-2-2027/production/6493539?wsUser=717"
@@ -4925,7 +5101,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -4983,7 +5159,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118230%3Foutcomes%3D0ML84695673_1",
                         "text": "Home Bet",
@@ -5015,7 +5191,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118230%3Foutcomes%3D0ML84695673_3",
                         "text": "Away Bet",
@@ -5970,8 +6146,8 @@
             },
             "tickets": [
               {
-                "summary": "Tickets as low as $103",
-                "numberAvailable": 2660,
+                "summary": "Tickets as low as $106",
+                "numberAvailable": 2581,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/new-york-giants-tickets-east-rutherford-metlife-stadium-3-5-2027/production/6494180?wsUser=717"
@@ -6005,7 +6181,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -6056,14 +6232,14 @@
                   "shortDisplayName": "ML",
                   "home": {
                     "close": {
-                      "odds": "-152",
+                      "odds": "-151",
                       "link": {
                         "language": "en-US",
                         "rel": [
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118113%3Foutcomes%3D0ML84695546_1",
                         "text": "Home Bet",
@@ -6095,7 +6271,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118113%3Foutcomes%3D0ML84695546_3",
                         "text": "Away Bet",
@@ -7051,7 +7227,7 @@
             "tickets": [
               {
                 "summary": "Tickets as low as $84",
-                "numberAvailable": 1860,
+                "numberAvailable": 1838,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/pittsburgh-steelers-tickets-pittsburgh-acrisure-stadium-3-1-2027/production/6495077?wsUser=717"
@@ -7085,7 +7261,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -7143,7 +7319,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118049%3Foutcomes%3D0ML84695482_1",
                         "text": "Home Bet",
@@ -7175,7 +7351,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118049%3Foutcomes%3D0ML84695482_3",
                         "text": "Away Bet",
@@ -8130,8 +8306,8 @@
             },
             "tickets": [
               {
-                "summary": "Tickets as low as $37",
-                "numberAvailable": 4483,
+                "summary": "Tickets as low as $36",
+                "numberAvailable": 4424,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/tampa-bay-buccaneers-tickets-tampa-raymond-james-stadium-3-8-2027/production/6496283?wsUser=717"
@@ -8165,7 +8341,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -8223,7 +8399,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118138%3Foutcomes%3D0ML84695571_1",
                         "text": "Home Bet",
@@ -8255,7 +8431,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118138%3Foutcomes%3D0ML84695571_3",
                         "text": "Away Bet",
@@ -9211,7 +9387,7 @@
             "tickets": [
               {
                 "summary": "Tickets as low as $67",
-                "numberAvailable": 3323,
+                "numberAvailable": 3294,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/washington-commanders-tickets-landover-northwest-stadium-3-8-2026/production/6493330?wsUser=717"
@@ -9245,7 +9421,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -9303,7 +9479,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118056%3Foutcomes%3D0ML84695489_1",
                         "text": "Home Bet",
@@ -9335,7 +9511,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118056%3Foutcomes%3D0ML84695489_3",
                         "text": "Away Bet",
@@ -10290,8 +10466,8 @@
             },
             "tickets": [
               {
-                "summary": "Tickets as low as $102",
-                "numberAvailable": 2654,
+                "summary": "Tickets as low as $99",
+                "numberAvailable": 2597,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/carolina-panthers-tickets-charlotte-bank-of-america-stadium-3-7-2026/production/6488725?wsUser=717"
@@ -10325,7 +10501,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -10383,7 +10559,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118044%3Foutcomes%3D0ML84695477_1",
                         "text": "Home Bet",
@@ -10415,7 +10591,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118044%3Foutcomes%3D0ML84695477_3",
                         "text": "Away Bet",
@@ -11371,7 +11547,7 @@
             "tickets": [
               {
                 "summary": "Tickets as low as $40",
-                "numberAvailable": 2994,
+                "numberAvailable": 2943,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/houston-texans-tickets-houston-nrg-stadium-3-2-2026/production/6490002?wsUser=717"
@@ -11405,7 +11581,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -11463,7 +11639,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118015%3Foutcomes%3D0ML84695448_1",
                         "text": "Home Bet",
@@ -11495,7 +11671,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118015%3Foutcomes%3D0ML84695448_3",
                         "text": "Away Bet",
@@ -12451,7 +12627,7 @@
             "tickets": [
               {
                 "summary": "Tickets as low as $22",
-                "numberAvailable": 4293,
+                "numberAvailable": 4243,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/arizona-cardinals-tickets-glendale-state-farm-stadium-3-6-2026/production/6487016?wsUser=717"
@@ -12485,7 +12661,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -12543,7 +12719,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118127%3Foutcomes%3D0ML84695560_1",
                         "text": "Home Bet",
@@ -12575,7 +12751,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118127%3Foutcomes%3D0ML84695560_3",
                         "text": "Away Bet",
@@ -13530,8 +13706,8 @@
             },
             "tickets": [
               {
-                "summary": "Tickets as low as $167",
-                "numberAvailable": 2084,
+                "summary": "Tickets as low as $178",
+                "numberAvailable": 2021,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/las-vegas-raiders-tickets-las-vegas-allegiant-stadium-3-1-2026/production/6491177?wsUser=717"
@@ -13565,7 +13741,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -13616,14 +13792,14 @@
                   "shortDisplayName": "ML",
                   "home": {
                     "close": {
-                      "odds": "+246",
+                      "odds": "+247",
                       "link": {
                         "language": "en-US",
                         "rel": [
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118240%3Foutcomes%3D0ML84695683_1",
                         "text": "Home Bet",
@@ -13655,7 +13831,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118240%3Foutcomes%3D0ML84695683_3",
                         "text": "Away Bet",
@@ -14610,8 +14786,8 @@
             },
             "tickets": [
               {
-                "summary": "Tickets as low as $174",
-                "numberAvailable": 3241,
+                "summary": "Tickets as low as $172",
+                "numberAvailable": 3236,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/los-angeles-rams-tickets-inglewood-sofi-stadium-3-4-2026/production/6491606?wsUser=717"
@@ -14645,7 +14821,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -14703,7 +14879,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118085%3Foutcomes%3D0ML84695518_1",
                         "text": "Home Bet",
@@ -14735,7 +14911,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118085%3Foutcomes%3D0ML84695518_3",
                         "text": "Away Bet",
@@ -15690,8 +15866,8 @@
             },
             "tickets": [
               {
-                "summary": "Tickets as low as $159",
-                "numberAvailable": 3735,
+                "summary": "Tickets as low as $155",
+                "numberAvailable": 3693,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/minnesota-vikings-tickets-minneapolis-us-bank-stadium-3-6-2027/production/6492310?wsUser=717"
@@ -15725,7 +15901,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -15783,7 +15959,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118146%3Foutcomes%3D0ML84695579_1",
                         "text": "Home Bet",
@@ -15815,7 +15991,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118146%3Foutcomes%3D0ML84695579_3",
                         "text": "Away Bet",
@@ -16221,6 +16397,24 @@
                   "current": 99
                 },
                 "statistics": [],
+                "records": [
+                  {
+                    "name": "overall",
+                    "abbreviation": "Any",
+                    "type": "total",
+                    "summary": "9-4"
+                  },
+                  {
+                    "name": "Home",
+                    "type": "home",
+                    "summary": "5-0"
+                  },
+                  {
+                    "name": "Road",
+                    "type": "road",
+                    "summary": "4-4"
+                  }
+                ],
                 "leaders": [
                   {
                     "name": "passingLeader",
@@ -16341,24 +16535,6 @@
                         }
                       }
                     ]
-                  }
-                ],
-                "records": [
-                  {
-                    "name": "overall",
-                    "abbreviation": "Any",
-                    "type": "total",
-                    "summary": "9-4"
-                  },
-                  {
-                    "name": "Home",
-                    "type": "home",
-                    "summary": "5-0"
-                  },
-                  {
-                    "name": "Road",
-                    "type": "road",
-                    "summary": "4-4"
                   }
                 ]
               },
@@ -16772,7 +16948,7 @@
             "tickets": [
               {
                 "summary": "Tickets as low as $121",
-                "numberAvailable": 4526,
+                "numberAvailable": 4496,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/kansas-city-chiefs-tickets-kansas-city-geha-field-at-arrowhead-stadium-3-5-2026/production/6491112?wsUser=717"
@@ -16825,7 +17001,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -16883,7 +17059,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118257%3Foutcomes%3D0ML84695700_1",
                         "text": "Home Bet",
@@ -16915,7 +17091,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118257%3Foutcomes%3D0ML84695700_3",
                         "text": "Away Bet",
@@ -17174,7 +17350,7 @@
     ],
     "provider": {
       "id": "100",
-      "name": "Draft Kings",
+      "name": "DraftKings",
       "priority": 1,
       "logos": [
         {
@@ -17190,7 +17366,7 @@
           ]
         }
       ],
-      "displayName": "Draft Kings"
+      "displayName": "DraftKings"
     }
   },
   "previousScoreboard": {
@@ -19904,18 +20080,6 @@
           {
             "language": "en-US",
             "rel": [
-              "highlights",
-              "desktop"
-            ],
-            "href": "https://www.espn.com/nfl/video?gameId=401873117",
-            "text": "Highlights",
-            "shortText": "Highlights",
-            "isExternal": false,
-            "isPremium": false
-          },
-          {
-            "language": "en-US",
-            "rel": [
               "pbp",
               "desktop",
               "event"
@@ -21667,14 +21831,14 @@
                 "region": "us"
               }
             ],
-            "highlights": [],
             "headlines": [
               {
                 "type": "Recap",
                 "description": "\u2014 Anthony Richardson sat on the bench and could not hold back tears as clock approached zero in his first win as a starter since 2024. Richardson stood up and draped a towel over his head...",
                 "shortLinkText": "Anthony Richardson throws 3 TD passes and Colts hand Eagles their first shutout in 9 years, 27-0"
               }
-            ]
+            ],
+            "highlights": []
           }
         ],
         "links": [
@@ -26469,14 +26633,14 @@
                 "region": "us"
               }
             ],
-            "highlights": [],
             "headlines": [
               {
                 "type": "Recap",
                 "description": "\u2014 Between cranes, scaffolding and temporary lights positioned in a tarped-off upper deck, Jacksonville's stadium hardly looked ready for primetime.",
                 "shortLinkText": "Jaguars lean on ground game and defense to beat Steelers 27-9 in a steady rain"
               }
-            ]
+            ],
+            "highlights": []
           }
         ],
         "links": [
