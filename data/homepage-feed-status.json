@@ -1,36 +1,41 @@
 {
-  "checkedAt": "2026-12-20T14:22:57.999042+00:00",
-  "workflowRun": "50636888844",
+  "checkedAt": "2026-12-20T18:46:48.532303+00:00",
+  "workflowRun": "50665191294",
   "ok": true,
   "refreshed": true,
   "refreshPasses": [
     {
-      "generatedAt": "2026-12-20T14:22:58.727Z",
-      "teamsWithHistory": 26,
-      "teamsMeetingSampleTarget": 20,
-      "fallbackSignalCount": 2,
-      "warnings": [
-        "Current rosters were refreshed. Multi-game form and position history will warm up on scheduled refreshes."
-      ]
-    },
-    {
-      "generatedAt": "2026-12-20T14:24:10.977Z",
-      "teamsWithHistory": 26,
-      "teamsMeetingSampleTarget": 20,
+      "generatedAt": "2026-12-20T18:46:49.186Z",
+      "teamsWithHistory": 10,
+      "teamsMeetingSampleTarget": 6,
       "fallbackSignalCount": 2,
       "warnings": []
     },
     {
-      "generatedAt": "2026-12-20T14:25:23.739Z",
-      "teamsWithHistory": 26,
-      "teamsMeetingSampleTarget": 20,
+      "generatedAt": "2026-12-20T18:47:59.498Z",
+      "teamsWithHistory": 10,
+      "teamsMeetingSampleTarget": 6,
       "fallbackSignalCount": 2,
       "warnings": []
     },
     {
-      "generatedAt": "2026-12-20T14:26:35.801Z",
-      "teamsWithHistory": 26,
-      "teamsMeetingSampleTarget": 20,
+      "generatedAt": "2026-12-20T18:49:09.317Z",
+      "teamsWithHistory": 10,
+      "teamsMeetingSampleTarget": 6,
+      "fallbackSignalCount": 2,
+      "warnings": []
+    },
+    {
+      "generatedAt": "2026-12-20T18:50:19.353Z",
+      "teamsWithHistory": 10,
+      "teamsMeetingSampleTarget": 6,
+      "fallbackSignalCount": 2,
+      "warnings": []
+    },
+    {
+      "generatedAt": "2026-12-20T18:51:29.485Z",
+      "teamsWithHistory": 10,
+      "teamsMeetingSampleTarget": 6,
       "fallbackSignalCount": 2,
       "warnings": []
     }
@@ -38,7 +43,7 @@
   "expectedSeason": 2026,
   "expectedSeasonType": 2,
   "expectedWeek": 15,
-  "previousGeneratedAt": "2026-12-20T13:33:46.639Z",
+  "previousGeneratedAt": "2026-12-20T14:26:35.801Z",
   "previousSeason": {
     "year": 2026,
     "type": 2,
@@ -92,8 +97,8 @@
     ],
     "note": "Small samples remain small samples. A missing player history is not evidence of zero production. Sample counts can include prior-season games under the existing agent policy."
   },
-  "generatedAt": "2026-12-20T14:26:35.801Z",
-  "validatedAt": "2026-12-20T14:26:42.659757+00:00",
+  "generatedAt": "2026-12-20T18:51:29.485Z",
+  "validatedAt": "2026-12-20T18:51:34.379500+00:00",
   "sourceGeneratedAt": null,
   "sourceTimestampStatus": "missing",
   "season": {
@@ -109,26 +114,10 @@
   "analysisInputs": {
     "historyReady": false,
     "targetRecentGamesPerTeam": 3,
-    "pregameTeams": 26,
-    "teamsWithHistory": 26,
-    "teamsMeetingSampleTarget": 20,
+    "pregameTeams": 10,
+    "teamsWithHistory": 10,
+    "teamsMeetingSampleTarget": 6,
     "teamSamples": {
-      "MIA": 3,
-      "GB": 3,
-      "IND": 2,
-      "TEN": 3,
-      "CLE": 3,
-      "NYG": 3,
-      "BAL": 2,
-      "PIT": 3,
-      "NO": 3,
-      "TB": 3,
-      "ATL": 3,
-      "WSH": 3,
-      "CIN": 3,
-      "CAR": 3,
-      "JAX": 3,
-      "HOU": 3,
       "NYJ": 2,
       "ARI": 2,
       "DEN": 3,
@@ -140,10 +129,10 @@
       "NE": 3,
       "KC": 3
     },
-    "playerPicks": 50,
-    "picksWithGameHistory": 50,
+    "playerPicks": 19,
+    "picksWithGameHistory": 19,
     "playersWithoutGameHistory": [],
-    "signalCount": 200,
+    "signalCount": 76,
     "fallbackSignalCount": 2,
     "sampleSeasons": [
       "2026"
@@ -151,32 +140,6 @@
     "note": "Small samples remain small samples. A missing player history is not evidence of zero production. Sample counts can include prior-season games under the existing agent policy."
   },
   "sampleSignals": [
-    {
-      "name": "De'Von Achane",
-      "team": "MIA",
-      "position": "RB",
-      "score": 79,
-      "baselineAvailable": false,
-      "recentGames": [],
-      "signals": [
-        {
-          "label": "Opponent defense",
-          "detail": "GB has allowed 208.7 rushing yards per game across 3 recent samples."
-        },
-        {
-          "label": "Current form",
-          "detail": "Active current-roster player; game usage is still being established."
-        },
-        {
-          "label": "Team scheme",
-          "detail": "MIA's recent yardage mix is 73% passing and 27% rushing. The strongest recent non-QB production has come from WR."
-        },
-        {
-          "label": "Position history",
-          "detail": "Comparable RB groups averaged 265.7 scrimmage yards, 9.7 catches and 2 TD across 3 recent games vs GB."
-        }
-      ]
-    },
     {
       "name": "Patrick Mahomes",
       "team": "KC",
@@ -294,8 +257,5 @@
   ],
   "warnings": [],
   "historyWarmupComplete": false,
-  "analysisWarning": "History warm-up is incomplete; a fresh timestamp alone does not mean complete analysis.",
-  "partialRefresh": true,
-  "refreshWarning": "Homepage source returned HTTP 503",
-  "retainedValidatedSnapshot": true
+  "analysisWarning": "History warm-up is incomplete; a fresh timestamp alone does not mean complete analysis."
 }
