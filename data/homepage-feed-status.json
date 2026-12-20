@@ -1,49 +1,23 @@
 {
-  "checkedAt": "2026-12-20T18:46:48.532303+00:00",
-  "workflowRun": "50665191294",
+  "checkedAt": "2026-12-20T21:48:11.628956+00:00",
+  "workflowRun": "50684353908",
   "ok": true,
   "refreshed": true,
   "refreshPasses": [
     {
-      "generatedAt": "2026-12-20T18:46:49.186Z",
-      "teamsWithHistory": 10,
-      "teamsMeetingSampleTarget": 6,
-      "fallbackSignalCount": 2,
-      "warnings": []
-    },
-    {
-      "generatedAt": "2026-12-20T18:47:59.498Z",
-      "teamsWithHistory": 10,
-      "teamsMeetingSampleTarget": 6,
-      "fallbackSignalCount": 2,
-      "warnings": []
-    },
-    {
-      "generatedAt": "2026-12-20T18:49:09.317Z",
-      "teamsWithHistory": 10,
-      "teamsMeetingSampleTarget": 6,
-      "fallbackSignalCount": 2,
-      "warnings": []
-    },
-    {
-      "generatedAt": "2026-12-20T18:50:19.353Z",
-      "teamsWithHistory": 10,
-      "teamsMeetingSampleTarget": 6,
-      "fallbackSignalCount": 2,
-      "warnings": []
-    },
-    {
-      "generatedAt": "2026-12-20T18:51:29.485Z",
-      "teamsWithHistory": 10,
-      "teamsMeetingSampleTarget": 6,
-      "fallbackSignalCount": 2,
-      "warnings": []
+      "generatedAt": "2026-12-20T21:48:12.305Z",
+      "teamsWithHistory": 4,
+      "teamsMeetingSampleTarget": 4,
+      "fallbackSignalCount": 1,
+      "warnings": [
+        "Current rosters were refreshed. Multi-game form and position history will warm up on scheduled refreshes."
+      ]
     }
   ],
   "expectedSeason": 2026,
   "expectedSeasonType": 2,
   "expectedWeek": 15,
-  "previousGeneratedAt": "2026-12-20T14:26:35.801Z",
+  "previousGeneratedAt": "2026-12-20T18:51:29.485Z",
   "previousSeason": {
     "year": 2026,
     "type": 2,
@@ -54,64 +28,6 @@
   },
   "previousResultCount": 12,
   "previousAnalysisInputs": {
-    "historyReady": false,
-    "targetRecentGamesPerTeam": 3,
-    "pregameTeams": 26,
-    "teamsWithHistory": 26,
-    "teamsMeetingSampleTarget": 20,
-    "teamSamples": {
-      "MIA": 3,
-      "GB": 3,
-      "IND": 2,
-      "TEN": 3,
-      "CLE": 3,
-      "NYG": 3,
-      "BAL": 2,
-      "PIT": 3,
-      "NO": 3,
-      "TB": 3,
-      "ATL": 3,
-      "WSH": 3,
-      "CIN": 3,
-      "CAR": 3,
-      "JAX": 3,
-      "HOU": 3,
-      "NYJ": 2,
-      "ARI": 2,
-      "DEN": 3,
-      "LV": 2,
-      "DAL": 2,
-      "LAR": 3,
-      "DET": 3,
-      "MIN": 3,
-      "NE": 3,
-      "KC": 3
-    },
-    "playerPicks": 50,
-    "picksWithGameHistory": 50,
-    "playersWithoutGameHistory": [],
-    "signalCount": 200,
-    "fallbackSignalCount": 2,
-    "sampleSeasons": [
-      "2026"
-    ],
-    "note": "Small samples remain small samples. A missing player history is not evidence of zero production. Sample counts can include prior-season games under the existing agent policy."
-  },
-  "generatedAt": "2026-12-20T18:51:29.485Z",
-  "validatedAt": "2026-12-20T18:51:34.379500+00:00",
-  "sourceGeneratedAt": null,
-  "sourceTimestampStatus": "missing",
-  "season": {
-    "year": 2026,
-    "type": 2,
-    "typeName": "Regular Season",
-    "slug": "regular-season",
-    "week": 15,
-    "label": "2026 Regular Season \u00b7 Week 15"
-  },
-  "gameCount": 16,
-  "resultCount": 12,
-  "analysisInputs": {
     "historyReady": false,
     "targetRecentGamesPerTeam": 3,
     "pregameTeams": 10,
@@ -134,6 +50,42 @@
     "playersWithoutGameHistory": [],
     "signalCount": 76,
     "fallbackSignalCount": 2,
+    "sampleSeasons": [
+      "2026"
+    ],
+    "note": "Small samples remain small samples. A missing player history is not evidence of zero production. Sample counts can include prior-season games under the existing agent policy."
+  },
+  "generatedAt": "2026-12-20T21:48:12.305Z",
+  "validatedAt": "2026-12-20T21:48:21.297182+00:00",
+  "sourceGeneratedAt": null,
+  "sourceTimestampStatus": "missing",
+  "season": {
+    "year": 2026,
+    "type": 2,
+    "typeName": "Regular Season",
+    "slug": "regular-season",
+    "week": 15,
+    "label": "2026 Regular Season \u00b7 Week 15"
+  },
+  "gameCount": 16,
+  "resultCount": 43,
+  "analysisInputs": {
+    "historyReady": true,
+    "targetRecentGamesPerTeam": 3,
+    "pregameTeams": 4,
+    "teamsWithHistory": 4,
+    "teamsMeetingSampleTarget": 4,
+    "teamSamples": {
+      "DET": 3,
+      "MIN": 3,
+      "NE": 3,
+      "KC": 3
+    },
+    "playerPicks": 7,
+    "picksWithGameHistory": 7,
+    "playersWithoutGameHistory": [],
+    "signalCount": 28,
+    "fallbackSignalCount": 1,
     "sampleSeasons": [
       "2026"
     ],
@@ -255,7 +207,8 @@
       ]
     }
   ],
-  "warnings": [],
-  "historyWarmupComplete": false,
-  "analysisWarning": "History warm-up is incomplete; a fresh timestamp alone does not mean complete analysis."
+  "warnings": [
+    "Current rosters were refreshed. Multi-game form and position history will warm up on scheduled refreshes."
+  ],
+  "historyWarmupComplete": true
 }
