@@ -1,21 +1,23 @@
 {
-  "checkedAt": "2026-12-21T01:31:27.640987+00:00",
-  "workflowRun": "50707993045",
+  "checkedAt": "2026-12-21T05:57:02.844129+00:00",
+  "workflowRun": "50739017989",
   "ok": true,
   "refreshed": true,
   "refreshPasses": [
     {
-      "generatedAt": "2026-12-21T01:31:28.374Z",
+      "generatedAt": "2026-12-21T05:57:03.471Z",
       "teamsWithHistory": 2,
       "teamsMeetingSampleTarget": 2,
       "fallbackSignalCount": 1,
-      "warnings": []
+      "warnings": [
+        "Current rosters were refreshed. Multi-game form and position history will warm up on scheduled refreshes."
+      ]
     }
   ],
   "expectedSeason": 2026,
   "expectedSeasonType": 2,
   "expectedWeek": 15,
-  "previousGeneratedAt": "2026-12-20T22:16:18.846Z",
+  "previousGeneratedAt": "2026-12-21T01:31:28.374Z",
   "previousSeason": {
     "year": 2026,
     "type": 2,
@@ -24,31 +26,29 @@
     "week": 15,
     "label": "2026 Regular Season \u00b7 Week 15"
   },
-  "previousResultCount": 43,
+  "previousResultCount": 55,
   "previousAnalysisInputs": {
     "historyReady": true,
     "targetRecentGamesPerTeam": 3,
-    "pregameTeams": 4,
-    "teamsWithHistory": 4,
-    "teamsMeetingSampleTarget": 4,
+    "pregameTeams": 2,
+    "teamsWithHistory": 2,
+    "teamsMeetingSampleTarget": 2,
     "teamSamples": {
-      "DET": 3,
-      "MIN": 3,
       "NE": 3,
       "KC": 3
     },
-    "playerPicks": 7,
-    "picksWithGameHistory": 7,
+    "playerPicks": 3,
+    "picksWithGameHistory": 3,
     "playersWithoutGameHistory": [],
-    "signalCount": 28,
+    "signalCount": 12,
     "fallbackSignalCount": 1,
     "sampleSeasons": [
       "2026"
     ],
     "note": "Small samples remain small samples. A missing player history is not evidence of zero production. Sample counts can include prior-season games under the existing agent policy."
   },
-  "generatedAt": "2026-12-21T01:31:28.374Z",
-  "validatedAt": "2026-12-21T01:31:34.978652+00:00",
+  "generatedAt": "2026-12-21T05:57:03.471Z",
+  "validatedAt": "2026-12-21T05:57:11.471591+00:00",
   "sourceGeneratedAt": null,
   "sourceTimestampStatus": "missing",
   "season": {
@@ -60,7 +60,7 @@
     "label": "2026 Regular Season \u00b7 Week 15"
   },
   "gameCount": 16,
-  "resultCount": 55,
+  "resultCount": 59,
   "analysisInputs": {
     "historyReady": true,
     "targetRecentGamesPerTeam": 3,
@@ -197,6 +197,8 @@
       ]
     }
   ],
-  "warnings": [],
+  "warnings": [
+    "Current rosters were refreshed. Multi-game form and position history will warm up on scheduled refreshes."
+  ],
   "historyWarmupComplete": true
 }
