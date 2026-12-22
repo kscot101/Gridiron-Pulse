@@ -1,24 +1,21 @@
 {
-  "checkedAt": "2026-12-22T00:24:26.153469+00:00",
-  "workflowRun": "50934574424",
+  "checkedAt": "2026-12-22T06:59:20.317978+00:00",
+  "workflowRun": "50995474747",
   "ok": true,
   "refreshed": true,
   "refreshPasses": [
     {
-      "generatedAt": "2026-12-22T00:24:26.806Z",
-      "teamsWithHistory": 2,
-      "teamsMeetingSampleTarget": 2,
-      "fallbackSignalCount": 1,
-      "warnings": [
-        "Current roster unavailable for TEN: HTTP 404 from site.api.espn.com: {\"code\":404,\"message\":\"Roster information not found for sport 'football' league 'nfl' and team '10'\"}",
-        "Current rosters were refreshed. Multi-game form and position history will warm up on scheduled refreshes."
-      ]
+      "generatedAt": "2026-12-22T06:59:20.955Z",
+      "teamsWithHistory": 0,
+      "teamsMeetingSampleTarget": 0,
+      "fallbackSignalCount": 0,
+      "warnings": []
     }
   ],
   "expectedSeason": 2026,
   "expectedSeasonType": 2,
   "expectedWeek": 15,
-  "previousGeneratedAt": "2026-12-21T19:08:13.891Z",
+  "previousGeneratedAt": "2026-12-22T00:24:26.806Z",
   "previousSeason": {
     "year": 2026,
     "type": 2,
@@ -38,18 +35,18 @@
       "NE": 3,
       "KC": 3
     },
-    "playerPicks": 3,
-    "picksWithGameHistory": 3,
+    "playerPicks": 4,
+    "picksWithGameHistory": 4,
     "playersWithoutGameHistory": [],
-    "signalCount": 12,
+    "signalCount": 16,
     "fallbackSignalCount": 1,
     "sampleSeasons": [
       "2026"
     ],
     "note": "Small samples remain small samples. A missing player history is not evidence of zero production. Sample counts can include prior-season games under the existing agent policy."
   },
-  "generatedAt": "2026-12-22T00:24:26.806Z",
-  "validatedAt": "2026-12-22T00:24:32.986414+00:00",
+  "generatedAt": "2026-12-22T06:59:20.955Z",
+  "validatedAt": "2026-12-22T06:59:26.197877+00:00",
   "sourceGeneratedAt": null,
   "sourceTimestampStatus": "missing",
   "season": {
@@ -61,25 +58,20 @@
     "label": "2026 Regular Season \u00b7 Week 15"
   },
   "gameCount": 16,
-  "resultCount": 59,
+  "resultCount": 63,
   "analysisInputs": {
     "historyReady": true,
     "targetRecentGamesPerTeam": 3,
-    "pregameTeams": 2,
-    "teamsWithHistory": 2,
-    "teamsMeetingSampleTarget": 2,
-    "teamSamples": {
-      "NE": 3,
-      "KC": 3
-    },
-    "playerPicks": 4,
-    "picksWithGameHistory": 4,
+    "pregameTeams": 0,
+    "teamsWithHistory": 0,
+    "teamsMeetingSampleTarget": 0,
+    "teamSamples": {},
+    "playerPicks": 0,
+    "picksWithGameHistory": 0,
     "playersWithoutGameHistory": [],
-    "signalCount": 16,
-    "fallbackSignalCount": 1,
-    "sampleSeasons": [
-      "2026"
-    ],
+    "signalCount": 0,
+    "fallbackSignalCount": 0,
+    "sampleSeasons": [],
     "note": "Small samples remain small samples. A missing player history is not evidence of zero production. Sample counts can include prior-season games under the existing agent policy."
   },
   "sampleSignals": [
@@ -198,9 +190,6 @@
       ]
     }
   ],
-  "warnings": [
-    "Current roster unavailable for TEN: HTTP 404 from site.api.espn.com: {\"code\":404,\"message\":\"Roster information not found for sport 'football' league 'nfl' and team '10'\"}",
-    "Current rosters were refreshed. Multi-game form and position history will warm up on scheduled refreshes."
-  ],
+  "warnings": [],
   "historyWarmupComplete": true
 }
