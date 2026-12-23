@@ -1,20 +1,23 @@
 {
   "version": "workload-trial-1",
-  "generatedAt": "2026-12-23T05:25:01.657229+00:00",
-  "analysisGeneratedAt": "2026-12-23T02:31:42.524Z",
-  "analysisSourceGeneratedAt": "2026-12-23T02:31:42.524Z",
+  "generatedAt": "2026-12-23T06:24:23.497575+00:00",
+  "analysisGeneratedAt": "2026-12-23T06:21:07.101Z",
+  "analysisSourceGeneratedAt": "2026-12-23T06:21:07.101Z",
   "season": 2026,
-  "week": 15,
+  "week": 16,
   "trialOnly": true,
   "autoPromoted": false,
-  "newCaptures": 0,
+  "newCaptures": 60,
   "baselineFresh": false,
   "warnings": [
-    "Current analysis failed freshness/slate validation. No new forecasts captured; existing records still evaluated.",
-    "No eligible upcoming players; existing forecasts will still be graded.",
     "Existing v2.1 feed stale or missing; no new v2.1 comparisons captured this run."
   ],
-  "skipped": [],
+  "skipped": [
+    {
+      "name": "Sonny Styles",
+      "reason": "Unresolved athlete ID/position"
+    }
+  ],
   "calibration": {
     "version": "workload-trial-1",
     "parameters": {
@@ -37690,6 +37693,1629 @@
       "sourceHash": "19e7a6944b232b1bae33ca0d7ce2d3bbc6f296130d3980312d14b61b8167424c",
       "recordedAt": "2026-12-18T16:51:28.435963+00:00",
       "forecastHash": "59e494ae10fbf68c54ed664b8ebbe54af88965d8bb5448a643fb8d8d3f003945"
+    },
+    {
+      "athleteId": "4432577",
+      "player_id": "00-0039163",
+      "position": "QB",
+      "team": "HOU",
+      "opponent": "PHI",
+      "playerName": "C.J. Stroud",
+      "gameId": "401873140",
+      "kickoff": "2026-12-25T01:15Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873140|4432577|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 254.3,
+        "passing_tds": 2.06,
+        "rushing_yards": 14.1
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.294926+00:00",
+      "forecastHash": "c10f20437eead29d38a78cfbcadef66828da4e2e055d9cb7c47295a658a6cd5b"
+    },
+    {
+      "athleteId": "4258173",
+      "player_id": "00-0036554",
+      "position": "WR",
+      "team": "HOU",
+      "opponent": "PHI",
+      "playerName": "Nico Collins",
+      "gameId": "401873140",
+      "kickoff": "2026-12-25T01:15Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873140|4258173|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "targets": 7.6,
+        "receptions": 4.8,
+        "receiving_yards": 58.4,
+        "receiving_tds": 0.36
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 12,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.329340+00:00",
+      "forecastHash": "582d7222076c0f5cd2ddf32c397e1983d940f15fa6dc848347a1194f77974bfc"
+    },
+    {
+      "athleteId": "3929630",
+      "player_id": "00-0034844",
+      "position": "RB",
+      "team": "PHI",
+      "opponent": "HOU",
+      "playerName": "Saquon Barkley",
+      "gameId": "401873140",
+      "kickoff": "2026-12-25T01:15Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873140|3929630|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "carries": 11.1,
+        "rushing_yards": 47.1,
+        "receptions": 0.8,
+        "receiving_yards": 6.4,
+        "scrimmage_yards": 53.5,
+        "scrimmage_tds": 0.53
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 12,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.363349+00:00",
+      "forecastHash": "7975d342edae23fbf5db128a66af9c0b1ab295880b71c245344f48c961bdf0aa"
+    },
+    {
+      "athleteId": "4036378",
+      "player_id": "00-0036264",
+      "position": "QB",
+      "team": "GB",
+      "opponent": "CHI",
+      "playerName": "Jordan Love",
+      "gameId": "401873141",
+      "kickoff": "2026-12-25T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873141|4036378|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 267.0,
+        "passing_tds": 1.98,
+        "rushing_yards": 6.3
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.397372+00:00",
+      "forecastHash": "8ff32ff61a25b5c575c5e68aaf984efc45808e6d0ce10e59d4fbc25fb45aea55"
+    },
+    {
+      "athleteId": "4431611",
+      "player_id": "00-0039918",
+      "position": "QB",
+      "team": "CHI",
+      "opponent": "GB",
+      "playerName": "Caleb Williams",
+      "gameId": "401873141",
+      "kickoff": "2026-12-25T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873141|4431611|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 268.1,
+        "passing_tds": 1.72,
+        "rushing_yards": 16.7
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 11,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.431102+00:00",
+      "forecastHash": "59514214a77b622929ea117b671a22037699e62ef7280ee7db8855f072dd380c"
+    },
+    {
+      "athleteId": "4248528",
+      "player_id": "00-0038124",
+      "position": "WR",
+      "team": "GB",
+      "opponent": "CHI",
+      "playerName": "Christian Watson",
+      "gameId": "401873141",
+      "kickoff": "2026-12-25T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873141|4248528|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "targets": 8.0,
+        "receptions": 5.2,
+        "receiving_yards": 72.7,
+        "receiving_tds": 0.45
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.464995+00:00",
+      "forecastHash": "445c17f7ef12919867fb34e905b4cbe53620d0dfc1a0db580f8951a3e73111ef"
+    },
+    {
+      "athleteId": "4259545",
+      "player_id": "00-0036275",
+      "position": "RB",
+      "team": "CHI",
+      "opponent": "GB",
+      "playerName": "D'Andre Swift",
+      "gameId": "401873141",
+      "kickoff": "2026-12-25T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873141|4259545|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "carries": 14.9,
+        "rushing_yards": 51.3,
+        "receptions": 2.7,
+        "receiving_yards": 21.3,
+        "scrimmage_yards": 72.7,
+        "scrimmage_tds": 0.81
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 13,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.499043+00:00",
+      "forecastHash": "54f5cebb07dd548d91cfe4a9538b4d75a77fdfbeb775bfda2bed869d21c3c1d2"
+    },
+    {
+      "athleteId": "3918298",
+      "player_id": "00-0034857",
+      "position": "QB",
+      "team": "BUF",
+      "opponent": "DEN",
+      "playerName": "Josh Allen",
+      "gameId": "401873142",
+      "kickoff": "2026-12-25T21:30Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873142|3918298|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 230.4,
+        "passing_tds": 1.67,
+        "rushing_yards": 29.3
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.533729+00:00",
+      "forecastHash": "d7ee5ac7992bd29e78588bf1f69949ed4be1691bae7d4582ce8f6b5ee83d88f2"
+    },
+    {
+      "athleteId": "4426338",
+      "player_id": "00-0039732",
+      "position": "QB",
+      "team": "DEN",
+      "opponent": "BUF",
+      "playerName": "Bo Nix",
+      "gameId": "401873142",
+      "kickoff": "2026-12-25T21:30Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873142|4426338|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 246.3,
+        "passing_tds": 1.57,
+        "rushing_yards": 15.7
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.571445+00:00",
+      "forecastHash": "637673b2bba19a202bed36bd7e6837a8f8965cddac64175255991c8be99dc67b"
+    },
+    {
+      "athleteId": "4379399",
+      "player_id": "00-0037248",
+      "position": "RB",
+      "team": "BUF",
+      "opponent": "DEN",
+      "playerName": "James Cook III",
+      "gameId": "401873142",
+      "kickoff": "2026-12-25T21:30Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873142|4379399|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "carries": 21.6,
+        "rushing_yards": 100.8,
+        "receptions": 1.3,
+        "receiving_yards": 8.6,
+        "scrimmage_yards": 109.4,
+        "scrimmage_tds": 0.83
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.609269+00:00",
+      "forecastHash": "4256c62ca21bc94ebae468fc2ff0550c90fb4122ebf193a909ad31bc1f930b50"
+    },
+    {
+      "athleteId": "4600981",
+      "player_id": "00-0040134",
+      "position": "WR",
+      "team": "DEN",
+      "opponent": "BUF",
+      "playerName": "Pat Bryant",
+      "gameId": "401873142",
+      "kickoff": "2026-12-25T21:30Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873142|4600981|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "targets": 5.2,
+        "receptions": 3.7,
+        "receiving_yards": 49.0,
+        "receiving_tds": 0.36
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 10,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.644107+00:00",
+      "forecastHash": "8ad78014c7da0bb5b56083f17fb63bbf7f9b1c538a911f035e4caec392ffb2ce"
+    },
+    {
+      "athleteId": "12483",
+      "player_id": "00-0026498",
+      "position": "QB",
+      "team": "LAR",
+      "opponent": "SEA",
+      "playerName": "Matthew Stafford",
+      "gameId": "401873143",
+      "kickoff": "2026-12-26T01:15Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873143|12483|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 191.6,
+        "passing_tds": 1.31,
+        "rushing_yards": 5.8
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.680344+00:00",
+      "forecastHash": "d73fd897f8af1f0ca7955071105c1d447e4aa0fa6f00ccbb3c4dad73e281fea7"
+    },
+    {
+      "athleteId": "3912547",
+      "player_id": "00-0034869",
+      "position": "QB",
+      "team": "SEA",
+      "opponent": "LAR",
+      "playerName": "Sam Darnold",
+      "gameId": "401873143",
+      "kickoff": "2026-12-26T01:15Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873143|3912547|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 180.0,
+        "passing_tds": 1.25,
+        "rushing_yards": 7.3
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 11,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.715009+00:00",
+      "forecastHash": "99696a2273a0770eef923561436c620e98231f40f5604bc6d94ebc8f1195fe42"
+    },
+    {
+      "athleteId": "4429096",
+      "player_id": "00-0039738",
+      "position": "RB",
+      "team": "LAR",
+      "opponent": "SEA",
+      "playerName": "Blake Corum",
+      "gameId": "401873143",
+      "kickoff": "2026-12-26T01:15Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873143|4429096|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "carries": 18.1,
+        "rushing_yards": 103.5,
+        "receptions": 1.5,
+        "receiving_yards": 10.3,
+        "scrimmage_yards": 113.8,
+        "scrimmage_tds": 0.7
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.749667+00:00",
+      "forecastHash": "081362c2a168db09d8fe6b555083c78701edcac1864863f1879b71db8417568f"
+    },
+    {
+      "athleteId": "4430878",
+      "player_id": "00-0038543",
+      "position": "WR",
+      "team": "SEA",
+      "opponent": "LAR",
+      "playerName": "Jaxon Smith-Njigba",
+      "gameId": "401873143",
+      "kickoff": "2026-12-26T01:15Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873143|4430878|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "targets": 8.9,
+        "receptions": 6.0,
+        "receiving_yards": 93.0,
+        "receiving_tds": 0.62
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.784344+00:00",
+      "forecastHash": "36826c9e93a688a61b1e9f5fc88e2d02ab84a5eab483bb7e65725ea78eb1d275"
+    },
+    {
+      "athleteId": "3915511",
+      "player_id": "00-0036442",
+      "position": "QB",
+      "team": "CIN",
+      "opponent": "IND",
+      "playerName": "Joe Burrow",
+      "gameId": "401873145",
+      "kickoff": "2026-12-26T21:30Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873145|3915511|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 289.1,
+        "passing_tds": 1.95,
+        "rushing_yards": 12.3
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.819069+00:00",
+      "forecastHash": "4bbde63b0213fc96edfb743d7e8674fea0fa29ebea41d637d6153648e45a4ed7"
+    },
+    {
+      "athleteId": "4429084",
+      "player_id": "00-0039164",
+      "position": "QB",
+      "team": "IND",
+      "opponent": "CIN",
+      "playerName": "Anthony Richardson Sr.",
+      "gameId": "401873145",
+      "kickoff": "2026-12-26T21:30Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873145|4429084|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 93.4,
+        "passing_tds": 0.55,
+        "rushing_yards": 25.3
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 5,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.853417+00:00",
+      "forecastHash": "c394f6ad5192b53ee894b3207a3477794305c48dff7a4628d5c5e3da77ee3b4e"
+    },
+    {
+      "athleteId": "4362628",
+      "player_id": "00-0036900",
+      "position": "WR",
+      "team": "CIN",
+      "opponent": "IND",
+      "playerName": "Ja'Marr Chase",
+      "gameId": "401873145",
+      "kickoff": "2026-12-26T21:30Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873145|4362628|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "targets": 12.9,
+        "receptions": 8.2,
+        "receiving_yards": 112.4,
+        "receiving_tds": 0.49
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.887874+00:00",
+      "forecastHash": "34c8a761218de42e588afaf4283e2836ad9aaca3d6a4e8a0f964898de8eef539"
+    },
+    {
+      "athleteId": "4242335",
+      "player_id": "00-0036223",
+      "position": "RB",
+      "team": "IND",
+      "opponent": "CIN",
+      "playerName": "Jonathan Taylor",
+      "gameId": "401873145",
+      "kickoff": "2026-12-26T21:30Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873145|4242335|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "carries": 16.1,
+        "rushing_yards": 66.0,
+        "receptions": 3.5,
+        "receiving_yards": 23.7,
+        "scrimmage_yards": 89.7,
+        "scrimmage_tds": 0.55
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.924013+00:00",
+      "forecastHash": "88bdb1ca46dcb028db51b1aea62541a2ac6fbc38bb4d481ad597e3b4e253425f"
+    },
+    {
+      "athleteId": "4426348",
+      "player_id": "00-0039910",
+      "position": "QB",
+      "team": "WAS",
+      "opponent": "MIN",
+      "playerName": "Jayden Daniels",
+      "gameId": "401873147",
+      "kickoff": "2026-12-27T01:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873147|4426348|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 181.9,
+        "passing_tds": 1.02,
+        "rushing_yards": 26.8
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 12,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.958285+00:00",
+      "forecastHash": "302a560331a3b746654b4a61f7143ef66178ac2c7ab9240d77ace526386f996d"
+    },
+    {
+      "athleteId": "14880",
+      "player_id": "00-0029604",
+      "position": "QB",
+      "team": "MIN",
+      "opponent": "WAS",
+      "playerName": "Kirk Cousins",
+      "gameId": "401873147",
+      "kickoff": "2026-12-27T01:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873147|14880|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 254.9,
+        "passing_tds": 1.42,
+        "rushing_yards": 8.4
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 6,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:57.992332+00:00",
+      "forecastHash": "2e1ba32e9b8724e0ec8db3f08f4d1f0d587157026773e25fda7be76fa3d73d0f"
+    },
+    {
+      "athleteId": "4262921",
+      "player_id": "00-0036322",
+      "position": "WR",
+      "team": "MIN",
+      "opponent": "WAS",
+      "playerName": "Justin Jefferson",
+      "gameId": "401873147",
+      "kickoff": "2026-12-27T01:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873147|4262921|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "targets": 12.2,
+        "receptions": 7.6,
+        "receiving_yards": 89.8,
+        "receiving_tds": 0.47
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 13,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.026656+00:00",
+      "forecastHash": "75be0a8700e87120095078c78c673c8c1ec60fc0ed719fcebec26b3452b44a47"
+    },
+    {
+      "athleteId": "3052587",
+      "player_id": "00-0034855",
+      "position": "QB",
+      "team": "TB",
+      "opponent": "ATL",
+      "playerName": "Baker Mayfield",
+      "gameId": "401873146",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873146|3052587|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 193.4,
+        "passing_tds": 1.15,
+        "rushing_yards": 14.0
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 11,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.060591+00:00",
+      "forecastHash": "c1427f67d670e0b05c4d5d0eab074c746163c653961b387306f1747c76d62816"
+    },
+    {
+      "athleteId": "14012",
+      "player_id": "00-0027973",
+      "position": "QB",
+      "team": "ATL",
+      "opponent": "TB",
+      "playerName": "Andy Dalton",
+      "gameId": "401873146",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873146|14012|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 233.6,
+        "passing_tds": 1.55,
+        "rushing_yards": 7.9
+      },
+      "historyGames": 3,
+      "currentSeasonGames": 3,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.094625+00:00",
+      "forecastHash": "9bfa48c2ce9ea94d0fbadc57c195038cb5801dc4474b32b8fd1a55955a7a9978"
+    },
+    {
+      "athleteId": "4430871",
+      "player_id": "00-0038951",
+      "position": "RB",
+      "team": "TB",
+      "opponent": "ATL",
+      "playerName": "Sean Tucker",
+      "gameId": "401873146",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873146|4430871|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "carries": 6.3,
+        "rushing_yards": 27.3,
+        "receptions": 0.3,
+        "receiving_yards": 2.3,
+        "scrimmage_yards": 29.6,
+        "scrimmage_tds": 0.3
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 6,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.128828+00:00",
+      "forecastHash": "45fad0cacfeff0e18de755a4d702c67c7f370c126f26b6b0074f8645032b1cb8"
+    },
+    {
+      "athleteId": "4361409",
+      "player_id": "00-0037741",
+      "position": "WR",
+      "team": "ATL",
+      "opponent": "TB",
+      "playerName": "Jahan Dotson",
+      "gameId": "401873146",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873146|4361409|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "targets": 4.4,
+        "receptions": 2.6,
+        "receiving_yards": 40.6,
+        "receiving_tds": 0.21
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 12,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.163291+00:00",
+      "forecastHash": "516b99b03ad149332ec0639abf58c7f50f3ea599d291a5174a315b6e7ef3bb6e"
+    },
+    {
+      "athleteId": "4038941",
+      "player_id": "00-0036355",
+      "position": "QB",
+      "team": "LAC",
+      "opponent": "MIA",
+      "playerName": "Justin Herbert",
+      "gameId": "401873150",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873150|4038941|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 204.3,
+        "passing_tds": 1.05,
+        "rushing_yards": 24.6
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 13,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.197507+00:00",
+      "forecastHash": "483ad7e077026380fb0f85a19a64109aff9d1b1c0b8abd74cc1f8452f5fd0ec6"
+    },
+    {
+      "athleteId": "4433971",
+      "player_id": "00-0040014",
+      "position": "QB",
+      "team": "MIA",
+      "opponent": "LAC",
+      "playerName": "Kyle McCord",
+      "gameId": "401873150",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873150|4433971|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 188.0,
+        "passing_tds": 0.83,
+        "rushing_yards": 8.4
+      },
+      "historyGames": 5,
+      "currentSeasonGames": 5,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.232086+00:00",
+      "forecastHash": "fed1c959422974c590b588540343d9b9d54e68a98a3dbdbb4a74f61fbddf1ddc"
+    },
+    {
+      "athleteId": "4685382",
+      "player_id": "00-0040666",
+      "position": "RB",
+      "team": "LAC",
+      "opponent": "MIA",
+      "playerName": "Omarion Hampton",
+      "gameId": "401873150",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873150|4685382|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "carries": 15.5,
+        "rushing_yards": 65.1,
+        "receptions": 1.4,
+        "receiving_yards": 8.8,
+        "scrimmage_yards": 73.8,
+        "scrimmage_tds": 0.46
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.266870+00:00",
+      "forecastHash": "b9ee80259b1cc850f3abc66c1c527f26a4b3ac6a3d4ab737c9027426a9fa8a4e"
+    },
+    {
+      "athleteId": "4869645",
+      "player_id": "00-0041523",
+      "position": "WR",
+      "team": "MIA",
+      "opponent": "LAC",
+      "playerName": "Caleb Douglas",
+      "gameId": "401873150",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873150|4869645|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "targets": 6.5,
+        "receptions": 3.7,
+        "receiving_yards": 50.5,
+        "receiving_tds": 0.24
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 11,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.301484+00:00",
+      "forecastHash": "3d945e9ec2592463878c6459a18099f146f4c6a91a3e47a5cb40635e5e9320ef"
+    },
+    {
+      "athleteId": "4430841",
+      "player_id": "00-0041561",
+      "position": "QB",
+      "team": "ARI",
+      "opponent": "NO",
+      "playerName": "Carson Beck",
+      "gameId": "401873148",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873148|4430841|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 154.8,
+        "passing_tds": 0.99,
+        "rushing_yards": 6.0
+      },
+      "historyGames": 2,
+      "currentSeasonGames": 2,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.336051+00:00",
+      "forecastHash": "27227434750f0f56fb439d8f4bbc42a83151fa505731f881e8818f240c841ebb"
+    },
+    {
+      "athleteId": "4426339",
+      "player_id": "00-0039376",
+      "position": "QB",
+      "team": "NO",
+      "opponent": "ARI",
+      "playerName": "Spencer Rattler",
+      "gameId": "401873148",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873148|4426339|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 163.4,
+        "passing_tds": 0.91,
+        "rushing_yards": 12.4
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 4,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.370525+00:00",
+      "forecastHash": "7dc0f6998e348a1f27b583dc1bc601c8d6dad36e528b81ade102141132036ab0"
+    },
+    {
+      "athleteId": "4373626",
+      "player_id": "00-0037263",
+      "position": "RB",
+      "team": "ARI",
+      "opponent": "NO",
+      "playerName": "Tyler Allgeier",
+      "gameId": "401873148",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873148|4373626|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "carries": 14.0,
+        "rushing_yards": 64.3,
+        "receptions": 1.6,
+        "receiving_yards": 11.8,
+        "scrimmage_yards": 76.1,
+        "scrimmage_tds": 0.41
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.405031+00:00",
+      "forecastHash": "1469d05c192e4a9890532b8f3d59cd233e82981fea503232cee87cb8ddf007c0"
+    },
+    {
+      "athleteId": "4361370",
+      "player_id": "00-0037239",
+      "position": "WR",
+      "team": "NO",
+      "opponent": "ARI",
+      "playerName": "Chris Olave",
+      "gameId": "401873148",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873148|4361370|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "targets": 9.5,
+        "receptions": 5.6,
+        "receiving_yards": 80.4,
+        "receiving_tds": 0.36
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.439536+00:00",
+      "forecastHash": "40310c61f30308aa33c0bdff080fee8f8acd8915b09d55b8899a4f8c17726586"
+    },
+    {
+      "athleteId": "4240391",
+      "player_id": "00-0038476",
+      "position": "QB",
+      "team": "NE",
+      "opponent": "NYJ",
+      "playerName": "Tommy DeVito",
+      "gameId": "401873151",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873151|4240391|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 138.4,
+        "passing_tds": 0.9,
+        "rushing_yards": 10.8
+      },
+      "historyGames": 7,
+      "currentSeasonGames": 7,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.473432+00:00",
+      "forecastHash": "33d4627e0d1d50b747aef56af25e24d1deb78c838f63bc508ef36baadd5d31d1"
+    },
+    {
+      "athleteId": "15864",
+      "player_id": "00-0030565",
+      "position": "QB",
+      "team": "NYJ",
+      "opponent": "NE",
+      "playerName": "Geno Smith",
+      "gameId": "401873151",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873151|15864|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 212.4,
+        "passing_tds": 1.37,
+        "rushing_yards": 6.2
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.507530+00:00",
+      "forecastHash": "e3596c4d6f656397b7214aba3aef21659c212a2952dc57672b97757a941e1529"
+    },
+    {
+      "athleteId": "4361432",
+      "player_id": "00-0037816",
+      "position": "WR",
+      "team": "NE",
+      "opponent": "NYJ",
+      "playerName": "Romeo Doubs",
+      "gameId": "401873151",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873151|4361432|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "targets": 3.9,
+        "receptions": 2.5,
+        "receiving_yards": 35.5,
+        "receiving_tds": 0.21
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 9,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.541835+00:00",
+      "forecastHash": "cc08d91dd26f374f874d87fe20e6d3243ad7e58b80a75837f5dde57787574bb5"
+    },
+    {
+      "athleteId": "4685247",
+      "player_id": "00-0039794",
+      "position": "RB",
+      "team": "NYJ",
+      "opponent": "NE",
+      "playerName": "Braelon Allen",
+      "gameId": "401873151",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873151|4685247|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "carries": 15.4,
+        "rushing_yards": 73.8,
+        "receptions": 2.1,
+        "receiving_yards": 14.4,
+        "scrimmage_yards": 88.2,
+        "scrimmage_tds": 0.41
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.575651+00:00",
+      "forecastHash": "c3aa562053f4a87a00fe6244db0d842a817d7577f60a0bf009cba6a85ed2477c"
+    },
+    {
+      "athleteId": "4685720",
+      "player_id": "00-0039150",
+      "position": "QB",
+      "team": "CAR",
+      "opponent": "PIT",
+      "playerName": "Bryce Young",
+      "gameId": "401873144",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873144|4685720|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 262.6,
+        "passing_tds": 1.98,
+        "rushing_yards": 4.0
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.610418+00:00",
+      "forecastHash": "4bdb2e099ff51f3621a89c9479d39709c543582f25c6923f0ae85a3e4810771e"
+    },
+    {
+      "athleteId": "4241416",
+      "player_id": "00-0036555",
+      "position": "RB",
+      "team": "CAR",
+      "opponent": "PIT",
+      "playerName": "Chuba Hubbard",
+      "gameId": "401873144",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873144|4241416|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "carries": 22.2,
+        "rushing_yards": 110.2,
+        "receptions": 3.6,
+        "receiving_yards": 27.4,
+        "scrimmage_yards": 137.5,
+        "scrimmage_tds": 1.33
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.644368+00:00",
+      "forecastHash": "18bb30c2c024f32e65964cbf69670986787bf9876d2eb5499c2b3be8177de502"
+    },
+    {
+      "athleteId": "4047650",
+      "player_id": "00-0035640",
+      "position": "WR",
+      "team": "PIT",
+      "opponent": "CAR",
+      "playerName": "DK Metcalf",
+      "gameId": "401873144",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873144|4047650|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "targets": 5.8,
+        "receptions": 3.2,
+        "receiving_yards": 45.9,
+        "receiving_tds": 0.26
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.678535+00:00",
+      "forecastHash": "739631f9982bc5213ae86564d2c1f375f9ea3c937700147f2f5920e37da26e78"
+    },
+    {
+      "athleteId": "4432762",
+      "player_id": "00-0040668",
+      "position": "QB",
+      "team": "CLE",
+      "opponent": "BAL",
+      "playerName": "Shedeur Sanders",
+      "gameId": "401873149",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873149|4432762|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 140.9,
+        "passing_tds": 0.72,
+        "rushing_yards": 20.0
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 7,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.712982+00:00",
+      "forecastHash": "e47f05cca4c87a825d4162b2d072eabba6c44a63771dc54f989393fc4e631a1c"
+    },
+    {
+      "athleteId": "2578570",
+      "player_id": "00-0033119",
+      "position": "QB",
+      "team": "BAL",
+      "opponent": "CLE",
+      "playerName": "Jacoby Brissett",
+      "gameId": "401873149",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873149|2578570|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 238.8,
+        "passing_tds": 1.07,
+        "rushing_yards": 11.2
+      },
+      "historyGames": 5,
+      "currentSeasonGames": 5,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.747366+00:00",
+      "forecastHash": "d6b36d8e314372c23b8129ab747f9b59e9f2ff6e1c0eb5fe380f14b967731be9"
+    },
+    {
+      "athleteId": "5083076",
+      "player_id": "00-0040663",
+      "position": "TE",
+      "team": "CLE",
+      "opponent": "BAL",
+      "playerName": "Harold Fannin Jr.",
+      "gameId": "401873149",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873149|5083076|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "targets": 7.8,
+        "receptions": 6.0,
+        "receiving_yards": 67.2,
+        "receiving_tds": 0.32
+      },
+      "historyGames": 5,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.782129+00:00",
+      "forecastHash": "f4e52815f0ff987dbeea9560e968ba497c42af3e40016e36affa95f29f7005c0"
+    },
+    {
+      "athleteId": "4429615",
+      "player_id": "00-0039064",
+      "position": "WR",
+      "team": "BAL",
+      "opponent": "CLE",
+      "playerName": "Zay Flowers",
+      "gameId": "401873149",
+      "kickoff": "2026-12-27T18:00Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873149|4429615|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "targets": 8.2,
+        "receptions": 5.1,
+        "receiving_yards": 68.7,
+        "receiving_tds": 0.37
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 13,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.817006+00:00",
+      "forecastHash": "4b8c4220766b65c7bbb37779de252b3f1aab6fa8ab9e4f88ec37f21d7770c477"
+    },
+    {
+      "athleteId": "4688380",
+      "player_id": "00-0040676",
+      "position": "QB",
+      "team": "TEN",
+      "opponent": "LV",
+      "playerName": "Cam Ward",
+      "gameId": "401873152",
+      "kickoff": "2026-12-27T21:05Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873152|4688380|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 249.7,
+        "passing_tds": 1.57,
+        "rushing_yards": 20.4
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.859843+00:00",
+      "forecastHash": "a483f6b0aedf0f3f0c5a825b30298eb3d70ba8d5fa0b42e5152086542fd2c033"
+    },
+    {
+      "athleteId": "4837248",
+      "player_id": "00-0041562",
+      "position": "QB",
+      "team": "LV",
+      "opponent": "TEN",
+      "playerName": "Fernando Mendoza",
+      "gameId": "401873152",
+      "kickoff": "2026-12-27T21:05Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873152|4837248|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 179.1,
+        "passing_tds": 1.02,
+        "rushing_yards": 19.2
+      },
+      "historyGames": 6,
+      "currentSeasonGames": 6,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.894156+00:00",
+      "forecastHash": "26f28cce0745e95a9cfc33f7cb3178f6eed32ab3a794388bcf5228f1e463ab31"
+    },
+    {
+      "athleteId": "3916148",
+      "player_id": "00-0035261",
+      "position": "RB",
+      "team": "TEN",
+      "opponent": "LV",
+      "playerName": "Tony Pollard",
+      "gameId": "401873152",
+      "kickoff": "2026-12-27T21:05Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873152|3916148|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "carries": 22.0,
+        "rushing_yards": 96.5,
+        "receptions": 3.3,
+        "receiving_yards": 21.5,
+        "scrimmage_yards": 118.0,
+        "scrimmage_tds": 0.86
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.928342+00:00",
+      "forecastHash": "cd1a1edaca81d9011c14c3a65afabc93233c813cf1fb3fdcc7e52acfe4d3ae77"
+    },
+    {
+      "athleteId": "4890973",
+      "player_id": "00-0040122",
+      "position": "RB",
+      "team": "LV",
+      "opponent": "TEN",
+      "playerName": "Ashton Jeanty",
+      "gameId": "401873152",
+      "kickoff": "2026-12-27T21:05Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873152|4890973|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "carries": 10.1,
+        "rushing_yards": 36.7,
+        "receptions": 4.5,
+        "receiving_yards": 48.4,
+        "scrimmage_yards": 85.1,
+        "scrimmage_tds": 0.41
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.962680+00:00",
+      "forecastHash": "8ea28cbb906034399152d7ec5bc15454671e0acd8df1730672b5fe5fe9b181bd"
+    },
+    {
+      "athleteId": "4361741",
+      "player_id": "00-0037834",
+      "position": "QB",
+      "team": "SF",
+      "opponent": "KC",
+      "playerName": "Brock Purdy",
+      "gameId": "401873153",
+      "kickoff": "2026-12-27T21:25Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873153|4361741|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 277.5,
+        "passing_tds": 2.05,
+        "rushing_yards": 17.1
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 13,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:58.996691+00:00",
+      "forecastHash": "a1904bf16b8f20dd865709708f4e55fc8636aed79a6357b46d619506a5a33594"
+    },
+    {
+      "athleteId": "3139477",
+      "player_id": "00-0033873",
+      "position": "QB",
+      "team": "KC",
+      "opponent": "SF",
+      "playerName": "Patrick Mahomes",
+      "gameId": "401873153",
+      "kickoff": "2026-12-27T21:25Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873153|3139477|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 256.9,
+        "passing_tds": 1.74,
+        "rushing_yards": 11.6
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:59.031149+00:00",
+      "forecastHash": "5637ad445e3abd4b6bbe858cbf3ace58f643fd7cad8bbb15fa1fc170a73e92be"
+    },
+    {
+      "athleteId": "3117251",
+      "player_id": "00-0033280",
+      "position": "RB",
+      "team": "SF",
+      "opponent": "KC",
+      "playerName": "Christian McCaffrey",
+      "gameId": "401873153",
+      "kickoff": "2026-12-27T21:25Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873153|3117251|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "carries": 13.6,
+        "rushing_yards": 59.3,
+        "receptions": 4.2,
+        "receiving_yards": 49.5,
+        "scrimmage_yards": 108.8,
+        "scrimmage_tds": 0.75
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:59.065173+00:00",
+      "forecastHash": "63c6a9b5f31d3c5e0ad00691a4224f0904f28ccc323926782678c6fc3469f684"
+    },
+    {
+      "athleteId": "4567048",
+      "player_id": "00-0038134",
+      "position": "RB",
+      "team": "KC",
+      "opponent": "SF",
+      "playerName": "Kenneth Walker III",
+      "gameId": "401873153",
+      "kickoff": "2026-12-27T21:25Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873153|4567048|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "carries": 20.6,
+        "rushing_yards": 96.0,
+        "receptions": 2.8,
+        "receiving_yards": 19.9,
+        "scrimmage_yards": 115.9,
+        "scrimmage_tds": 0.99
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 11,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:59.099627+00:00",
+      "forecastHash": "492a193f112dd92f5afa106bf91b0bf502b0a7820f9a86aaac37a0bfd2c00346"
+    },
+    {
+      "athleteId": "2577417",
+      "player_id": "00-0033077",
+      "position": "QB",
+      "team": "DAL",
+      "opponent": "JAX",
+      "playerName": "Dak Prescott",
+      "gameId": "401873154",
+      "kickoff": "2026-12-28T01:20Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873154|2577417|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 251.8,
+        "passing_tds": 1.94,
+        "rushing_yards": 17.0
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:59.135258+00:00",
+      "forecastHash": "a8d0bf23747bf5cd258c2683467ffb0ee9fe8b01d50b674b72b4dbabc3e01fec"
+    },
+    {
+      "athleteId": "4882093",
+      "player_id": "00-0040719",
+      "position": "RB",
+      "team": "JAX",
+      "opponent": "DAL",
+      "playerName": "Bhayshul Tuten",
+      "gameId": "401873154",
+      "kickoff": "2026-12-28T01:20Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873154|4882093|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "carries": 17.0,
+        "rushing_yards": 63.9,
+        "receptions": 1.8,
+        "receiving_yards": 16.5,
+        "scrimmage_yards": 80.4,
+        "scrimmage_tds": 0.66
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 12,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:59.169967+00:00",
+      "forecastHash": "e411ddf5f00580a77c327270d19a68b9d73c5ba5e5a20f4425ea0e04b0262dae"
+    },
+    {
+      "athleteId": "4241389",
+      "player_id": "00-0036358",
+      "position": "WR",
+      "team": "DAL",
+      "opponent": "JAX",
+      "playerName": "CeeDee Lamb",
+      "gameId": "401873154",
+      "kickoff": "2026-12-28T01:20Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873154|4241389|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "targets": 10.9,
+        "receptions": 6.8,
+        "receiving_yards": 93.4,
+        "receiving_tds": 0.6
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:59.204419+00:00",
+      "forecastHash": "710ea0b98d4865b87b073b1998c3c7bb85d2cc8047bc3a7caf179c19acd7d910"
+    },
+    {
+      "athleteId": "4433970",
+      "player_id": "00-0039923",
+      "position": "QB",
+      "team": "NYG",
+      "opponent": "DET",
+      "playerName": "J.J. McCarthy",
+      "gameId": "401873155",
+      "kickoff": "2026-12-29T01:15Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873155|4433970|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 204.4,
+        "passing_tds": 0.97,
+        "rushing_yards": 16.4
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 10,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:59.238599+00:00",
+      "forecastHash": "c188ea8e938288951c70138b59283e1fa5397ec76533a5768aeaa8feadf28e3d"
+    },
+    {
+      "athleteId": "3046779",
+      "player_id": "00-0033106",
+      "position": "QB",
+      "team": "DET",
+      "opponent": "NYG",
+      "playerName": "Jared Goff",
+      "gameId": "401873155",
+      "kickoff": "2026-12-29T01:15Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873155|3046779|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "passing_yards": 235.9,
+        "passing_tds": 1.23,
+        "rushing_yards": 12.2
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:59.272792+00:00",
+      "forecastHash": "2bad23584342453e52372d5cc5cb651a015740ab63cf43bcf9f05815ec543b53"
+    },
+    {
+      "athleteId": "4595348",
+      "player_id": "00-0039337",
+      "position": "WR",
+      "team": "NYG",
+      "opponent": "DET",
+      "playerName": "Malik Nabers",
+      "gameId": "401873155",
+      "kickoff": "2026-12-29T01:15Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873155|4595348|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "targets": 8.1,
+        "receptions": 5.3,
+        "receiving_yards": 64.6,
+        "receiving_tds": 0.33
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 14,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:59.306975+00:00",
+      "forecastHash": "1c410a2851e755e9755b4fd1c95c9cd3e3a11801de3ab0d54781adc59168b0fa"
+    },
+    {
+      "athleteId": "4429795",
+      "player_id": "00-0039139",
+      "position": "RB",
+      "team": "DET",
+      "opponent": "NYG",
+      "playerName": "Jahmyr Gibbs",
+      "gameId": "401873155",
+      "kickoff": "2026-12-29T01:15Z",
+      "season": 2026,
+      "week": 16,
+      "id": "401873155|4429795|workload-trial-1",
+      "model": "workload-trial-1",
+      "predictions": {
+        "carries": 22.4,
+        "rushing_yards": 117.0,
+        "receptions": 3.8,
+        "receiving_yards": 35.5,
+        "scrimmage_yards": 152.4,
+        "scrimmage_tds": 1.26
+      },
+      "historyGames": 8,
+      "currentSeasonGames": 13,
+      "conditionalOnPlaying": true,
+      "sourceGeneratedAt": "2026-12-23T06:21:07.101Z",
+      "sourceHash": "693484ba3be4a0fdf2627c5412dde247e95d60bb877f619439aac1c311738b50",
+      "recordedAt": "2026-12-23T06:23:59.341682+00:00",
+      "forecastHash": "0c449d988283b684aa09ae8e95ed28075b0be019602a7c506d6e78bea9f65b17"
     }
   ],
   "outcomes": {
@@ -37870,8 +39496,8 @@
     },
     "401872953|4038941|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "c9ed582af73fa1ca8aedb37416fbbffb3355be1b79c2395bc0445a16cd13940f",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "0e69789551611c9b9acc0e8d9fd2a6e877a4c9507f6aacd20a9ee3e3e0454384",
       "metrics": {
         "passing_yards": {
           "prediction": 203.8,
@@ -37898,8 +39524,8 @@
     },
     "401872953|4038941|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "c9ed582af73fa1ca8aedb37416fbbffb3355be1b79c2395bc0445a16cd13940f",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "0e69789551611c9b9acc0e8d9fd2a6e877a4c9507f6aacd20a9ee3e3e0454384",
       "metrics": {
         "passing_yards": {
           "prediction": 224.0,
@@ -37919,8 +39545,8 @@
     },
     "401872953|3918298|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "c9ed582af73fa1ca8aedb37416fbbffb3355be1b79c2395bc0445a16cd13940f",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "0e69789551611c9b9acc0e8d9fd2a6e877a4c9507f6aacd20a9ee3e3e0454384",
       "metrics": {
         "passing_yards": {
           "prediction": 214.2,
@@ -37947,8 +39573,8 @@
     },
     "401872953|3918298|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "c9ed582af73fa1ca8aedb37416fbbffb3355be1b79c2395bc0445a16cd13940f",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "0e69789551611c9b9acc0e8d9fd2a6e877a4c9507f6aacd20a9ee3e3e0454384",
       "metrics": {
         "passing_yards": {
           "prediction": 222.0,
@@ -37968,8 +39594,8 @@
     },
     "401872953|4685382|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "c9ed582af73fa1ca8aedb37416fbbffb3355be1b79c2395bc0445a16cd13940f",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "0e69789551611c9b9acc0e8d9fd2a6e877a4c9507f6aacd20a9ee3e3e0454384",
       "metrics": {
         "carries": {
           "prediction": 16.3,
@@ -38017,8 +39643,8 @@
     },
     "401872953|4685382|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "c9ed582af73fa1ca8aedb37416fbbffb3355be1b79c2395bc0445a16cd13940f",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "0e69789551611c9b9acc0e8d9fd2a6e877a4c9507f6aacd20a9ee3e3e0454384",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 84.0,
@@ -38038,8 +39664,8 @@
     },
     "401872953|4385690|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "c9ed582af73fa1ca8aedb37416fbbffb3355be1b79c2395bc0445a16cd13940f",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "0e69789551611c9b9acc0e8d9fd2a6e877a4c9507f6aacd20a9ee3e3e0454384",
       "metrics": {
         "targets": {
           "prediction": 4.6,
@@ -38073,8 +39699,8 @@
     },
     "401872953|4385690|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "c9ed582af73fa1ca8aedb37416fbbffb3355be1b79c2395bc0445a16cd13940f",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "0e69789551611c9b9acc0e8d9fd2a6e877a4c9507f6aacd20a9ee3e3e0454384",
       "metrics": {
         "receiving_yards": {
           "prediction": 44.0,
@@ -41587,8 +43213,8 @@
     },
     "401872971|4431452|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "16ac696a2af3b7a2588d1e9886ccb14754c9ee8e87bc4e56772a7e023470f28c",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "17276557c9ef48c83e481d7bc7351793ba287bdfb4fe1e2453a83ac73aa77010",
       "metrics": {
         "passing_yards": {
           "prediction": 222.3,
@@ -41615,8 +43241,8 @@
     },
     "401872971|4431452|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "16ac696a2af3b7a2588d1e9886ccb14754c9ee8e87bc4e56772a7e023470f28c",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "17276557c9ef48c83e481d7bc7351793ba287bdfb4fe1e2453a83ac73aa77010",
       "metrics": {
         "passing_yards": {
           "prediction": 237.0,
@@ -41636,8 +43262,8 @@
     },
     "401872971|3918298|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "16ac696a2af3b7a2588d1e9886ccb14754c9ee8e87bc4e56772a7e023470f28c",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "17276557c9ef48c83e481d7bc7351793ba287bdfb4fe1e2453a83ac73aa77010",
       "metrics": {
         "passing_yards": {
           "prediction": 218.4,
@@ -41664,8 +43290,8 @@
     },
     "401872971|3918298|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "16ac696a2af3b7a2588d1e9886ccb14754c9ee8e87bc4e56772a7e023470f28c",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "17276557c9ef48c83e481d7bc7351793ba287bdfb4fe1e2453a83ac73aa77010",
       "metrics": {
         "passing_yards": {
           "prediction": 226.0,
@@ -41685,8 +43311,8 @@
     },
     "401872971|2991662|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "16ac696a2af3b7a2588d1e9886ccb14754c9ee8e87bc4e56772a7e023470f28c",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "17276557c9ef48c83e481d7bc7351793ba287bdfb4fe1e2453a83ac73aa77010",
       "metrics": {
         "targets": {
           "prediction": 5.5,
@@ -41720,8 +43346,8 @@
     },
     "401872971|2991662|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "16ac696a2af3b7a2588d1e9886ccb14754c9ee8e87bc4e56772a7e023470f28c",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "17276557c9ef48c83e481d7bc7351793ba287bdfb4fe1e2453a83ac73aa77010",
       "metrics": {
         "receiving_yards": {
           "prediction": 36.0,
@@ -41741,8 +43367,8 @@
     },
     "401872971|4379399|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "16ac696a2af3b7a2588d1e9886ccb14754c9ee8e87bc4e56772a7e023470f28c",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "17276557c9ef48c83e481d7bc7351793ba287bdfb4fe1e2453a83ac73aa77010",
       "metrics": {
         "carries": {
           "prediction": 17.0,
@@ -41790,8 +43416,8 @@
     },
     "401872971|4379399|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "16ac696a2af3b7a2588d1e9886ccb14754c9ee8e87bc4e56772a7e023470f28c",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "17276557c9ef48c83e481d7bc7351793ba287bdfb4fe1e2453a83ac73aa77010",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 102.0,
@@ -47824,8 +49450,8 @@
     },
     "401872994|3918298|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "5001470c463cd8774dbdc200c8ea6e5c59f9470e95711de9fb0f351091f52cb7",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "4cf511bb7f24b81d89f6c65a03e0917d8e859db651a6670d7ba4c64bd09685d9",
       "metrics": {
         "passing_yards": {
           "prediction": 228.4,
@@ -47852,8 +49478,8 @@
     },
     "401872994|3918298|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "5001470c463cd8774dbdc200c8ea6e5c59f9470e95711de9fb0f351091f52cb7",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "4cf511bb7f24b81d89f6c65a03e0917d8e859db651a6670d7ba4c64bd09685d9",
       "metrics": {
         "passing_yards": {
           "prediction": 232.0,
@@ -47873,8 +49499,8 @@
     },
     "401872994|12483|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "5001470c463cd8774dbdc200c8ea6e5c59f9470e95711de9fb0f351091f52cb7",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "4cf511bb7f24b81d89f6c65a03e0917d8e859db651a6670d7ba4c64bd09685d9",
       "metrics": {
         "passing_yards": {
           "prediction": 313.0,
@@ -47901,8 +49527,8 @@
     },
     "401872994|12483|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "5001470c463cd8774dbdc200c8ea6e5c59f9470e95711de9fb0f351091f52cb7",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "4cf511bb7f24b81d89f6c65a03e0917d8e859db651a6670d7ba4c64bd09685d9",
       "metrics": {
         "passing_yards": {
           "prediction": 260.0,
@@ -47922,8 +49548,8 @@
     },
     "401872994|4379399|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "5001470c463cd8774dbdc200c8ea6e5c59f9470e95711de9fb0f351091f52cb7",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "4cf511bb7f24b81d89f6c65a03e0917d8e859db651a6670d7ba4c64bd09685d9",
       "metrics": {
         "carries": {
           "prediction": 16.2,
@@ -47971,8 +49597,8 @@
     },
     "401872994|4379399|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "5001470c463cd8774dbdc200c8ea6e5c59f9470e95711de9fb0f351091f52cb7",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "4cf511bb7f24b81d89f6c65a03e0917d8e859db651a6670d7ba4c64bd09685d9",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 106.0,
@@ -47992,8 +49618,8 @@
     },
     "401872994|16800|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "5001470c463cd8774dbdc200c8ea6e5c59f9470e95711de9fb0f351091f52cb7",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "4cf511bb7f24b81d89f6c65a03e0917d8e859db651a6670d7ba4c64bd09685d9",
       "metrics": {
         "targets": {
           "prediction": 9.2,
@@ -48027,8 +49653,8 @@
     },
     "401872994|16800|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "5001470c463cd8774dbdc200c8ea6e5c59f9470e95711de9fb0f351091f52cb7",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "4cf511bb7f24b81d89f6c65a03e0917d8e859db651a6670d7ba4c64bd09685d9",
       "metrics": {
         "receiving_yards": {
           "prediction": 55.0,
@@ -50491,8 +52117,8 @@
     },
     "401873005|3918298|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "0f16d3a9cb55fc0883ca8d042943dc4663b0880ed9df5cd5d4d84230148a04a5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "262e632bc8f06f13b1754da97f71e118f0681900c3d787b186c104537250aafd",
       "metrics": {
         "passing_yards": {
           "prediction": 222.5,
@@ -50519,8 +52145,8 @@
     },
     "401873005|3918298|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "0f16d3a9cb55fc0883ca8d042943dc4663b0880ed9df5cd5d4d84230148a04a5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "262e632bc8f06f13b1754da97f71e118f0681900c3d787b186c104537250aafd",
       "metrics": {
         "passing_yards": {
           "prediction": 228.0,
@@ -50540,8 +52166,8 @@
     },
     "401873005|14880|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "0f16d3a9cb55fc0883ca8d042943dc4663b0880ed9df5cd5d4d84230148a04a5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "262e632bc8f06f13b1754da97f71e118f0681900c3d787b186c104537250aafd",
       "metrics": {
         "passing_yards": {
           "prediction": 225.4,
@@ -50568,8 +52194,8 @@
     },
     "401873005|14880|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "0f16d3a9cb55fc0883ca8d042943dc4663b0880ed9df5cd5d4d84230148a04a5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "262e632bc8f06f13b1754da97f71e118f0681900c3d787b186c104537250aafd",
       "metrics": {
         "passing_tds": {
           "prediction": 1.4,
@@ -50582,8 +52208,8 @@
     },
     "401873005|4379399|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "0f16d3a9cb55fc0883ca8d042943dc4663b0880ed9df5cd5d4d84230148a04a5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "262e632bc8f06f13b1754da97f71e118f0681900c3d787b186c104537250aafd",
       "metrics": {
         "carries": {
           "prediction": 16.6,
@@ -50631,8 +52257,8 @@
     },
     "401873005|4379399|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "0f16d3a9cb55fc0883ca8d042943dc4663b0880ed9df5cd5d4d84230148a04a5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "262e632bc8f06f13b1754da97f71e118f0681900c3d787b186c104537250aafd",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 106.0,
@@ -50652,8 +52278,8 @@
     },
     "401873005|4432665|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "0f16d3a9cb55fc0883ca8d042943dc4663b0880ed9df5cd5d4d84230148a04a5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "262e632bc8f06f13b1754da97f71e118f0681900c3d787b186c104537250aafd",
       "metrics": {
         "targets": {
           "prediction": 10.2,
@@ -54551,8 +56177,8 @@
     },
     "401873026|4035671|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "d3e1710e24114c9ea25311a49e49190d4405f29fdda160b45349fc56b8aaa615",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "3ab4ea498662ec0f5c70bc00a7c976d4e3a564245eaf50df7c2c8fc6488758a2",
       "metrics": {
         "passing_yards": {
           "prediction": 150.1,
@@ -54579,8 +56205,8 @@
     },
     "401873026|4035671|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "d3e1710e24114c9ea25311a49e49190d4405f29fdda160b45349fc56b8aaa615",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "3ab4ea498662ec0f5c70bc00a7c976d4e3a564245eaf50df7c2c8fc6488758a2",
       "metrics": {
         "passing_tds": {
           "prediction": 0.2,
@@ -54593,8 +56219,8 @@
     },
     "401873026|3918298|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "d3e1710e24114c9ea25311a49e49190d4405f29fdda160b45349fc56b8aaa615",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "3ab4ea498662ec0f5c70bc00a7c976d4e3a564245eaf50df7c2c8fc6488758a2",
       "metrics": {
         "passing_yards": {
           "prediction": 238.8,
@@ -54621,8 +56247,8 @@
     },
     "401873026|3918298|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "d3e1710e24114c9ea25311a49e49190d4405f29fdda160b45349fc56b8aaa615",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "3ab4ea498662ec0f5c70bc00a7c976d4e3a564245eaf50df7c2c8fc6488758a2",
       "metrics": {
         "passing_yards": {
           "prediction": 239.0,
@@ -54642,8 +56268,8 @@
     },
     "401873026|4429615|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "d3e1710e24114c9ea25311a49e49190d4405f29fdda160b45349fc56b8aaa615",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "3ab4ea498662ec0f5c70bc00a7c976d4e3a564245eaf50df7c2c8fc6488758a2",
       "metrics": {
         "targets": {
           "prediction": 8.4,
@@ -54677,8 +56303,8 @@
     },
     "401873026|4429615|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "d3e1710e24114c9ea25311a49e49190d4405f29fdda160b45349fc56b8aaa615",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "3ab4ea498662ec0f5c70bc00a7c976d4e3a564245eaf50df7c2c8fc6488758a2",
       "metrics": {
         "receiving_yards": {
           "prediction": 64.0,
@@ -54698,8 +56324,8 @@
     },
     "401873026|4379399|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "d3e1710e24114c9ea25311a49e49190d4405f29fdda160b45349fc56b8aaa615",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "3ab4ea498662ec0f5c70bc00a7c976d4e3a564245eaf50df7c2c8fc6488758a2",
       "metrics": {
         "carries": {
           "prediction": 17.4,
@@ -54747,8 +56373,8 @@
     },
     "401873026|4379399|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "d3e1710e24114c9ea25311a49e49190d4405f29fdda160b45349fc56b8aaa615",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "3ab4ea498662ec0f5c70bc00a7c976d4e3a564245eaf50df7c2c8fc6488758a2",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 106.0,
@@ -59353,8 +60979,8 @@
     },
     "401873051|3918298|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "7158f799084a237dc733a15b5fd73d68b44ec6e7bf0e93140c5d23e867753210",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "cd6dc71c5b971e4f45a0ea9ecca5c1b86816412f99ed17752ffbccef396532e6",
       "metrics": {
         "passing_yards": {
           "prediction": 241.4,
@@ -59381,8 +61007,8 @@
     },
     "401873051|3917315|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "7158f799084a237dc733a15b5fd73d68b44ec6e7bf0e93140c5d23e867753210",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "cd6dc71c5b971e4f45a0ea9ecca5c1b86816412f99ed17752ffbccef396532e6",
       "metrics": {
         "passing_yards": {
           "prediction": 168.1,
@@ -59409,8 +61035,8 @@
     },
     "401873051|4379399|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "7158f799084a237dc733a15b5fd73d68b44ec6e7bf0e93140c5d23e867753210",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "cd6dc71c5b971e4f45a0ea9ecca5c1b86816412f99ed17752ffbccef396532e6",
       "metrics": {
         "carries": {
           "prediction": 17.5,
@@ -59458,8 +61084,8 @@
     },
     "401873051|4429205|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "7158f799084a237dc733a15b5fd73d68b44ec6e7bf0e93140c5d23e867753210",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "cd6dc71c5b971e4f45a0ea9ecca5c1b86816412f99ed17752ffbccef396532e6",
       "metrics": {
         "targets": {
           "prediction": 4.9,
@@ -59493,8 +61119,8 @@
     },
     "401873051|3918298|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "7158f799084a237dc733a15b5fd73d68b44ec6e7bf0e93140c5d23e867753210",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "cd6dc71c5b971e4f45a0ea9ecca5c1b86816412f99ed17752ffbccef396532e6",
       "metrics": {
         "passing_yards": {
           "prediction": 221.0,
@@ -59514,8 +61140,8 @@
     },
     "401873051|3917315|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "7158f799084a237dc733a15b5fd73d68b44ec6e7bf0e93140c5d23e867753210",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "cd6dc71c5b971e4f45a0ea9ecca5c1b86816412f99ed17752ffbccef396532e6",
       "metrics": {
         "passing_tds": {
           "prediction": 1.5,
@@ -59528,8 +61154,8 @@
     },
     "401873051|4379399|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "7158f799084a237dc733a15b5fd73d68b44ec6e7bf0e93140c5d23e867753210",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "cd6dc71c5b971e4f45a0ea9ecca5c1b86816412f99ed17752ffbccef396532e6",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 106.0,
@@ -59549,8 +61175,8 @@
     },
     "401873051|4429205|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "7158f799084a237dc733a15b5fd73d68b44ec6e7bf0e93140c5d23e867753210",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "cd6dc71c5b971e4f45a0ea9ecca5c1b86816412f99ed17752ffbccef396532e6",
       "metrics": {
         "receiving_yards": {
           "prediction": 46.0,
@@ -61138,8 +62764,8 @@
     },
     "401873054|3918298|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "84277d5b6f5bc138f98f821f2dcf1c80e6350cb5b8fb7b5812ac6337319e838e",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "8caf488b578e09c1cf4f51f3cfa96d8b451738e25d044c623aacfe1b98568822",
       "metrics": {
         "passing_yards": {
           "prediction": 244.0,
@@ -61166,8 +62792,8 @@
     },
     "401873054|3918298|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "84277d5b6f5bc138f98f821f2dcf1c80e6350cb5b8fb7b5812ac6337319e838e",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "8caf488b578e09c1cf4f51f3cfa96d8b451738e25d044c623aacfe1b98568822",
       "metrics": {
         "passing_yards": {
           "prediction": 230.0,
@@ -61187,8 +62813,8 @@
     },
     "401873054|15864|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "84277d5b6f5bc138f98f821f2dcf1c80e6350cb5b8fb7b5812ac6337319e838e",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "8caf488b578e09c1cf4f51f3cfa96d8b451738e25d044c623aacfe1b98568822",
       "metrics": {
         "passing_yards": {
           "prediction": 229.7,
@@ -61215,8 +62841,8 @@
     },
     "401873054|15864|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "84277d5b6f5bc138f98f821f2dcf1c80e6350cb5b8fb7b5812ac6337319e838e",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "8caf488b578e09c1cf4f51f3cfa96d8b451738e25d044c623aacfe1b98568822",
       "metrics": {
         "passing_yards": {
           "prediction": 201.0,
@@ -61236,8 +62862,8 @@
     },
     "401873054|4379399|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "84277d5b6f5bc138f98f821f2dcf1c80e6350cb5b8fb7b5812ac6337319e838e",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "8caf488b578e09c1cf4f51f3cfa96d8b451738e25d044c623aacfe1b98568822",
       "metrics": {
         "carries": {
           "prediction": 21.1,
@@ -61285,8 +62911,8 @@
     },
     "401873054|4379399|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "84277d5b6f5bc138f98f821f2dcf1c80e6350cb5b8fb7b5812ac6337319e838e",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "8caf488b578e09c1cf4f51f3cfa96d8b451738e25d044c623aacfe1b98568822",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 110.0,
@@ -61306,8 +62932,8 @@
     },
     "401873054|4569618|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "84277d5b6f5bc138f98f821f2dcf1c80e6350cb5b8fb7b5812ac6337319e838e",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "8caf488b578e09c1cf4f51f3cfa96d8b451738e25d044c623aacfe1b98568822",
       "metrics": {
         "targets": {
           "prediction": 8.1,
@@ -61341,8 +62967,8 @@
     },
     "401873054|4569618|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "84277d5b6f5bc138f98f821f2dcf1c80e6350cb5b8fb7b5812ac6337319e838e",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "8caf488b578e09c1cf4f51f3cfa96d8b451738e25d044c623aacfe1b98568822",
       "metrics": {
         "receiving_yards": {
           "prediction": 57.0,
@@ -62874,8 +64500,8 @@
     },
     "401873070|4242512|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "4f35109963694846af35647aaa4fb6e2bf15c65728830d64750dbe0494c535b5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "cfab1df8028acc7198ae881b9e02d5e8b16800a9e8722f862fbe61799f63e681",
       "metrics": {
         "passing_yards": {
           "prediction": 181.4,
@@ -62902,8 +64528,8 @@
     },
     "401873070|3918298|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "4f35109963694846af35647aaa4fb6e2bf15c65728830d64750dbe0494c535b5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "cfab1df8028acc7198ae881b9e02d5e8b16800a9e8722f862fbe61799f63e681",
       "metrics": {
         "passing_yards": {
           "prediction": 228.6,
@@ -62930,8 +64556,8 @@
     },
     "401873070|4249417|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "4f35109963694846af35647aaa4fb6e2bf15c65728830d64750dbe0494c535b5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "cfab1df8028acc7198ae881b9e02d5e8b16800a9e8722f862fbe61799f63e681",
       "metrics": {
         "targets": {
           "prediction": 1.5,
@@ -62965,8 +64591,8 @@
     },
     "401873070|4379399|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "4f35109963694846af35647aaa4fb6e2bf15c65728830d64750dbe0494c535b5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "cfab1df8028acc7198ae881b9e02d5e8b16800a9e8722f862fbe61799f63e681",
       "metrics": {
         "carries": {
           "prediction": 21.8,
@@ -63882,8 +65508,8 @@
     },
     "401873070|4242512|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "4f35109963694846af35647aaa4fb6e2bf15c65728830d64750dbe0494c535b5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "cfab1df8028acc7198ae881b9e02d5e8b16800a9e8722f862fbe61799f63e681",
       "metrics": {
         "passing_tds": {
           "prediction": 1.1,
@@ -63896,8 +65522,8 @@
     },
     "401873070|3918298|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "4f35109963694846af35647aaa4fb6e2bf15c65728830d64750dbe0494c535b5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "cfab1df8028acc7198ae881b9e02d5e8b16800a9e8722f862fbe61799f63e681",
       "metrics": {
         "passing_yards": {
           "prediction": 232.0,
@@ -63917,8 +65543,8 @@
     },
     "401873070|4249417|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "4f35109963694846af35647aaa4fb6e2bf15c65728830d64750dbe0494c535b5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "cfab1df8028acc7198ae881b9e02d5e8b16800a9e8722f862fbe61799f63e681",
       "metrics": {
         "receiving_tds": {
           "prediction": 0.1,
@@ -63931,8 +65557,8 @@
     },
     "401873070|4379399|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "4f35109963694846af35647aaa4fb6e2bf15c65728830d64750dbe0494c535b5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "cfab1df8028acc7198ae881b9e02d5e8b16800a9e8722f862fbe61799f63e681",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 110.0,
@@ -65681,8 +67307,8 @@
     },
     "401873082|3139477|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "d368c1e40e4b2f9d816d7753702d1c6564c41fd402c081a14e8330b4428000c0",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "f4ac36838247205e26f29bb1748a42644a1b9239352544b703e63ca11cee64ca",
       "metrics": {
         "passing_yards": {
           "prediction": 261.0,
@@ -65709,8 +67335,8 @@
     },
     "401873082|3918298|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "d368c1e40e4b2f9d816d7753702d1c6564c41fd402c081a14e8330b4428000c0",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "f4ac36838247205e26f29bb1748a42644a1b9239352544b703e63ca11cee64ca",
       "metrics": {
         "passing_yards": {
           "prediction": 237.0,
@@ -65737,8 +67363,8 @@
     },
     "401873082|15847|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "d368c1e40e4b2f9d816d7753702d1c6564c41fd402c081a14e8330b4428000c0",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "f4ac36838247205e26f29bb1748a42644a1b9239352544b703e63ca11cee64ca",
       "metrics": {
         "targets": {
           "prediction": 6.0,
@@ -65772,8 +67398,8 @@
     },
     "401873082|4379399|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "d368c1e40e4b2f9d816d7753702d1c6564c41fd402c081a14e8330b4428000c0",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "f4ac36838247205e26f29bb1748a42644a1b9239352544b703e63ca11cee64ca",
       "metrics": {
         "carries": {
           "prediction": 21.9,
@@ -70308,8 +71934,8 @@
     },
     "401873105|3918298|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "1183b0b29a623828fe12043e2c21ecc4b8a58baf7336a8cdaac2372b125eebad",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "4c7ccff7633240e70426a93b74343991339e19c2b2adc5e9cffa1c15543d523b",
       "metrics": {
         "passing_yards": {
           "prediction": 223.8,
@@ -70336,8 +71962,8 @@
     },
     "401873105|4240391|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "1183b0b29a623828fe12043e2c21ecc4b8a58baf7336a8cdaac2372b125eebad",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "4c7ccff7633240e70426a93b74343991339e19c2b2adc5e9cffa1c15543d523b",
       "metrics": {
         "passing_yards": {
           "prediction": 88.2,
@@ -70364,8 +71990,8 @@
     },
     "401873105|4379399|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "1183b0b29a623828fe12043e2c21ecc4b8a58baf7336a8cdaac2372b125eebad",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "4c7ccff7633240e70426a93b74343991339e19c2b2adc5e9cffa1c15543d523b",
       "metrics": {
         "carries": {
           "prediction": 22.9,
@@ -70413,8 +72039,8 @@
     },
     "401873105|4569173|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "1183b0b29a623828fe12043e2c21ecc4b8a58baf7336a8cdaac2372b125eebad",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "4c7ccff7633240e70426a93b74343991339e19c2b2adc5e9cffa1c15543d523b",
       "metrics": {
         "carries": {
           "prediction": 11.9,
@@ -70651,8 +72277,8 @@
     },
     "401873105|3918298|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "1183b0b29a623828fe12043e2c21ecc4b8a58baf7336a8cdaac2372b125eebad",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "4c7ccff7633240e70426a93b74343991339e19c2b2adc5e9cffa1c15543d523b",
       "metrics": {
         "passing_yards": {
           "prediction": 226.0,
@@ -70672,8 +72298,8 @@
     },
     "401873105|4379399|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "1183b0b29a623828fe12043e2c21ecc4b8a58baf7336a8cdaac2372b125eebad",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "4c7ccff7633240e70426a93b74343991339e19c2b2adc5e9cffa1c15543d523b",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 102.0,
@@ -70693,8 +72319,8 @@
     },
     "401873105|4569173|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "1183b0b29a623828fe12043e2c21ecc4b8a58baf7336a8cdaac2372b125eebad",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "4c7ccff7633240e70426a93b74343991339e19c2b2adc5e9cffa1c15543d523b",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 70.0,
@@ -74046,8 +75672,8 @@
     },
     "401873122|3918298|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "29b2b1d269a0be7fd3e1700114d37ece8e7f1a2cce843a37223cd7142a42fed5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "c8afeba5c6f35d4c995f18d3ec4c4ff2294a6bbeed514d1b7d0dfad087ef9872",
       "metrics": {
         "passing_yards": {
           "prediction": 219.8,
@@ -74074,8 +75700,8 @@
     },
     "401873122|4036378|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "29b2b1d269a0be7fd3e1700114d37ece8e7f1a2cce843a37223cd7142a42fed5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "c8afeba5c6f35d4c995f18d3ec4c4ff2294a6bbeed514d1b7d0dfad087ef9872",
       "metrics": {
         "passing_yards": {
           "prediction": 283.1,
@@ -74102,8 +75728,8 @@
     },
     "401873122|4379399|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "29b2b1d269a0be7fd3e1700114d37ece8e7f1a2cce843a37223cd7142a42fed5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "c8afeba5c6f35d4c995f18d3ec4c4ff2294a6bbeed514d1b7d0dfad087ef9872",
       "metrics": {
         "carries": {
           "prediction": 23.2,
@@ -74151,8 +75777,8 @@
     },
     "401873122|4248528|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "29b2b1d269a0be7fd3e1700114d37ece8e7f1a2cce843a37223cd7142a42fed5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "c8afeba5c6f35d4c995f18d3ec4c4ff2294a6bbeed514d1b7d0dfad087ef9872",
       "metrics": {
         "targets": {
           "prediction": 7.2,
@@ -74186,8 +75812,8 @@
     },
     "401873122|3918298|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "29b2b1d269a0be7fd3e1700114d37ece8e7f1a2cce843a37223cd7142a42fed5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "c8afeba5c6f35d4c995f18d3ec4c4ff2294a6bbeed514d1b7d0dfad087ef9872",
       "metrics": {
         "passing_yards": {
           "prediction": 226.0,
@@ -74207,8 +75833,8 @@
     },
     "401873122|4036378|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "29b2b1d269a0be7fd3e1700114d37ece8e7f1a2cce843a37223cd7142a42fed5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "c8afeba5c6f35d4c995f18d3ec4c4ff2294a6bbeed514d1b7d0dfad087ef9872",
       "metrics": {
         "passing_yards": {
           "prediction": 218.0,
@@ -74228,8 +75854,8 @@
     },
     "401873122|4379399|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "29b2b1d269a0be7fd3e1700114d37ece8e7f1a2cce843a37223cd7142a42fed5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "c8afeba5c6f35d4c995f18d3ec4c4ff2294a6bbeed514d1b7d0dfad087ef9872",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 107.0,
@@ -74249,8 +75875,8 @@
     },
     "401873122|4248528|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "29b2b1d269a0be7fd3e1700114d37ece8e7f1a2cce843a37223cd7142a42fed5",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "c8afeba5c6f35d4c995f18d3ec4c4ff2294a6bbeed514d1b7d0dfad087ef9872",
       "metrics": {
         "receiving_yards": {
           "prediction": 57.0,
@@ -75124,8 +76750,8 @@
     },
     "401873126|3918298|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "5e2b24363f53ab998e2a40ea8c308846ff0f3e639b4deeb8e6d47b965a1f113a",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "419e8bfa6ec79f77fdc47edb70beedaec2a50776608fb8d67551d76987f2d11d",
       "metrics": {
         "passing_yards": {
           "prediction": 227.2,
@@ -75152,8 +76778,8 @@
     },
     "401873126|3918298|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "5e2b24363f53ab998e2a40ea8c308846ff0f3e639b4deeb8e6d47b965a1f113a",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "419e8bfa6ec79f77fdc47edb70beedaec2a50776608fb8d67551d76987f2d11d",
       "metrics": {
         "passing_yards": {
           "prediction": 234.0,
@@ -75173,8 +76799,8 @@
     },
     "401873126|4431299|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "5e2b24363f53ab998e2a40ea8c308846ff0f3e639b4deeb8e6d47b965a1f113a",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "419e8bfa6ec79f77fdc47edb70beedaec2a50776608fb8d67551d76987f2d11d",
       "metrics": {
         "targets": {
           "prediction": 6.0,
@@ -75208,8 +76834,8 @@
     },
     "401873126|4431299|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "5e2b24363f53ab998e2a40ea8c308846ff0f3e639b4deeb8e6d47b965a1f113a",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "419e8bfa6ec79f77fdc47edb70beedaec2a50776608fb8d67551d76987f2d11d",
       "metrics": {
         "receiving_yards": {
           "prediction": 50.0,
@@ -75229,8 +76855,8 @@
     },
     "401873126|4379399|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "5e2b24363f53ab998e2a40ea8c308846ff0f3e639b4deeb8e6d47b965a1f113a",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "419e8bfa6ec79f77fdc47edb70beedaec2a50776608fb8d67551d76987f2d11d",
       "metrics": {
         "carries": {
           "prediction": 21.9,
@@ -75278,8 +76904,8 @@
     },
     "401873126|4379399|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "5e2b24363f53ab998e2a40ea8c308846ff0f3e639b4deeb8e6d47b965a1f113a",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "419e8bfa6ec79f77fdc47edb70beedaec2a50776608fb8d67551d76987f2d11d",
       "metrics": {
         "scrimmage_yards": {
           "prediction": 108.0,
@@ -75299,8 +76925,8 @@
     },
     "401873126|4431611|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "5e2b24363f53ab998e2a40ea8c308846ff0f3e639b4deeb8e6d47b965a1f113a",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "419e8bfa6ec79f77fdc47edb70beedaec2a50776608fb8d67551d76987f2d11d",
       "metrics": {
         "passing_yards": {
           "prediction": 259.3,
@@ -75327,8 +76953,8 @@
     },
     "401873126|4431611|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2026-12-23T05:24:11.517893+00:00",
-      "actualSourceHash": "5e2b24363f53ab998e2a40ea8c308846ff0f3e639b4deeb8e6d47b965a1f113a",
+      "evaluatedAt": "2026-12-23T06:23:19.960406+00:00",
+      "actualSourceHash": "419e8bfa6ec79f77fdc47edb70beedaec2a50776608fb8d67551d76987f2d11d",
       "metrics": {
         "passing_yards": {
           "prediction": 219.0,
