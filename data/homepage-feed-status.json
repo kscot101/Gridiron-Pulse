@@ -1,41 +1,25 @@
 {
-  "checkedAt": "2026-12-26T22:08:01.682977+00:00",
-  "workflowRun": "52015761463",
+  "checkedAt": "2026-12-26T22:59:14.071218+00:00",
+  "workflowRun": "52021588166",
   "ok": true,
   "refreshed": true,
   "refreshPasses": [
     {
-      "generatedAt": "2026-12-26T22:08:02.344Z",
-      "teamsWithHistory": 22,
-      "teamsMeetingSampleTarget": 17,
-      "fallbackSignalCount": 3,
-      "warnings": [
-        "Current rosters were refreshed. Multi-game form and position history will warm up on scheduled refreshes."
-      ]
-    },
-    {
-      "generatedAt": "2026-12-26T22:09:13.136Z",
+      "generatedAt": "2026-12-26T22:59:14.707Z",
       "teamsWithHistory": 22,
       "teamsMeetingSampleTarget": 17,
       "fallbackSignalCount": 3,
       "warnings": []
     },
     {
-      "generatedAt": "2026-12-26T22:10:23.646Z",
+      "generatedAt": "2026-12-26T23:00:25.760Z",
       "teamsWithHistory": 22,
       "teamsMeetingSampleTarget": 17,
       "fallbackSignalCount": 3,
       "warnings": []
     },
     {
-      "generatedAt": "2026-12-26T22:11:34.249Z",
-      "teamsWithHistory": 22,
-      "teamsMeetingSampleTarget": 17,
-      "fallbackSignalCount": 3,
-      "warnings": []
-    },
-    {
-      "generatedAt": "2026-12-26T22:12:45.023Z",
+      "generatedAt": "2026-12-26T23:01:37.323Z",
       "teamsWithHistory": 22,
       "teamsMeetingSampleTarget": 17,
       "fallbackSignalCount": 3,
@@ -45,7 +29,7 @@
   "expectedSeason": 2026,
   "expectedSeasonType": 2,
   "expectedWeek": 16,
-  "previousGeneratedAt": "2026-12-26T19:33:36.540Z",
+  "previousGeneratedAt": "2026-12-26T22:12:45.023Z",
   "previousSeason": {
     "year": 2026,
     "type": 2,
@@ -58,12 +42,10 @@
   "previousAnalysisInputs": {
     "historyReady": false,
     "targetRecentGamesPerTeam": 3,
-    "pregameTeams": 24,
-    "teamsWithHistory": 24,
-    "teamsMeetingSampleTarget": 18,
+    "pregameTeams": 22,
+    "teamsWithHistory": 22,
+    "teamsMeetingSampleTarget": 17,
     "teamSamples": {
-      "CIN": 3,
-      "IND": 2,
       "WSH": 3,
       "MIN": 3,
       "TB": 3,
@@ -87,18 +69,18 @@
       "NYG": 3,
       "DET": 3
     },
-    "playerPicks": 47,
-    "picksWithGameHistory": 47,
+    "playerPicks": 43,
+    "picksWithGameHistory": 43,
     "playersWithoutGameHistory": [],
-    "signalCount": 188,
+    "signalCount": 172,
     "fallbackSignalCount": 3,
     "sampleSeasons": [
       "2026"
     ],
     "note": "Small samples remain small samples. A missing player history is not evidence of zero production. Sample counts can include prior-season games under the existing agent policy."
   },
-  "generatedAt": "2026-12-26T22:12:45.023Z",
-  "validatedAt": "2026-12-26T22:12:50.859079+00:00",
+  "generatedAt": "2026-12-26T23:01:37.323Z",
+  "validatedAt": "2026-12-26T23:01:43.700986+00:00",
   "sourceGeneratedAt": null,
   "sourceTimestampStatus": "missing",
   "season": {
@@ -269,5 +251,8 @@
   ],
   "warnings": [],
   "historyWarmupComplete": false,
-  "analysisWarning": "History warm-up is incomplete; a fresh timestamp alone does not mean complete analysis."
+  "analysisWarning": "History warm-up is incomplete; a fresh timestamp alone does not mean complete analysis.",
+  "partialRefresh": true,
+  "refreshWarning": "Homepage source returned HTTP 503",
+  "retainedValidatedSnapshot": true
 }

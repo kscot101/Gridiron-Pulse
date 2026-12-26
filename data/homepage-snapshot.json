@@ -1,9 +1,9 @@
 {
   "ok": true,
   "snapshot": {
-    "id": "2026-2-16-2026-12-26T22:12:45.023Z",
+    "id": "2026-2-16-2026-12-26T23:01:37.323Z",
     "version": "1.4.0",
-    "generatedAt": "2026-12-26T22:12:45.023Z",
+    "generatedAt": "2026-12-26T23:01:37.323Z",
     "mode": "live",
     "season": {
       "year": 2026,
@@ -29,7 +29,7 @@
       "availabilityCount": 120,
       "availabilityConcernCount": 120,
       "availabilityImpactCount": 0,
-      "generationMs": 4814
+      "generationMs": 5195
     },
     "refresh": {
       "recommendedBrowserSeconds": 30,
@@ -41,12 +41,12 @@
         "gameId": "401873145",
         "away": "CIN",
         "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
-        "awayScore": 10,
+        "awayScore": 20,
         "home": "IND",
         "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
-        "homeScore": 6,
+        "homeScore": 16,
         "state": "in",
-        "status": "10:51 - 2nd",
+        "status": "Halftime",
         "kickoff": "2026-12-26T21:30Z"
       },
       {
@@ -239,10 +239,10 @@
         "status": {
           "state": "in",
           "completed": false,
-          "detail": "10:51 - 2nd Quarter",
-          "shortDetail": "10:51 - 2nd",
+          "detail": "Halftime",
+          "shortDetail": "Halftime",
           "period": 2,
-          "clock": "10:51"
+          "clock": "0:00"
         },
         "teams": {
           "away": {
@@ -254,7 +254,7 @@
             "color": "fb4f14",
             "alternateColor": "000000",
             "record": null,
-            "score": 10
+            "score": 20
           },
           "home": {
             "id": "11",
@@ -265,14 +265,14 @@
             "color": "003b75",
             "alternateColor": "ffffff",
             "record": null,
-            "score": 6
+            "score": 16
           }
         },
-        "possession": "CIN",
+        "possession": null,
         "situation": {
           "downDistance": null,
-          "yardLine": "Official Timeout at 10:51.",
-          "isRedZone": true
+          "yardLine": "END QUARTER 2",
+          "isRedZone": false
         },
         "venue": {
           "name": "Lucas Oil Stadium",
@@ -280,7 +280,7 @@
           "indoor": null
         },
         "weather": {
-          "display": "Partly sunny",
+          "display": "Mostly cloudy",
           "temperature": 44
         },
         "broadcasts": [
@@ -290,18 +290,18 @@
           "away": {
             "firstDowns": {
               "label": "1st Downs",
-              "displayValue": "8",
-              "value": 8
+              "displayValue": "13",
+              "value": 13
             },
             "firstDownsPassing": {
               "label": "Passing 1st downs",
-              "displayValue": "4",
-              "value": 4
+              "displayValue": "6",
+              "value": 6
             },
             "firstDownsRushing": {
               "label": "Rushing 1st downs",
-              "displayValue": "3",
-              "value": 3
+              "displayValue": "6",
+              "value": 6
             },
             "firstDownsPenalty": {
               "label": "1st downs from penalties",
@@ -310,8 +310,8 @@
             },
             "thirdDownEff": {
               "label": "3rd down efficiency",
-              "displayValue": "1-2",
-              "value": 0.5
+              "displayValue": "1-3",
+              "value": 0.3333333333
             },
             "fourthDownEff": {
               "label": "4th down efficiency",
@@ -320,38 +320,38 @@
             },
             "totalOffensivePlays": {
               "label": "Total Plays",
-              "displayValue": "19",
-              "value": 19
+              "displayValue": "28",
+              "value": 28
             },
             "totalYards": {
               "label": "Total Yards",
-              "displayValue": "134",
-              "value": 134
+              "displayValue": "187",
+              "value": 187
             },
             "yardsPerPlay": {
               "label": "Yards per Play",
-              "displayValue": "7.1",
-              "value": 7.0526315789
+              "displayValue": "6.7",
+              "value": 6.6785714286
             },
             "totalDrives": {
               "label": "Total Drives",
-              "displayValue": "2",
-              "value": 2
+              "displayValue": "4",
+              "value": 4
             },
             "netPassingYards": {
               "label": "Passing",
-              "displayValue": "38",
-              "value": 38
+              "displayValue": "64",
+              "value": 64
             },
             "completionAttempts": {
               "label": "Comp/Att",
-              "displayValue": "5/6",
-              "value": 5
+              "displayValue": "8/11",
+              "value": 8
             },
             "yardsPerPass": {
               "label": "Yards per pass",
-              "displayValue": "5.4",
-              "value": 5.428571428571429
+              "displayValue": "5.3",
+              "value": 5.333333333333333
             },
             "interceptions": {
               "label": "Interceptions thrown",
@@ -365,149 +365,27 @@
             },
             "rushingYards": {
               "label": "Rushing",
-              "displayValue": "96",
-              "value": 96
+              "displayValue": "123",
+              "value": 123
             },
             "rushingAttempts": {
               "label": "Rushing Attempts",
-              "displayValue": "12",
-              "value": 12
+              "displayValue": "16",
+              "value": 16
             },
             "yardsPerRushAttempt": {
               "label": "Yards per rush",
-              "displayValue": "8.0",
-              "value": 8
+              "displayValue": "7.7",
+              "value": 7.688
             },
             "redZoneAttempts": {
               "label": "Red Zone (Made-Att)",
-              "displayValue": "1-2",
-              "value": 0.5
-            },
-            "totalPenaltiesYards": {
-              "label": "Penalties",
-              "displayValue": "0-0",
-              "value": 0
-            },
-            "turnovers": {
-              "label": "Turnovers",
-              "displayValue": "0",
-              "value": 0
-            },
-            "fumblesLost": {
-              "label": "Fumbles lost",
-              "displayValue": "0",
-              "value": 0
-            },
-            "defensiveTouchdowns": {
-              "label": "Defensive / Special Teams TDs",
-              "displayValue": "0",
-              "value": 0
-            },
-            "possessionTime": {
-              "label": "Possession",
-              "displayValue": "11:38",
-              "value": 698
-            }
-          },
-          "home": {
-            "firstDowns": {
-              "label": "1st Downs",
-              "displayValue": "5",
-              "value": 5
-            },
-            "firstDownsPassing": {
-              "label": "Passing 1st downs",
-              "displayValue": "1",
-              "value": 1
-            },
-            "firstDownsRushing": {
-              "label": "Rushing 1st downs",
-              "displayValue": "4",
-              "value": 4
-            },
-            "firstDownsPenalty": {
-              "label": "1st downs from penalties",
-              "displayValue": "0",
-              "value": 0
-            },
-            "thirdDownEff": {
-              "label": "3rd down efficiency",
               "displayValue": "2-3",
-              "value": 0.6666666667
-            },
-            "fourthDownEff": {
-              "label": "4th down efficiency",
-              "displayValue": "1-1",
-              "value": 1
-            },
-            "totalOffensivePlays": {
-              "label": "Total Plays",
-              "displayValue": "13",
-              "value": 13
-            },
-            "totalYards": {
-              "label": "Total Yards",
-              "displayValue": "76",
-              "value": 76
-            },
-            "yardsPerPlay": {
-              "label": "Yards per Play",
-              "displayValue": "5.8",
-              "value": 5.8461538462
-            },
-            "totalDrives": {
-              "label": "Total Drives",
-              "displayValue": "1",
-              "value": 1
-            },
-            "netPassingYards": {
-              "label": "Passing",
-              "displayValue": "29",
-              "value": 29
-            },
-            "completionAttempts": {
-              "label": "Comp/Att",
-              "displayValue": "3/4",
-              "value": 3
-            },
-            "yardsPerPass": {
-              "label": "Yards per pass",
-              "displayValue": "5.8",
-              "value": 5.8
-            },
-            "interceptions": {
-              "label": "Interceptions thrown",
-              "displayValue": "0",
-              "value": 0
-            },
-            "sacksYardsLost": {
-              "label": "Sacks-Yards Lost",
-              "displayValue": "1-5",
-              "value": 1
-            },
-            "rushingYards": {
-              "label": "Rushing",
-              "displayValue": "47",
-              "value": 47
-            },
-            "rushingAttempts": {
-              "label": "Rushing Attempts",
-              "displayValue": "8",
-              "value": 8
-            },
-            "yardsPerRushAttempt": {
-              "label": "Yards per rush",
-              "displayValue": "5.9",
-              "value": 5.875
-            },
-            "redZoneAttempts": {
-              "label": "Red Zone (Made-Att)",
-              "displayValue": "1-1",
-              "value": 1
+              "value": 0.6666666666666666
             },
             "totalPenaltiesYards": {
               "label": "Penalties",
-              "displayValue": "2-8",
+              "displayValue": "2-25",
               "value": 2
             },
             "turnovers": {
@@ -527,31 +405,153 @@
             },
             "possessionTime": {
               "label": "Possession",
-              "displayValue": " 7:31",
-              "value": 451
+              "displayValue": "15:48",
+              "value": 948
+            }
+          },
+          "home": {
+            "firstDowns": {
+              "label": "1st Downs",
+              "displayValue": "15",
+              "value": 15
+            },
+            "firstDownsPassing": {
+              "label": "Passing 1st downs",
+              "displayValue": "6",
+              "value": 6
+            },
+            "firstDownsRushing": {
+              "label": "Rushing 1st downs",
+              "displayValue": "8",
+              "value": 8
+            },
+            "firstDownsPenalty": {
+              "label": "1st downs from penalties",
+              "displayValue": "1",
+              "value": 1
+            },
+            "thirdDownEff": {
+              "label": "3rd down efficiency",
+              "displayValue": "2-3",
+              "value": 0.6666666667
+            },
+            "fourthDownEff": {
+              "label": "4th down efficiency",
+              "displayValue": "1-1",
+              "value": 1
+            },
+            "totalOffensivePlays": {
+              "label": "Total Plays",
+              "displayValue": "32",
+              "value": 32
+            },
+            "totalYards": {
+              "label": "Total Yards",
+              "displayValue": "192",
+              "value": 192
+            },
+            "yardsPerPlay": {
+              "label": "Yards per Play",
+              "displayValue": "6.0",
+              "value": 6
+            },
+            "totalDrives": {
+              "label": "Total Drives",
+              "displayValue": "4",
+              "value": 4
+            },
+            "netPassingYards": {
+              "label": "Passing",
+              "displayValue": "101",
+              "value": 101
+            },
+            "completionAttempts": {
+              "label": "Comp/Att",
+              "displayValue": "11/15",
+              "value": 11
+            },
+            "yardsPerPass": {
+              "label": "Yards per pass",
+              "displayValue": "6.3",
+              "value": 6.3125
+            },
+            "interceptions": {
+              "label": "Interceptions thrown",
+              "displayValue": "1",
+              "value": 1
+            },
+            "sacksYardsLost": {
+              "label": "Sacks-Yards Lost",
+              "displayValue": "1-5",
+              "value": 1
+            },
+            "rushingYards": {
+              "label": "Rushing",
+              "displayValue": "91",
+              "value": 91
+            },
+            "rushingAttempts": {
+              "label": "Rushing Attempts",
+              "displayValue": "16",
+              "value": 16
+            },
+            "yardsPerRushAttempt": {
+              "label": "Yards per rush",
+              "displayValue": "5.7",
+              "value": 5.688
+            },
+            "redZoneAttempts": {
+              "label": "Red Zone (Made-Att)",
+              "displayValue": "2-3",
+              "value": 0.6666666666666666
+            },
+            "totalPenaltiesYards": {
+              "label": "Penalties",
+              "displayValue": "3-13",
+              "value": 3
+            },
+            "turnovers": {
+              "label": "Turnovers",
+              "displayValue": "1",
+              "value": 1
+            },
+            "fumblesLost": {
+              "label": "Fumbles lost",
+              "displayValue": "0",
+              "value": 0
+            },
+            "defensiveTouchdowns": {
+              "label": "Defensive / Special Teams TDs",
+              "displayValue": "0",
+              "value": 0
+            },
+            "possessionTime": {
+              "label": "Possession",
+              "displayValue": "14:12",
+              "value": 852
             }
           }
         },
         "comparisonStats": [
           {
             "label": "TOTAL YARDS",
-            "away": "134",
-            "home": "76"
+            "away": "187",
+            "home": "192"
           },
           {
             "label": "PASS YARDS",
-            "away": "38",
-            "home": "29"
+            "away": "64",
+            "home": "101"
           },
           {
             "label": "RUSH YARDS",
-            "away": "96",
-            "home": "47"
+            "away": "123",
+            "home": "91"
           },
           {
             "label": "TURNOVERS",
             "away": "0",
-            "home": "0"
+            "home": "1"
           },
           {
             "label": "SACKS",
@@ -560,13 +560,13 @@
           },
           {
             "label": "3RD DOWN",
-            "away": "1-2",
+            "away": "1-3",
             "home": "2-3"
           },
           {
             "label": "POSSESSION",
-            "away": "11:38",
-            "home": " 7:31"
+            "away": "15:48",
+            "home": "14:12"
           }
         ],
         "players": {
@@ -589,19 +589,19 @@
                 "rushing": {
                   "CAR": {
                     "label": "CAR",
-                    "value": "9"
+                    "value": "12"
                   },
                   "YDS": {
                     "label": "YDS",
-                    "value": "84"
+                    "value": "108"
                   },
                   "AVG": {
                     "label": "AVG",
-                    "value": "9.3"
+                    "value": "9.0"
                   },
                   "TD": {
                     "label": "TD",
-                    "value": "0"
+                    "value": "1"
                   },
                   "LONG": {
                     "label": "LONG",
@@ -631,23 +631,23 @@
                   },
                   "TGTS": {
                     "label": "TGTS",
-                    "value": "1"
+                    "value": "2"
                   }
                 }
               },
-              "productionScore": 52.333333333333336,
+              "productionScore": 76.33333333333334,
               "displayStats": [
                 {
                   "label": "CAR",
-                  "value": "9"
+                  "value": "12"
                 },
                 {
                   "label": "YDS",
-                  "value": "84"
+                  "value": "108"
                 },
                 {
                   "label": "TD",
-                  "value": "0"
+                  "value": "1"
                 },
                 {
                   "label": "REC",
@@ -658,7 +658,204 @@
                   "value": "25"
                 }
               ],
-              "headline": "9 CAR \u00b7 84 YDS \u00b7 0 TD"
+              "headline": "12 CAR \u00b7 108 YDS \u00b7 1 TD"
+            },
+            {
+              "id": "4429084",
+              "name": "Anthony Richardson Sr.",
+              "shortName": "Anthony Richardson Sr.",
+              "team": "IND",
+              "teamId": "11",
+              "position": "QB",
+              "role": "Quarterback",
+              "jersey": "5",
+              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4429084.png",
+              "starter": false,
+              "groups": [
+                "offense"
+              ],
+              "statsByCategory": {
+                "passing": {
+                  "CATT": {
+                    "label": "C/ATT",
+                    "value": "11/15"
+                  },
+                  "YDS": {
+                    "label": "YDS",
+                    "value": "106"
+                  },
+                  "AVG": {
+                    "label": "AVG",
+                    "value": "7.1"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
+                  },
+                  "INT": {
+                    "label": "INT",
+                    "value": "1"
+                  },
+                  "SACKS": {
+                    "label": "SACKS",
+                    "value": "1-5"
+                  },
+                  "RTG": {
+                    "label": "RTG",
+                    "value": "64.9"
+                  }
+                },
+                "rushing": {
+                  "CAR": {
+                    "label": "CAR",
+                    "value": "6"
+                  },
+                  "YDS": {
+                    "label": "YDS",
+                    "value": "39"
+                  },
+                  "AVG": {
+                    "label": "AVG",
+                    "value": "6.5"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "1"
+                  },
+                  "LONG": {
+                    "label": "LONG",
+                    "value": "20"
+                  }
+                }
+              },
+              "productionScore": 43.5,
+              "displayStats": [
+                {
+                  "label": "C/ATT",
+                  "value": "11/15"
+                },
+                {
+                  "label": "YDS",
+                  "value": "106"
+                },
+                {
+                  "label": "TD",
+                  "value": "0"
+                },
+                {
+                  "label": "INT",
+                  "value": "1"
+                },
+                {
+                  "label": "YDS",
+                  "value": "39"
+                }
+              ],
+              "headline": "11/15 C/ATT \u00b7 106 YDS \u00b7 0 TD"
+            },
+            {
+              "id": "4242335",
+              "name": "Jonathan Taylor",
+              "shortName": "Jonathan Taylor",
+              "team": "IND",
+              "teamId": "11",
+              "position": "RB",
+              "role": "Running Back",
+              "jersey": "28",
+              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4242335.png",
+              "starter": false,
+              "groups": [
+                "offense",
+                "other"
+              ],
+              "statsByCategory": {
+                "rushing": {
+                  "CAR": {
+                    "label": "CAR",
+                    "value": "7"
+                  },
+                  "YDS": {
+                    "label": "YDS",
+                    "value": "38"
+                  },
+                  "AVG": {
+                    "label": "AVG",
+                    "value": "5.4"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "1"
+                  },
+                  "LONG": {
+                    "label": "LONG",
+                    "value": "13"
+                  }
+                },
+                "receiving": {
+                  "REC": {
+                    "label": "REC",
+                    "value": "1"
+                  },
+                  "YDS": {
+                    "label": "YDS",
+                    "value": "3"
+                  },
+                  "AVG": {
+                    "label": "AVG",
+                    "value": "3.0"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
+                  },
+                  "LONG": {
+                    "label": "LONG",
+                    "value": "3"
+                  },
+                  "TGTS": {
+                    "label": "TGTS",
+                    "value": "1"
+                  }
+                },
+                "fumbles": {
+                  "FUM": {
+                    "label": "FUM",
+                    "value": "1"
+                  },
+                  "LOST": {
+                    "label": "LOST",
+                    "value": "0"
+                  },
+                  "REC": {
+                    "label": "REC",
+                    "value": "1"
+                  }
+                }
+              },
+              "productionScore": 34,
+              "displayStats": [
+                {
+                  "label": "CAR",
+                  "value": "7"
+                },
+                {
+                  "label": "YDS",
+                  "value": "38"
+                },
+                {
+                  "label": "TD",
+                  "value": "1"
+                },
+                {
+                  "label": "REC",
+                  "value": "1"
+                },
+                {
+                  "label": "YDS",
+                  "value": "3"
+                }
+              ],
+              "headline": "7 CAR \u00b7 38 YDS \u00b7 1 TD"
             },
             {
               "id": "3915511",
@@ -678,15 +875,15 @@
                 "passing": {
                   "CATT": {
                     "label": "C/ATT",
-                    "value": "5/6"
+                    "value": "8/11"
                   },
                   "YDS": {
                     "label": "YDS",
-                    "value": "52"
+                    "value": "78"
                   },
                   "AVG": {
                     "label": "AVG",
-                    "value": "8.7"
+                    "value": "7.1"
                   },
                   "TD": {
                     "label": "TD",
@@ -702,19 +899,19 @@
                   },
                   "RTG": {
                     "label": "RTG",
-                    "value": "142.4"
+                    "value": "122.5"
                   }
                 }
               },
-              "productionScore": 25,
+              "productionScore": 31.5,
               "displayStats": [
                 {
                   "label": "C/ATT",
-                  "value": "5/6"
+                  "value": "8/11"
                 },
                 {
                   "label": "YDS",
-                  "value": "52"
+                  "value": "78"
                 },
                 {
                   "label": "TD",
@@ -725,7 +922,70 @@
                   "value": "0"
                 }
               ],
-              "headline": "5/6 C/ATT \u00b7 52 YDS \u00b7 1 TD"
+              "headline": "8/11 C/ATT \u00b7 78 YDS \u00b7 1 TD"
+            },
+            {
+              "id": "4431459",
+              "name": "Tyler Warren",
+              "shortName": "Tyler Warren",
+              "team": "IND",
+              "teamId": "11",
+              "position": "WR",
+              "role": "Receiver",
+              "jersey": "84",
+              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4431459.png",
+              "starter": false,
+              "groups": [
+                "offense"
+              ],
+              "statsByCategory": {
+                "receiving": {
+                  "REC": {
+                    "label": "REC",
+                    "value": "4"
+                  },
+                  "YDS": {
+                    "label": "YDS",
+                    "value": "35"
+                  },
+                  "AVG": {
+                    "label": "AVG",
+                    "value": "8.8"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
+                  },
+                  "LONG": {
+                    "label": "LONG",
+                    "value": "10"
+                  },
+                  "TGTS": {
+                    "label": "TGTS",
+                    "value": "4"
+                  }
+                }
+              },
+              "productionScore": 29.5,
+              "displayStats": [
+                {
+                  "label": "REC",
+                  "value": "4"
+                },
+                {
+                  "label": "YDS",
+                  "value": "35"
+                },
+                {
+                  "label": "TD",
+                  "value": "0"
+                },
+                {
+                  "label": "TGTS",
+                  "value": "4"
+                }
+              ],
+              "headline": "4 REC \u00b7 35 YDS \u00b7 0 TD"
             },
             {
               "id": "3116164",
@@ -765,7 +1025,7 @@
                   },
                   "TGTS": {
                     "label": "TGTS",
-                    "value": "1"
+                    "value": "2"
                   }
                 }
               },
@@ -785,221 +1045,10 @@
                 },
                 {
                   "label": "TGTS",
-                  "value": "1"
+                  "value": "2"
                 }
               ],
               "headline": "1 REC \u00b7 11 YDS \u00b7 1 TD"
-            },
-            {
-              "id": "4242335",
-              "name": "Jonathan Taylor",
-              "shortName": "Jonathan Taylor",
-              "team": "IND",
-              "teamId": "11",
-              "position": "RB",
-              "role": "Running Back",
-              "jersey": "28",
-              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4242335.png",
-              "starter": false,
-              "groups": [
-                "offense"
-              ],
-              "statsByCategory": {
-                "rushing": {
-                  "CAR": {
-                    "label": "CAR",
-                    "value": "4"
-                  },
-                  "YDS": {
-                    "label": "YDS",
-                    "value": "21"
-                  },
-                  "AVG": {
-                    "label": "AVG",
-                    "value": "5.3"
-                  },
-                  "TD": {
-                    "label": "TD",
-                    "value": "1"
-                  },
-                  "LONG": {
-                    "label": "LONG",
-                    "value": "8"
-                  }
-                }
-              },
-              "productionScore": 22.5,
-              "displayStats": [
-                {
-                  "label": "CAR",
-                  "value": "4"
-                },
-                {
-                  "label": "YDS",
-                  "value": "21"
-                },
-                {
-                  "label": "TD",
-                  "value": "1"
-                }
-              ],
-              "headline": "4 CAR \u00b7 21 YDS \u00b7 1 TD"
-            },
-            {
-              "id": "4429084",
-              "name": "Anthony Richardson Sr.",
-              "shortName": "Anthony Richardson Sr.",
-              "team": "IND",
-              "teamId": "11",
-              "position": "QB",
-              "role": "Quarterback",
-              "jersey": "5",
-              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4429084.png",
-              "starter": false,
-              "groups": [
-                "offense"
-              ],
-              "statsByCategory": {
-                "passing": {
-                  "CATT": {
-                    "label": "C/ATT",
-                    "value": "3/4"
-                  },
-                  "YDS": {
-                    "label": "YDS",
-                    "value": "34"
-                  },
-                  "AVG": {
-                    "label": "AVG",
-                    "value": "8.5"
-                  },
-                  "TD": {
-                    "label": "TD",
-                    "value": "0"
-                  },
-                  "INT": {
-                    "label": "INT",
-                    "value": "0"
-                  },
-                  "SACKS": {
-                    "label": "SACKS",
-                    "value": "1-5"
-                  },
-                  "RTG": {
-                    "label": "RTG",
-                    "value": "100.0"
-                  }
-                },
-                "rushing": {
-                  "CAR": {
-                    "label": "CAR",
-                    "value": "3"
-                  },
-                  "YDS": {
-                    "label": "YDS",
-                    "value": "23"
-                  },
-                  "AVG": {
-                    "label": "AVG",
-                    "value": "7.7"
-                  },
-                  "TD": {
-                    "label": "TD",
-                    "value": "0"
-                  },
-                  "LONG": {
-                    "label": "LONG",
-                    "value": "20"
-                  }
-                }
-              },
-              "productionScore": 16.166666666666668,
-              "displayStats": [
-                {
-                  "label": "C/ATT",
-                  "value": "3/4"
-                },
-                {
-                  "label": "YDS",
-                  "value": "34"
-                },
-                {
-                  "label": "TD",
-                  "value": "0"
-                },
-                {
-                  "label": "INT",
-                  "value": "0"
-                },
-                {
-                  "label": "YDS",
-                  "value": "23"
-                }
-              ],
-              "headline": "3/4 C/ATT \u00b7 34 YDS \u00b7 0 TD"
-            },
-            {
-              "id": "4431459",
-              "name": "Tyler Warren",
-              "shortName": "Tyler Warren",
-              "team": "IND",
-              "teamId": "11",
-              "position": "WR",
-              "role": "Receiver",
-              "jersey": "84",
-              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4431459.png",
-              "starter": false,
-              "groups": [
-                "offense"
-              ],
-              "statsByCategory": {
-                "receiving": {
-                  "REC": {
-                    "label": "REC",
-                    "value": "2"
-                  },
-                  "YDS": {
-                    "label": "YDS",
-                    "value": "17"
-                  },
-                  "AVG": {
-                    "label": "AVG",
-                    "value": "8.5"
-                  },
-                  "TD": {
-                    "label": "TD",
-                    "value": "0"
-                  },
-                  "LONG": {
-                    "label": "LONG",
-                    "value": "9"
-                  },
-                  "TGTS": {
-                    "label": "TGTS",
-                    "value": "2"
-                  }
-                }
-              },
-              "productionScore": 14.5,
-              "displayStats": [
-                {
-                  "label": "REC",
-                  "value": "2"
-                },
-                {
-                  "label": "YDS",
-                  "value": "17"
-                },
-                {
-                  "label": "TD",
-                  "value": "0"
-                },
-                {
-                  "label": "TGTS",
-                  "value": "2"
-                }
-              ],
-              "headline": "2 REC \u00b7 17 YDS \u00b7 0 TD"
             },
             {
               "id": "4429684",
@@ -1014,21 +1063,22 @@
               "starter": false,
               "groups": [
                 "offense",
+                "defense",
                 "specialTeams"
               ],
               "statsByCategory": {
                 "receiving": {
                   "REC": {
                     "label": "REC",
-                    "value": "1"
+                    "value": "2"
                   },
                   "YDS": {
                     "label": "YDS",
-                    "value": "17"
+                    "value": "26"
                   },
                   "AVG": {
                     "label": "AVG",
-                    "value": "17.0"
+                    "value": "13.0"
                   },
                   "TD": {
                     "label": "TD",
@@ -1040,21 +1090,51 @@
                   },
                   "TGTS": {
                     "label": "TGTS",
+                    "value": "2"
+                  }
+                },
+                "defense": {
+                  "TOT": {
+                    "label": "TOT",
                     "value": "1"
+                  },
+                  "SOLO": {
+                    "label": "SOLO",
+                    "value": "1"
+                  },
+                  "SACKS": {
+                    "label": "SACKS",
+                    "value": "0"
+                  },
+                  "TFL": {
+                    "label": "TFL",
+                    "value": "0"
+                  },
+                  "PD": {
+                    "label": "PD",
+                    "value": "0"
+                  },
+                  "QBHTS": {
+                    "label": "QB HTS",
+                    "value": "0"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
                   }
                 },
                 "specialTeams": {
                   "NO": {
                     "label": "NO",
-                    "value": "1"
+                    "value": "2"
                   },
                   "YDS": {
                     "label": "YDS",
-                    "value": "25"
+                    "value": "43"
                   },
                   "AVG": {
                     "label": "AVG",
-                    "value": "25.0"
+                    "value": "21.5"
                   },
                   "LONG": {
                     "label": "LONG",
@@ -1066,15 +1146,15 @@
                   }
                 }
               },
-              "productionScore": 11.5,
+              "productionScore": 19,
               "displayStats": [
                 {
                   "label": "REC",
-                  "value": "1"
+                  "value": "2"
                 },
                 {
                   "label": "YDS",
-                  "value": "17"
+                  "value": "26"
                 },
                 {
                   "label": "TD",
@@ -1082,10 +1162,73 @@
                 },
                 {
                   "label": "TGTS",
-                  "value": "1"
+                  "value": "2"
                 }
               ],
-              "headline": "1 REC \u00b7 17 YDS \u00b7 0 TD"
+              "headline": "2 REC \u00b7 26 YDS \u00b7 0 TD"
+            },
+            {
+              "id": "4362628",
+              "name": "Ja'Marr Chase",
+              "shortName": "Ja'Marr Chase",
+              "team": "CIN",
+              "teamId": "4",
+              "position": "WR",
+              "role": "Receiver",
+              "jersey": "1",
+              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4362628.png",
+              "starter": false,
+              "groups": [
+                "offense"
+              ],
+              "statsByCategory": {
+                "receiving": {
+                  "REC": {
+                    "label": "REC",
+                    "value": "3"
+                  },
+                  "YDS": {
+                    "label": "YDS",
+                    "value": "19"
+                  },
+                  "AVG": {
+                    "label": "AVG",
+                    "value": "6.3"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
+                  },
+                  "LONG": {
+                    "label": "LONG",
+                    "value": "11"
+                  },
+                  "TGTS": {
+                    "label": "TGTS",
+                    "value": "3"
+                  }
+                }
+              },
+              "productionScore": 18.5,
+              "displayStats": [
+                {
+                  "label": "REC",
+                  "value": "3"
+                },
+                {
+                  "label": "YDS",
+                  "value": "19"
+                },
+                {
+                  "label": "TD",
+                  "value": "0"
+                },
+                {
+                  "label": "TGTS",
+                  "value": "3"
+                }
+              ],
+              "headline": "3 REC \u00b7 19 YDS \u00b7 0 TD"
             },
             {
               "id": "3127310",
@@ -1105,15 +1248,15 @@
                 "receiving": {
                   "REC": {
                     "label": "REC",
-                    "value": "1"
+                    "value": "2"
                   },
                   "YDS": {
                     "label": "YDS",
-                    "value": "8"
+                    "value": "20"
                   },
                   "AVG": {
                     "label": "AVG",
-                    "value": "8.0"
+                    "value": "10.0"
                   },
                   "TD": {
                     "label": "TD",
@@ -1121,7 +1264,70 @@
                   },
                   "LONG": {
                     "label": "LONG",
-                    "value": "8"
+                    "value": "12"
+                  },
+                  "TGTS": {
+                    "label": "TGTS",
+                    "value": "2"
+                  }
+                }
+              },
+              "productionScore": 16,
+              "displayStats": [
+                {
+                  "label": "REC",
+                  "value": "2"
+                },
+                {
+                  "label": "YDS",
+                  "value": "20"
+                },
+                {
+                  "label": "TD",
+                  "value": "0"
+                },
+                {
+                  "label": "TGTS",
+                  "value": "2"
+                }
+              ],
+              "headline": "2 REC \u00b7 20 YDS \u00b7 0 TD"
+            },
+            {
+              "id": "3051889",
+              "name": "Laquon Treadwell",
+              "shortName": "Laquon Treadwell",
+              "team": "IND",
+              "teamId": "11",
+              "position": "WR",
+              "role": "Receiver",
+              "jersey": "13",
+              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/3051889.png",
+              "starter": false,
+              "groups": [
+                "offense"
+              ],
+              "statsByCategory": {
+                "receiving": {
+                  "REC": {
+                    "label": "REC",
+                    "value": "1"
+                  },
+                  "YDS": {
+                    "label": "YDS",
+                    "value": "15"
+                  },
+                  "AVG": {
+                    "label": "AVG",
+                    "value": "15.0"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
+                  },
+                  "LONG": {
+                    "label": "LONG",
+                    "value": "15"
                   },
                   "TGTS": {
                     "label": "TGTS",
@@ -1129,7 +1335,7 @@
                   }
                 }
               },
-              "productionScore": 7,
+              "productionScore": 10.5,
               "displayStats": [
                 {
                   "label": "REC",
@@ -1137,7 +1343,7 @@
                 },
                 {
                   "label": "YDS",
-                  "value": "8"
+                  "value": "15"
                 },
                 {
                   "label": "TD",
@@ -1148,7 +1354,267 @@
                   "value": "1"
                 }
               ],
-              "headline": "1 REC \u00b7 8 YDS \u00b7 0 TD"
+              "headline": "1 REC \u00b7 15 YDS \u00b7 0 TD"
+            },
+            {
+              "id": "4686468",
+              "name": "Seth McGowan",
+              "shortName": "Seth McGowan",
+              "team": "IND",
+              "teamId": "11",
+              "position": "RB",
+              "role": "Running Back",
+              "jersey": "20",
+              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4686468.png",
+              "starter": false,
+              "groups": [
+                "offense"
+              ],
+              "statsByCategory": {
+                "rushing": {
+                  "CAR": {
+                    "label": "CAR",
+                    "value": "2"
+                  },
+                  "YDS": {
+                    "label": "YDS",
+                    "value": "7"
+                  },
+                  "AVG": {
+                    "label": "AVG",
+                    "value": "3.5"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
+                  },
+                  "LONG": {
+                    "label": "LONG",
+                    "value": "4"
+                  }
+                },
+                "receiving": {
+                  "REC": {
+                    "label": "REC",
+                    "value": "1"
+                  },
+                  "YDS": {
+                    "label": "YDS",
+                    "value": "10"
+                  },
+                  "AVG": {
+                    "label": "AVG",
+                    "value": "10.0"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
+                  },
+                  "LONG": {
+                    "label": "LONG",
+                    "value": "10"
+                  },
+                  "TGTS": {
+                    "label": "TGTS",
+                    "value": "1"
+                  }
+                }
+              },
+              "productionScore": 8.833333333333334,
+              "displayStats": [
+                {
+                  "label": "CAR",
+                  "value": "2"
+                },
+                {
+                  "label": "YDS",
+                  "value": "7"
+                },
+                {
+                  "label": "TD",
+                  "value": "0"
+                },
+                {
+                  "label": "REC",
+                  "value": "1"
+                },
+                {
+                  "label": "YDS",
+                  "value": "10"
+                }
+              ],
+              "headline": "2 CAR \u00b7 7 YDS \u00b7 0 TD"
+            },
+            {
+              "id": "4683151",
+              "name": "Deion Burks",
+              "shortName": "Deion Burks",
+              "team": "IND",
+              "teamId": "11",
+              "position": "WR",
+              "role": "Receiver",
+              "jersey": "80",
+              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4683151.png",
+              "starter": false,
+              "groups": [
+                "offense"
+              ],
+              "statsByCategory": {
+                "receiving": {
+                  "REC": {
+                    "label": "REC",
+                    "value": "1"
+                  },
+                  "YDS": {
+                    "label": "YDS",
+                    "value": "10"
+                  },
+                  "AVG": {
+                    "label": "AVG",
+                    "value": "10.0"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
+                  },
+                  "LONG": {
+                    "label": "LONG",
+                    "value": "10"
+                  },
+                  "TGTS": {
+                    "label": "TGTS",
+                    "value": "1"
+                  }
+                }
+              },
+              "productionScore": 8,
+              "displayStats": [
+                {
+                  "label": "REC",
+                  "value": "1"
+                },
+                {
+                  "label": "YDS",
+                  "value": "10"
+                },
+                {
+                  "label": "TD",
+                  "value": "0"
+                },
+                {
+                  "label": "TGTS",
+                  "value": "1"
+                }
+              ],
+              "headline": "1 REC \u00b7 10 YDS \u00b7 0 TD"
+            },
+            {
+              "id": "4061956",
+              "name": "Ashton Dulin",
+              "shortName": "Ashton Dulin",
+              "team": "IND",
+              "teamId": "11",
+              "position": "RB",
+              "role": "Running Back",
+              "jersey": "16",
+              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4061956.png",
+              "starter": false,
+              "groups": [
+                "offense",
+                "specialTeams"
+              ],
+              "statsByCategory": {
+                "rushing": {
+                  "CAR": {
+                    "label": "CAR",
+                    "value": "1"
+                  },
+                  "YDS": {
+                    "label": "YDS",
+                    "value": "7"
+                  },
+                  "AVG": {
+                    "label": "AVG",
+                    "value": "7.0"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
+                  },
+                  "LONG": {
+                    "label": "LONG",
+                    "value": "7"
+                  }
+                },
+                "receiving": {
+                  "REC": {
+                    "label": "REC",
+                    "value": "1"
+                  },
+                  "YDS": {
+                    "label": "YDS",
+                    "value": "7"
+                  },
+                  "AVG": {
+                    "label": "AVG",
+                    "value": "7.0"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
+                  },
+                  "LONG": {
+                    "label": "LONG",
+                    "value": "7"
+                  },
+                  "TGTS": {
+                    "label": "TGTS",
+                    "value": "3"
+                  }
+                },
+                "specialTeams": {
+                  "NO": {
+                    "label": "NO",
+                    "value": "2"
+                  },
+                  "YDS": {
+                    "label": "YDS",
+                    "value": "58"
+                  },
+                  "AVG": {
+                    "label": "AVG",
+                    "value": "29.0"
+                  },
+                  "LONG": {
+                    "label": "LONG",
+                    "value": "33"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
+                  }
+                }
+              },
+              "productionScore": 7.833333333333334,
+              "displayStats": [
+                {
+                  "label": "CAR",
+                  "value": "1"
+                },
+                {
+                  "label": "YDS",
+                  "value": "7"
+                },
+                {
+                  "label": "TD",
+                  "value": "0"
+                },
+                {
+                  "label": "REC",
+                  "value": "1"
+                }
+              ],
+              "headline": "1 CAR \u00b7 7 YDS \u00b7 0 TD"
             },
             {
               "id": "4429299",
@@ -1204,305 +1670,6 @@
                 }
               ],
               "headline": "2 CAR \u00b7 11 YDS \u00b7 0 TD"
-            },
-            {
-              "id": "4362628",
-              "name": "Ja'Marr Chase",
-              "shortName": "Ja'Marr Chase",
-              "team": "CIN",
-              "teamId": "4",
-              "position": "WR",
-              "role": "Receiver",
-              "jersey": "1",
-              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4362628.png",
-              "starter": false,
-              "groups": [
-                "offense"
-              ],
-              "statsByCategory": {
-                "receiving": {
-                  "REC": {
-                    "label": "REC",
-                    "value": "1"
-                  },
-                  "YDS": {
-                    "label": "YDS",
-                    "value": "5"
-                  },
-                  "AVG": {
-                    "label": "AVG",
-                    "value": "5.0"
-                  },
-                  "TD": {
-                    "label": "TD",
-                    "value": "0"
-                  },
-                  "LONG": {
-                    "label": "LONG",
-                    "value": "5"
-                  },
-                  "TGTS": {
-                    "label": "TGTS",
-                    "value": "1"
-                  }
-                }
-              },
-              "productionScore": 5.5,
-              "displayStats": [
-                {
-                  "label": "REC",
-                  "value": "1"
-                },
-                {
-                  "label": "YDS",
-                  "value": "5"
-                },
-                {
-                  "label": "TD",
-                  "value": "0"
-                },
-                {
-                  "label": "TGTS",
-                  "value": "1"
-                }
-              ],
-              "headline": "1 REC \u00b7 5 YDS \u00b7 0 TD"
-            },
-            {
-              "id": "5085189",
-              "name": "Jack Endries",
-              "shortName": "Jack Endries",
-              "team": "CIN",
-              "teamId": "4",
-              "position": "WR",
-              "role": "Receiver",
-              "jersey": "84",
-              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/5085189.png",
-              "starter": false,
-              "groups": [
-                "offense"
-              ],
-              "statsByCategory": {
-                "receiving": {
-                  "REC": {
-                    "label": "REC",
-                    "value": "1"
-                  },
-                  "YDS": {
-                    "label": "YDS",
-                    "value": "3"
-                  },
-                  "AVG": {
-                    "label": "AVG",
-                    "value": "3.0"
-                  },
-                  "TD": {
-                    "label": "TD",
-                    "value": "0"
-                  },
-                  "LONG": {
-                    "label": "LONG",
-                    "value": "3"
-                  },
-                  "TGTS": {
-                    "label": "TGTS",
-                    "value": "1"
-                  }
-                }
-              },
-              "productionScore": 4.5,
-              "displayStats": [
-                {
-                  "label": "REC",
-                  "value": "1"
-                },
-                {
-                  "label": "YDS",
-                  "value": "3"
-                },
-                {
-                  "label": "TD",
-                  "value": "0"
-                },
-                {
-                  "label": "TGTS",
-                  "value": "1"
-                }
-              ],
-              "headline": "1 REC \u00b7 3 YDS \u00b7 0 TD"
-            },
-            {
-              "id": "4686468",
-              "name": "Seth McGowan",
-              "shortName": "Seth McGowan",
-              "team": "IND",
-              "teamId": "11",
-              "position": "RB",
-              "role": "Running Back",
-              "jersey": "20",
-              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4686468.png",
-              "starter": false,
-              "groups": [
-                "offense"
-              ],
-              "statsByCategory": {
-                "rushing": {
-                  "CAR": {
-                    "label": "CAR",
-                    "value": "1"
-                  },
-                  "YDS": {
-                    "label": "YDS",
-                    "value": "3"
-                  },
-                  "AVG": {
-                    "label": "AVG",
-                    "value": "3.0"
-                  },
-                  "TD": {
-                    "label": "TD",
-                    "value": "0"
-                  },
-                  "LONG": {
-                    "label": "LONG",
-                    "value": "3"
-                  }
-                }
-              },
-              "productionScore": 1.5,
-              "displayStats": [
-                {
-                  "label": "CAR",
-                  "value": "1"
-                },
-                {
-                  "label": "YDS",
-                  "value": "3"
-                },
-                {
-                  "label": "TD",
-                  "value": "0"
-                }
-              ],
-              "headline": "1 CAR \u00b7 3 YDS \u00b7 0 TD"
-            },
-            {
-              "id": "4700712",
-              "name": "Cam Grandy",
-              "shortName": "Cam Grandy",
-              "team": "CIN",
-              "teamId": "4",
-              "position": "RB",
-              "role": "Running Back",
-              "jersey": "85",
-              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4700712.png",
-              "starter": false,
-              "groups": [
-                "offense"
-              ],
-              "statsByCategory": {
-                "rushing": {
-                  "CAR": {
-                    "label": "CAR",
-                    "value": "1"
-                  },
-                  "YDS": {
-                    "label": "YDS",
-                    "value": "1"
-                  },
-                  "AVG": {
-                    "label": "AVG",
-                    "value": "1.0"
-                  },
-                  "TD": {
-                    "label": "TD",
-                    "value": "0"
-                  },
-                  "LONG": {
-                    "label": "LONG",
-                    "value": "1"
-                  }
-                }
-              },
-              "productionScore": 0.5,
-              "displayStats": [
-                {
-                  "label": "CAR",
-                  "value": "1"
-                },
-                {
-                  "label": "YDS",
-                  "value": "1"
-                },
-                {
-                  "label": "TD",
-                  "value": "0"
-                }
-              ],
-              "headline": "1 CAR \u00b7 1 YDS \u00b7 0 TD"
-            },
-            {
-              "id": "4050373",
-              "name": "Quez Watkins",
-              "shortName": "Quez Watkins",
-              "team": "IND",
-              "teamId": "11",
-              "position": "WR",
-              "role": "Receiver",
-              "jersey": "9",
-              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4050373.png",
-              "starter": false,
-              "groups": [
-                "offense"
-              ],
-              "statsByCategory": {
-                "receiving": {
-                  "REC": {
-                    "label": "REC",
-                    "value": "0"
-                  },
-                  "YDS": {
-                    "label": "YDS",
-                    "value": "0"
-                  },
-                  "AVG": {
-                    "label": "AVG",
-                    "value": "0.0"
-                  },
-                  "TD": {
-                    "label": "TD",
-                    "value": "0"
-                  },
-                  "LONG": {
-                    "label": "LONG",
-                    "value": "0"
-                  },
-                  "TGTS": {
-                    "label": "TGTS",
-                    "value": "1"
-                  }
-                }
-              },
-              "productionScore": 0,
-              "displayStats": [
-                {
-                  "label": "REC",
-                  "value": "0"
-                },
-                {
-                  "label": "YDS",
-                  "value": "0"
-                },
-                {
-                  "label": "TD",
-                  "value": "0"
-                },
-                {
-                  "label": "TGTS",
-                  "value": "1"
-                }
-              ],
-              "headline": "0 REC \u00b7 0 YDS \u00b7 0 TD"
             }
           ],
           "defense": [
@@ -1524,11 +1691,11 @@
                 "defense": {
                   "TOT": {
                     "label": "TOT",
-                    "value": "2"
+                    "value": "3"
                   },
                   "SOLO": {
                     "label": "SOLO",
-                    "value": "2"
+                    "value": "3"
                   },
                   "SACKS": {
                     "label": "SACKS",
@@ -1552,15 +1719,15 @@
                   }
                 }
               },
-              "productionScore": 35,
+              "productionScore": 39,
               "displayStats": [
                 {
                   "label": "TOT",
-                  "value": "2"
+                  "value": "3"
                 },
                 {
                   "label": "SOLO",
-                  "value": "2"
+                  "value": "3"
                 },
                 {
                   "label": "SACKS",
@@ -1575,7 +1742,7 @@
                   "value": "0"
                 }
               ],
-              "headline": "2 TOT \u00b7 2 SOLO \u00b7 1 SACKS"
+              "headline": "3 TOT \u00b7 3 SOLO \u00b7 1 SACKS"
             },
             {
               "id": "4427635",
@@ -1649,6 +1816,298 @@
               "headline": "2 TOT \u00b7 1 SOLO \u00b7 1 SACKS"
             },
             {
+              "id": "4567098",
+              "name": "Jordan Battle",
+              "shortName": "Jordan Battle",
+              "team": "CIN",
+              "teamId": "4",
+              "position": "DEF",
+              "role": "Defensive Player",
+              "jersey": "27",
+              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4567098.png",
+              "starter": false,
+              "groups": [
+                "defense"
+              ],
+              "statsByCategory": {
+                "defense": {
+                  "TOT": {
+                    "label": "TOT",
+                    "value": "1"
+                  },
+                  "SOLO": {
+                    "label": "SOLO",
+                    "value": "1"
+                  },
+                  "SACKS": {
+                    "label": "SACKS",
+                    "value": "0"
+                  },
+                  "TFL": {
+                    "label": "TFL",
+                    "value": "0"
+                  },
+                  "PD": {
+                    "label": "PD",
+                    "value": "1"
+                  },
+                  "QBHTS": {
+                    "label": "QB HTS",
+                    "value": "0"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
+                  },
+                  "INT": {
+                    "label": "INT",
+                    "value": "1"
+                  },
+                  "YDS": {
+                    "label": "YDS",
+                    "value": "4"
+                  }
+                }
+              },
+              "productionScore": 32,
+              "displayStats": [
+                {
+                  "label": "TOT",
+                  "value": "1"
+                },
+                {
+                  "label": "SOLO",
+                  "value": "1"
+                },
+                {
+                  "label": "SACKS",
+                  "value": "0"
+                },
+                {
+                  "label": "TFL",
+                  "value": "0"
+                },
+                {
+                  "label": "PD",
+                  "value": "1"
+                }
+              ],
+              "headline": "1 TOT \u00b7 1 SOLO \u00b7 0 SACKS"
+            },
+            {
+              "id": "4247726",
+              "name": "Bryan Cook",
+              "shortName": "Bryan Cook",
+              "team": "CIN",
+              "teamId": "4",
+              "position": "DEF",
+              "role": "Defensive Player",
+              "jersey": "6",
+              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4247726.png",
+              "starter": false,
+              "groups": [
+                "defense"
+              ],
+              "statsByCategory": {
+                "defense": {
+                  "TOT": {
+                    "label": "TOT",
+                    "value": "6"
+                  },
+                  "SOLO": {
+                    "label": "SOLO",
+                    "value": "5"
+                  },
+                  "SACKS": {
+                    "label": "SACKS",
+                    "value": "0"
+                  },
+                  "TFL": {
+                    "label": "TFL",
+                    "value": "0"
+                  },
+                  "PD": {
+                    "label": "PD",
+                    "value": "0"
+                  },
+                  "QBHTS": {
+                    "label": "QB HTS",
+                    "value": "0"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
+                  }
+                }
+              },
+              "productionScore": 24,
+              "displayStats": [
+                {
+                  "label": "TOT",
+                  "value": "6"
+                },
+                {
+                  "label": "SOLO",
+                  "value": "5"
+                },
+                {
+                  "label": "SACKS",
+                  "value": "0"
+                },
+                {
+                  "label": "TFL",
+                  "value": "0"
+                },
+                {
+                  "label": "PD",
+                  "value": "0"
+                }
+              ],
+              "headline": "6 TOT \u00b7 5 SOLO \u00b7 0 SACKS"
+            },
+            {
+              "id": "4431519",
+              "name": "Barrett Carter",
+              "shortName": "Barrett Carter",
+              "team": "CIN",
+              "teamId": "4",
+              "position": "DEF",
+              "role": "Defensive Player",
+              "jersey": "49",
+              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4431519.png",
+              "starter": false,
+              "groups": [
+                "defense"
+              ],
+              "statsByCategory": {
+                "defense": {
+                  "TOT": {
+                    "label": "TOT",
+                    "value": "5"
+                  },
+                  "SOLO": {
+                    "label": "SOLO",
+                    "value": "2"
+                  },
+                  "SACKS": {
+                    "label": "SACKS",
+                    "value": "0"
+                  },
+                  "TFL": {
+                    "label": "TFL",
+                    "value": "0"
+                  },
+                  "PD": {
+                    "label": "PD",
+                    "value": "0"
+                  },
+                  "QBHTS": {
+                    "label": "QB HTS",
+                    "value": "0"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
+                  }
+                }
+              },
+              "productionScore": 20,
+              "displayStats": [
+                {
+                  "label": "TOT",
+                  "value": "5"
+                },
+                {
+                  "label": "SOLO",
+                  "value": "2"
+                },
+                {
+                  "label": "SACKS",
+                  "value": "0"
+                },
+                {
+                  "label": "TFL",
+                  "value": "0"
+                },
+                {
+                  "label": "PD",
+                  "value": "0"
+                }
+              ],
+              "headline": "5 TOT \u00b7 2 SOLO \u00b7 0 SACKS"
+            },
+            {
+              "id": "4905664",
+              "name": "A.J. Haulcy",
+              "shortName": "A.J. Haulcy",
+              "team": "IND",
+              "teamId": "11",
+              "position": "DEF",
+              "role": "Defensive Player",
+              "jersey": "25",
+              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4905664.png",
+              "starter": false,
+              "groups": [
+                "defense"
+              ],
+              "statsByCategory": {
+                "defense": {
+                  "TOT": {
+                    "label": "TOT",
+                    "value": "5"
+                  },
+                  "SOLO": {
+                    "label": "SOLO",
+                    "value": "3"
+                  },
+                  "SACKS": {
+                    "label": "SACKS",
+                    "value": "0"
+                  },
+                  "TFL": {
+                    "label": "TFL",
+                    "value": "0"
+                  },
+                  "PD": {
+                    "label": "PD",
+                    "value": "0"
+                  },
+                  "QBHTS": {
+                    "label": "QB HTS",
+                    "value": "0"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
+                  }
+                }
+              },
+              "productionScore": 20,
+              "displayStats": [
+                {
+                  "label": "TOT",
+                  "value": "5"
+                },
+                {
+                  "label": "SOLO",
+                  "value": "3"
+                },
+                {
+                  "label": "SACKS",
+                  "value": "0"
+                },
+                {
+                  "label": "TFL",
+                  "value": "0"
+                },
+                {
+                  "label": "PD",
+                  "value": "0"
+                }
+              ],
+              "headline": "5 TOT \u00b7 3 SOLO \u00b7 0 SACKS"
+            },
+            {
               "id": "4587724",
               "name": "West Weeks",
               "shortName": "West Weeks",
@@ -1720,15 +2179,132 @@
               "headline": "5 TOT \u00b7 1 SOLO \u00b7 0 SACKS"
             },
             {
-              "id": "4905664",
-              "name": "A.J. Haulcy",
-              "shortName": "A.J. Haulcy",
+              "id": "4429684",
+              "name": "Anthony Gould",
+              "shortName": "Anthony Gould",
               "team": "IND",
               "teamId": "11",
+              "position": "WR",
+              "role": "Receiver",
+              "jersey": "6",
+              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4429684.png",
+              "starter": false,
+              "groups": [
+                "offense",
+                "defense",
+                "specialTeams"
+              ],
+              "statsByCategory": {
+                "receiving": {
+                  "REC": {
+                    "label": "REC",
+                    "value": "2"
+                  },
+                  "YDS": {
+                    "label": "YDS",
+                    "value": "26"
+                  },
+                  "AVG": {
+                    "label": "AVG",
+                    "value": "13.0"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
+                  },
+                  "LONG": {
+                    "label": "LONG",
+                    "value": "17"
+                  },
+                  "TGTS": {
+                    "label": "TGTS",
+                    "value": "2"
+                  }
+                },
+                "defense": {
+                  "TOT": {
+                    "label": "TOT",
+                    "value": "1"
+                  },
+                  "SOLO": {
+                    "label": "SOLO",
+                    "value": "1"
+                  },
+                  "SACKS": {
+                    "label": "SACKS",
+                    "value": "0"
+                  },
+                  "TFL": {
+                    "label": "TFL",
+                    "value": "0"
+                  },
+                  "PD": {
+                    "label": "PD",
+                    "value": "0"
+                  },
+                  "QBHTS": {
+                    "label": "QB HTS",
+                    "value": "0"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
+                  }
+                },
+                "specialTeams": {
+                  "NO": {
+                    "label": "NO",
+                    "value": "2"
+                  },
+                  "YDS": {
+                    "label": "YDS",
+                    "value": "43"
+                  },
+                  "AVG": {
+                    "label": "AVG",
+                    "value": "21.5"
+                  },
+                  "LONG": {
+                    "label": "LONG",
+                    "value": "25"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
+                  }
+                }
+              },
+              "productionScore": 19,
+              "displayStats": [
+                {
+                  "label": "REC",
+                  "value": "2"
+                },
+                {
+                  "label": "YDS",
+                  "value": "26"
+                },
+                {
+                  "label": "TD",
+                  "value": "0"
+                },
+                {
+                  "label": "TGTS",
+                  "value": "2"
+                }
+              ],
+              "headline": "2 REC \u00b7 26 YDS \u00b7 0 TD"
+            },
+            {
+              "id": "4427729",
+              "name": "Demetrius Knight Jr.",
+              "shortName": "Demetrius Knight Jr.",
+              "team": "CIN",
+              "teamId": "4",
               "position": "DEF",
               "role": "Defensive Player",
-              "jersey": "25",
-              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4905664.png",
+              "jersey": "44",
+              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4427729.png",
               "starter": false,
               "groups": [
                 "defense"
@@ -1933,299 +2509,15 @@
               "headline": "2 TOT \u00b7 1 SOLO \u00b7 0 SACKS"
             },
             {
-              "id": "4035483",
-              "name": "Dexter Lawrence II",
-              "shortName": "Dexter Lawrence II",
+              "id": "4240754",
+              "name": "Boye Mafe",
+              "shortName": "Boye Mafe",
               "team": "CIN",
               "teamId": "4",
               "position": "DEF",
               "role": "Defensive Player",
-              "jersey": "97",
-              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4035483.png",
-              "starter": false,
-              "groups": [
-                "defense"
-              ],
-              "statsByCategory": {
-                "defense": {
-                  "TOT": {
-                    "label": "TOT",
-                    "value": "2"
-                  },
-                  "SOLO": {
-                    "label": "SOLO",
-                    "value": "2"
-                  },
-                  "SACKS": {
-                    "label": "SACKS",
-                    "value": "0"
-                  },
-                  "TFL": {
-                    "label": "TFL",
-                    "value": "0"
-                  },
-                  "PD": {
-                    "label": "PD",
-                    "value": "0"
-                  },
-                  "QBHTS": {
-                    "label": "QB HTS",
-                    "value": "0"
-                  },
-                  "TD": {
-                    "label": "TD",
-                    "value": "0"
-                  }
-                }
-              },
-              "productionScore": 8,
-              "displayStats": [
-                {
-                  "label": "TOT",
-                  "value": "2"
-                },
-                {
-                  "label": "SOLO",
-                  "value": "2"
-                },
-                {
-                  "label": "SACKS",
-                  "value": "0"
-                },
-                {
-                  "label": "TFL",
-                  "value": "0"
-                },
-                {
-                  "label": "PD",
-                  "value": "0"
-                }
-              ],
-              "headline": "2 TOT \u00b7 2 SOLO \u00b7 0 SACKS"
-            },
-            {
-              "id": "4572036",
-              "name": "DJ Turner II",
-              "shortName": "DJ Turner II",
-              "team": "CIN",
-              "teamId": "4",
-              "position": "DEF",
-              "role": "Defensive Player",
-              "jersey": "0",
-              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4572036.png",
-              "starter": false,
-              "groups": [
-                "defense"
-              ],
-              "statsByCategory": {
-                "defense": {
-                  "TOT": {
-                    "label": "TOT",
-                    "value": "2"
-                  },
-                  "SOLO": {
-                    "label": "SOLO",
-                    "value": "2"
-                  },
-                  "SACKS": {
-                    "label": "SACKS",
-                    "value": "0"
-                  },
-                  "TFL": {
-                    "label": "TFL",
-                    "value": "0"
-                  },
-                  "PD": {
-                    "label": "PD",
-                    "value": "0"
-                  },
-                  "QBHTS": {
-                    "label": "QB HTS",
-                    "value": "0"
-                  },
-                  "TD": {
-                    "label": "TD",
-                    "value": "0"
-                  }
-                }
-              },
-              "productionScore": 8,
-              "displayStats": [
-                {
-                  "label": "TOT",
-                  "value": "2"
-                },
-                {
-                  "label": "SOLO",
-                  "value": "2"
-                },
-                {
-                  "label": "SACKS",
-                  "value": "0"
-                },
-                {
-                  "label": "TFL",
-                  "value": "0"
-                },
-                {
-                  "label": "PD",
-                  "value": "0"
-                }
-              ],
-              "headline": "2 TOT \u00b7 2 SOLO \u00b7 0 SACKS"
-            },
-            {
-              "id": "4427729",
-              "name": "Demetrius Knight Jr.",
-              "shortName": "Demetrius Knight Jr.",
-              "team": "CIN",
-              "teamId": "4",
-              "position": "DEF",
-              "role": "Defensive Player",
-              "jersey": "44",
-              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4427729.png",
-              "starter": false,
-              "groups": [
-                "defense"
-              ],
-              "statsByCategory": {
-                "defense": {
-                  "TOT": {
-                    "label": "TOT",
-                    "value": "2"
-                  },
-                  "SOLO": {
-                    "label": "SOLO",
-                    "value": "0"
-                  },
-                  "SACKS": {
-                    "label": "SACKS",
-                    "value": "0"
-                  },
-                  "TFL": {
-                    "label": "TFL",
-                    "value": "0"
-                  },
-                  "PD": {
-                    "label": "PD",
-                    "value": "0"
-                  },
-                  "QBHTS": {
-                    "label": "QB HTS",
-                    "value": "0"
-                  },
-                  "TD": {
-                    "label": "TD",
-                    "value": "0"
-                  }
-                }
-              },
-              "productionScore": 8,
-              "displayStats": [
-                {
-                  "label": "TOT",
-                  "value": "2"
-                },
-                {
-                  "label": "SOLO",
-                  "value": "0"
-                },
-                {
-                  "label": "SACKS",
-                  "value": "0"
-                },
-                {
-                  "label": "TFL",
-                  "value": "0"
-                },
-                {
-                  "label": "PD",
-                  "value": "0"
-                }
-              ],
-              "headline": "2 TOT \u00b7 0 SOLO \u00b7 0 SACKS"
-            },
-            {
-              "id": "4431519",
-              "name": "Barrett Carter",
-              "shortName": "Barrett Carter",
-              "team": "CIN",
-              "teamId": "4",
-              "position": "DEF",
-              "role": "Defensive Player",
-              "jersey": "49",
-              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4431519.png",
-              "starter": false,
-              "groups": [
-                "defense"
-              ],
-              "statsByCategory": {
-                "defense": {
-                  "TOT": {
-                    "label": "TOT",
-                    "value": "2"
-                  },
-                  "SOLO": {
-                    "label": "SOLO",
-                    "value": "0"
-                  },
-                  "SACKS": {
-                    "label": "SACKS",
-                    "value": "0"
-                  },
-                  "TFL": {
-                    "label": "TFL",
-                    "value": "0"
-                  },
-                  "PD": {
-                    "label": "PD",
-                    "value": "0"
-                  },
-                  "QBHTS": {
-                    "label": "QB HTS",
-                    "value": "0"
-                  },
-                  "TD": {
-                    "label": "TD",
-                    "value": "0"
-                  }
-                }
-              },
-              "productionScore": 8,
-              "displayStats": [
-                {
-                  "label": "TOT",
-                  "value": "2"
-                },
-                {
-                  "label": "SOLO",
-                  "value": "0"
-                },
-                {
-                  "label": "SACKS",
-                  "value": "0"
-                },
-                {
-                  "label": "TFL",
-                  "value": "0"
-                },
-                {
-                  "label": "PD",
-                  "value": "0"
-                }
-              ],
-              "headline": "2 TOT \u00b7 0 SOLO \u00b7 0 SACKS"
-            },
-            {
-              "id": "4035861",
-              "name": "Cam Bynum",
-              "shortName": "Cam Bynum",
-              "team": "IND",
-              "teamId": "11",
-              "position": "DEF",
-              "role": "Defensive Player",
-              "jersey": "0",
-              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4035861.png",
+              "jersey": "53",
+              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4240754.png",
               "starter": false,
               "groups": [
                 "defense"
@@ -2250,7 +2542,7 @@
                   },
                   "PD": {
                     "label": "PD",
-                    "value": "0"
+                    "value": "1"
                   },
                   "QBHTS": {
                     "label": "QB HTS",
@@ -2262,7 +2554,7 @@
                   }
                 }
               },
-              "productionScore": 8,
+              "productionScore": 14,
               "displayStats": [
                 {
                   "label": "TOT",
@@ -2282,163 +2574,21 @@
                 },
                 {
                   "label": "PD",
-                  "value": "0"
+                  "value": "1"
                 }
               ],
               "headline": "2 TOT \u00b7 1 SOLO \u00b7 0 SACKS"
             },
             {
-              "id": "4037361",
-              "name": "Charvarius Ward",
-              "shortName": "Charvarius Ward",
-              "team": "IND",
-              "teamId": "11",
-              "position": "DEF",
-              "role": "Defensive Player",
-              "jersey": "7",
-              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4037361.png",
-              "starter": false,
-              "groups": [
-                "defense"
-              ],
-              "statsByCategory": {
-                "defense": {
-                  "TOT": {
-                    "label": "TOT",
-                    "value": "2"
-                  },
-                  "SOLO": {
-                    "label": "SOLO",
-                    "value": "0"
-                  },
-                  "SACKS": {
-                    "label": "SACKS",
-                    "value": "0"
-                  },
-                  "TFL": {
-                    "label": "TFL",
-                    "value": "0"
-                  },
-                  "PD": {
-                    "label": "PD",
-                    "value": "0"
-                  },
-                  "QBHTS": {
-                    "label": "QB HTS",
-                    "value": "0"
-                  },
-                  "TD": {
-                    "label": "TD",
-                    "value": "0"
-                  }
-                }
-              },
-              "productionScore": 8,
-              "displayStats": [
-                {
-                  "label": "TOT",
-                  "value": "2"
-                },
-                {
-                  "label": "SOLO",
-                  "value": "0"
-                },
-                {
-                  "label": "SACKS",
-                  "value": "0"
-                },
-                {
-                  "label": "TFL",
-                  "value": "0"
-                },
-                {
-                  "label": "PD",
-                  "value": "0"
-                }
-              ],
-              "headline": "2 TOT \u00b7 0 SOLO \u00b7 0 SACKS"
-            },
-            {
-              "id": "4566154",
-              "name": "Jaylahn Tuimoloau",
-              "shortName": "Jaylahn Tuimoloau",
-              "team": "IND",
-              "teamId": "11",
-              "position": "DEF",
-              "role": "Defensive Player",
-              "jersey": "91",
-              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4566154.png",
-              "starter": false,
-              "groups": [
-                "defense"
-              ],
-              "statsByCategory": {
-                "defense": {
-                  "TOT": {
-                    "label": "TOT",
-                    "value": "2"
-                  },
-                  "SOLO": {
-                    "label": "SOLO",
-                    "value": "0"
-                  },
-                  "SACKS": {
-                    "label": "SACKS",
-                    "value": "0"
-                  },
-                  "TFL": {
-                    "label": "TFL",
-                    "value": "0"
-                  },
-                  "PD": {
-                    "label": "PD",
-                    "value": "0"
-                  },
-                  "QBHTS": {
-                    "label": "QB HTS",
-                    "value": "0"
-                  },
-                  "TD": {
-                    "label": "TD",
-                    "value": "0"
-                  }
-                }
-              },
-              "productionScore": 8,
-              "displayStats": [
-                {
-                  "label": "TOT",
-                  "value": "2"
-                },
-                {
-                  "label": "SOLO",
-                  "value": "0"
-                },
-                {
-                  "label": "SACKS",
-                  "value": "0"
-                },
-                {
-                  "label": "TFL",
-                  "value": "0"
-                },
-                {
-                  "label": "PD",
-                  "value": "0"
-                }
-              ],
-              "headline": "2 TOT \u00b7 0 SOLO \u00b7 0 SACKS"
-            },
-            {
-              "id": "4240071",
-              "name": "Russ Yeast",
-              "shortName": "Russ Yeast",
+              "id": "4428985",
+              "name": "Myles Murphy",
+              "shortName": "Myles Murphy",
               "team": "CIN",
               "teamId": "4",
               "position": "DEF",
               "role": "Defensive Player",
-              "jersey": "22",
-              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4240071.png",
+              "jersey": "99",
+              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4428985.png",
               "starter": false,
               "groups": [
                 "defense"
@@ -2447,7 +2597,78 @@
                 "defense": {
                   "TOT": {
                     "label": "TOT",
+                    "value": "2"
+                  },
+                  "SOLO": {
+                    "label": "SOLO",
                     "value": "1"
+                  },
+                  "SACKS": {
+                    "label": "SACKS",
+                    "value": "0"
+                  },
+                  "TFL": {
+                    "label": "TFL",
+                    "value": "0"
+                  },
+                  "PD": {
+                    "label": "PD",
+                    "value": "1"
+                  },
+                  "QBHTS": {
+                    "label": "QB HTS",
+                    "value": "0"
+                  },
+                  "TD": {
+                    "label": "TD",
+                    "value": "0"
+                  }
+                }
+              },
+              "productionScore": 14,
+              "displayStats": [
+                {
+                  "label": "TOT",
+                  "value": "2"
+                },
+                {
+                  "label": "SOLO",
+                  "value": "1"
+                },
+                {
+                  "label": "SACKS",
+                  "value": "0"
+                },
+                {
+                  "label": "TFL",
+                  "value": "0"
+                },
+                {
+                  "label": "PD",
+                  "value": "1"
+                }
+              ],
+              "headline": "2 TOT \u00b7 1 SOLO \u00b7 0 SACKS"
+            },
+            {
+              "id": "4426422",
+              "name": "Dax Hill",
+              "shortName": "Dax Hill",
+              "team": "CIN",
+              "teamId": "4",
+              "position": "DEF",
+              "role": "Defensive Player",
+              "jersey": "23",
+              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4426422.png",
+              "starter": false,
+              "groups": [
+                "defense"
+              ],
+              "statsByCategory": {
+                "defense": {
+                  "TOT": {
+                    "label": "TOT",
+                    "value": "3"
                   },
                   "SOLO": {
                     "label": "SOLO",
@@ -2475,11 +2696,11 @@
                   }
                 }
               },
-              "productionScore": 4,
+              "productionScore": 12,
               "displayStats": [
                 {
                   "label": "TOT",
-                  "value": "1"
+                  "value": "3"
                 },
                 {
                   "label": "SOLO",
@@ -2498,7 +2719,7 @@
                   "value": "0"
                 }
               ],
-              "headline": "1 TOT \u00b7 1 SOLO \u00b7 0 SACKS"
+              "headline": "3 TOT \u00b7 1 SOLO \u00b7 0 SACKS"
             }
           ],
           "linePlay": [
@@ -2521,7 +2742,7 @@
               "displayStats": [
                 {
                   "label": "PASS-BLOCK SNAPS",
-                  "value": "7"
+                  "value": "12"
                 },
                 {
                   "label": "SACKS ALLOWED",
@@ -2529,18 +2750,18 @@
                 },
                 {
                   "label": "RUSH YDS",
-                  "value": "96"
+                  "value": "123"
                 },
                 {
                   "label": "PASS YDS",
-                  "value": "38"
+                  "value": "64"
                 },
                 {
                   "label": "TFL ALLOWED",
                   "value": "\u2014"
                 }
               ],
-              "headline": "7 pass-block snaps \u00b7 1 sacks allowed",
+              "headline": "12 pass-block snaps \u00b7 1 sacks allowed",
               "note": "Team-level line tracking; individual blocker grades require a premium data feed."
             },
             {
@@ -2562,7 +2783,7 @@
               "displayStats": [
                 {
                   "label": "PASS-BLOCK SNAPS",
-                  "value": "5"
+                  "value": "16"
                 },
                 {
                   "label": "SACKS ALLOWED",
@@ -2570,23 +2791,32 @@
                 },
                 {
                   "label": "RUSH YDS",
-                  "value": "47"
+                  "value": "91"
                 },
                 {
                   "label": "PASS YDS",
-                  "value": "29"
+                  "value": "101"
                 },
                 {
                   "label": "TFL ALLOWED",
                   "value": "\u2014"
                 }
               ],
-              "headline": "5 pass-block snaps \u00b7 1 sacks allowed",
+              "headline": "16 pass-block snaps \u00b7 1 sacks allowed",
               "note": "Team-level line tracking; individual blocker grades require a premium data feed."
             }
           ]
         },
         "injuries": [
+          {
+            "athleteId": "4430957",
+            "name": "Tanor Bortolini",
+            "team": "IND",
+            "teamId": "11",
+            "status": "Questionable",
+            "type": "questionable",
+            "details": "Ankle"
+          },
           {
             "athleteId": "4039034",
             "name": "Shane Buechele",
@@ -2617,15 +2847,6 @@
           {
             "athleteId": "4696488",
             "name": "Easton Kilty",
-            "team": "IND",
-            "teamId": "11",
-            "status": "Out",
-            "type": "out",
-            "details": "Coach's Decision"
-          },
-          {
-            "athleteId": "4570577",
-            "name": "Wanya Morris",
             "team": "IND",
             "teamId": "11",
             "status": "Out",
@@ -2680,47 +2901,69 @@
         ],
         "drives": [
           {
-            "id": "4018731453",
-            "team": "CIN",
-            "description": "14 plays, 57 yards, 8:18",
-            "yards": 57,
-            "plays": 14,
-            "timeElapsed": "8:18",
-            "start": "CIN 26",
-            "end": "IND 17",
-            "result": "Field Goal"
-          },
-          {
-            "id": "4018731453",
-            "team": "CIN",
-            "description": "14 plays, 57 yards, 8:18",
-            "yards": 57,
-            "plays": 14,
-            "timeElapsed": "8:18",
-            "start": "CIN 26",
-            "end": "IND 17",
-            "result": "Field Goal"
-          },
-          {
-            "id": "4018731452",
+            "id": "4018731458",
             "team": "IND",
-            "description": "13 plays, 71 yards, 7:31",
-            "yards": 71,
-            "plays": 13,
-            "timeElapsed": "7:31",
-            "start": "IND 29",
-            "end": "CIN 0",
+            "description": "9 plays, 47 yards, 0:52",
+            "yards": 47,
+            "plays": 9,
+            "timeElapsed": "0:52",
+            "start": "IND 40",
+            "end": "CIN 13",
+            "result": "Field Goal"
+          },
+          {
+            "id": "4018731458",
+            "team": "IND",
+            "description": "9 plays, 47 yards, 0:52",
+            "yards": 47,
+            "plays": 9,
+            "timeElapsed": "0:52",
+            "start": "IND 40",
+            "end": "CIN 13",
+            "result": "Field Goal"
+          },
+          {
+            "id": "4018731457",
+            "team": "CIN",
+            "description": "4 plays, -7 yards, 1:00",
+            "yards": -7,
+            "plays": 4,
+            "timeElapsed": "1:00",
+            "start": "IND 31",
+            "end": "IND 38",
+            "result": "Field Goal"
+          },
+          {
+            "id": "4018731456",
+            "team": "IND",
+            "description": "2 plays, -2 yards, 0:42",
+            "yards": -2,
+            "plays": 2,
+            "timeElapsed": "0:42",
+            "start": "IND 31",
+            "end": "IND 29",
+            "result": "Interception"
+          },
+          {
+            "id": "4018731455",
+            "team": "CIN",
+            "description": "6 plays, 50 yards, 3:10",
+            "yards": 50,
+            "plays": 6,
+            "timeElapsed": "3:10",
+            "start": "50",
+            "end": "IND 0",
             "result": "Touchdown"
           },
           {
-            "id": "4018731451",
-            "team": "CIN",
-            "description": "6 plays, 80 yards, 3:20",
-            "yards": 80,
-            "plays": 6,
-            "timeElapsed": "3:20",
-            "start": "CIN 20",
-            "end": "IND 0",
+            "id": "4018731454",
+            "team": "IND",
+            "description": "9 plays, 81 yards, 5:07",
+            "yards": 81,
+            "plays": 9,
+            "timeElapsed": "5:07",
+            "start": "IND 19",
+            "end": "CIN 0",
             "result": "Touchdown"
           }
         ],
@@ -2730,9 +2973,9 @@
             "abbreviation": "PYDS",
             "leaders": [
               {
-                "name": "Joe Burrow",
-                "athleteId": "3915511",
-                "displayValue": "5/6, 52 YDS, 1 TD",
+                "name": "Anthony Richardson Sr.",
+                "athleteId": "4429084",
+                "displayValue": "11/15, 106 YDS, 1 INT",
                 "team": ""
               }
             ]
@@ -2744,7 +2987,7 @@
               {
                 "name": "Samaje Perine",
                 "athleteId": "3116389",
-                "displayValue": "9 CAR, 84 YDS",
+                "displayValue": "12 CAR, 108 YDS, 1 TD",
                 "team": ""
               }
             ]
@@ -2754,9 +2997,9 @@
             "abbreviation": "RECYDS",
             "leaders": [
               {
-                "name": "Samaje Perine",
-                "athleteId": "3116389",
-                "displayValue": "1 REC, 25 YDS",
+                "name": "Tyler Warren",
+                "athleteId": "4431459",
+                "displayValue": "4 REC, 35 YDS",
                 "team": ""
               }
             ]
@@ -2764,9 +3007,9 @@
         ],
         "winProbability": {
           "awayTeamId": "4",
-          "away": 73.3,
+          "away": 73.5,
           "homeTeamId": "11",
-          "home": 26.7
+          "home": 26.5
         }
       },
       {
@@ -2963,15 +3206,6 @@
             "details": "Surgery"
           },
           {
-            "athleteId": "4360438",
-            "name": "Brandon Aiyuk",
-            "team": "WSH",
-            "teamId": "28",
-            "status": "Out",
-            "type": "out",
-            "details": "Not Specified"
-          },
-          {
             "athleteId": "3127273",
             "name": "Frankie Luvu",
             "team": "WSH",
@@ -3006,6 +3240,15 @@
             "status": "Out",
             "type": "out",
             "details": "Not Specified"
+          },
+          {
+            "athleteId": "5081335",
+            "name": "Drew Stevens",
+            "team": "WSH",
+            "teamId": "28",
+            "status": "Injured Reserve",
+            "type": "Injured Reserve",
+            "details": "Strain"
           }
         ],
         "drives": [],
@@ -14259,7 +14502,7 @@
           "indoor": null
         },
         "weather": {
-          "display": "18",
+          "display": "12",
           "temperature": 39
         },
         "broadcasts": [
@@ -15199,6 +15442,15 @@
         },
         "injuries": [
           {
+            "athleteId": "4243375",
+            "name": "Dylan Parham",
+            "team": "NYJ",
+            "teamId": "20",
+            "status": "Doubtful",
+            "type": "doubtful",
+            "details": "Not Specified"
+          },
+          {
             "athleteId": "4905597",
             "name": "Anez Cooper",
             "team": "NYJ",
@@ -15228,15 +15480,6 @@
           {
             "athleteId": "4361372",
             "name": "Jeremy Ruckert",
-            "team": "NYJ",
-            "teamId": "20",
-            "status": "Questionable",
-            "type": "questionable",
-            "details": "Not Specified"
-          },
-          {
-            "athleteId": "4243375",
-            "name": "Dylan Parham",
             "team": "NYJ",
             "teamId": "20",
             "status": "Questionable",
@@ -21183,15 +21426,6 @@
               "details": "Surgery"
             },
             {
-              "athleteId": "4360438",
-              "name": "Brandon Aiyuk",
-              "team": "WSH",
-              "teamId": "28",
-              "status": "Out",
-              "type": "out",
-              "details": "Not Specified"
-            },
-            {
               "athleteId": "3127273",
               "name": "Frankie Luvu",
               "team": "WSH",
@@ -21226,6 +21460,15 @@
               "status": "Out",
               "type": "out",
               "details": "Not Specified"
+            },
+            {
+              "athleteId": "5081335",
+              "name": "Drew Stevens",
+              "team": "WSH",
+              "teamId": "28",
+              "status": "Injured Reserve",
+              "type": "Injured Reserve",
+              "details": "Strain"
             }
           ],
           "news": [],
@@ -24959,7 +25202,7 @@
         "locked": false,
         "lockStatus": "UPDATES UNTIL KICKOFF",
         "read": "TB and ATL enter with no single overwhelming team-level edge, so individual role and matchup signals matter more.",
-        "context": "Mercedes-Benz Stadium \u00b7 18 \u00b7 Head-to-head is used only when the source supplies a verified prior meeting.",
+        "context": "Mercedes-Benz Stadium \u00b7 12 \u00b7 Head-to-head is used only when the source supplies a verified prior meeting.",
         "picks": [
           {
             "athleteId": "3052587",
@@ -38014,6 +38257,15 @@
         "evidence": {
           "injuries": [
             {
+              "athleteId": "4243375",
+              "name": "Dylan Parham",
+              "team": "NYJ",
+              "teamId": "20",
+              "status": "Doubtful",
+              "type": "doubtful",
+              "details": "Not Specified"
+            },
+            {
               "athleteId": "4905597",
               "name": "Anez Cooper",
               "team": "NYJ",
@@ -38043,15 +38295,6 @@
             {
               "athleteId": "4361372",
               "name": "Jeremy Ruckert",
-              "team": "NYJ",
-              "teamId": "20",
-              "status": "Questionable",
-              "type": "questionable",
-              "details": "Not Specified"
-            },
-            {
-              "athleteId": "4243375",
-              "name": "Dylan Parham",
               "team": "NYJ",
               "teamId": "20",
               "status": "Questionable",
@@ -57604,7 +57847,7 @@
     "powerRankings": {
       "available": true,
       "status": "ACTIVE",
-      "generatedAt": "2026-12-26T22:12:45.023Z",
+      "generatedAt": "2026-12-26T23:01:37.323Z",
       "seasonYear": 2026,
       "seasonType": 2,
       "seasonWeek": 16,
@@ -86037,7 +86280,7 @@
     "modelPerformance": {
       "available": true,
       "status": "ACTIVE",
-      "generatedAt": "2026-12-26T22:12:45.023Z",
+      "generatedAt": "2026-12-26T23:01:37.323Z",
       "seasonYear": 2026,
       "seasonType": 2,
       "seasonTypeName": "Regular Season",
@@ -86371,7 +86614,7 @@
           "actual": "114 pass yds \u00b7 2 pass TD \u00b7 15 rush yds",
           "finalScore": "HOU 17 \u00b7 PHI 13",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873140|hou|nico collins|team star",
@@ -86389,7 +86632,7 @@
           "actual": "13 scrimmage yds \u00b7 0 TD",
           "finalScore": "HOU 17 \u00b7 PHI 13",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873140|phi|saquon barkley|team star",
@@ -86407,7 +86650,7 @@
           "actual": "Player line unavailable",
           "finalScore": "HOU 17 \u00b7 PHI 13",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873141|gb|jordan love|qb impact",
@@ -86425,7 +86668,7 @@
           "actual": "270 pass yds \u00b7 2 pass TD \u00b7 4 rush yds",
           "finalScore": "GB 19 \u00b7 CHI 21",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873141|chi|caleb williams|qb impact",
@@ -86443,7 +86686,7 @@
           "actual": "120 pass yds \u00b7 1 pass TD \u00b7 6 rush yds",
           "finalScore": "GB 19 \u00b7 CHI 21",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873141|gb|christian watson|team star",
@@ -86461,7 +86704,7 @@
           "actual": "Player line unavailable",
           "finalScore": "GB 19 \u00b7 CHI 21",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873141|chi|d'andre swift|team star",
@@ -86479,7 +86722,7 @@
           "actual": "80 scrimmage yds \u00b7 2 TD",
           "finalScore": "GB 19 \u00b7 CHI 21",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873142|buf|josh allen|qb impact",
@@ -86497,7 +86740,7 @@
           "actual": "291 pass yds \u00b7 3 pass TD \u00b7 25 rush yds",
           "finalScore": "BUF 24 \u00b7 DEN 20",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873142|den|bo nix|qb impact",
@@ -86515,7 +86758,7 @@
           "actual": "311 pass yds \u00b7 1 pass TD \u00b7 0 rush yds",
           "finalScore": "BUF 24 \u00b7 DEN 20",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873142|buf|james cook iii|team star",
@@ -86533,7 +86776,7 @@
           "actual": "96 scrimmage yds \u00b7 0 TD",
           "finalScore": "BUF 24 \u00b7 DEN 20",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873142|den|pat bryant|team star",
@@ -86551,7 +86794,7 @@
           "actual": "131 scrimmage yds \u00b7 1 TD",
           "finalScore": "BUF 24 \u00b7 DEN 20",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873143|lar|matthew stafford|qb impact",
@@ -86569,7 +86812,7 @@
           "actual": "191 pass yds \u00b7 0 pass TD \u00b7 0 rush yds",
           "finalScore": "LAR 13 \u00b7 SEA 20",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873143|sea|sam darnold|qb impact",
@@ -86587,7 +86830,7 @@
           "actual": "173 pass yds \u00b7 1 pass TD \u00b7 3 rush yds",
           "finalScore": "LAR 13 \u00b7 SEA 20",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873143|lar|blake corum|team star",
@@ -86605,7 +86848,7 @@
           "actual": "65 scrimmage yds \u00b7 1 TD",
           "finalScore": "LAR 13 \u00b7 SEA 20",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873143|sea|jaxon smith-njigba|team star",
@@ -86623,7 +86866,7 @@
           "actual": "122 scrimmage yds \u00b7 1 TD",
           "finalScore": "LAR 13 \u00b7 SEA 20",
           "lockedBeforeKickoff": true,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873124|sf|brock purdy|qb impact",
@@ -86805,13 +87048,13 @@
     "availability": {
       "available": true,
       "status": "ACTIVE",
-      "updatedAt": "2026-12-26T22:12:45.023Z",
+      "updatedAt": "2026-12-26T23:01:37.323Z",
       "count": 120,
       "concernCount": 120,
       "impactCount": 0,
       "summary": {
-        "out": 89,
-        "doubtful": 1,
+        "out": 88,
+        "doubtful": 2,
         "questionable": 30,
         "monitor": 0,
         "available": 0
@@ -86838,7 +87081,7 @@
           "details": "Coach's Decision",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873145:4700676",
@@ -86861,7 +87104,7 @@
           "details": "Coach's Decision",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873145:4430065",
@@ -86884,7 +87127,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873145:4362238",
@@ -86907,7 +87150,7 @@
           "details": "Sprain",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873145:5092508",
@@ -86930,7 +87173,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873145:4696488",
@@ -86953,7 +87196,7 @@
           "details": "Coach's Decision",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873145:4682909",
@@ -86976,7 +87219,7 @@
           "details": "Concussion",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873145:5081542",
@@ -86999,7 +87242,7 @@
           "details": "Coach's Decision",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873145:4039034",
@@ -87022,30 +87265,7 @@
           "details": "Coach's Decision",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
-        },
-        {
-          "id": "401873145:4570577",
-          "gameId": "401873145",
-          "matchup": "CIN @ IND",
-          "kickoff": "2026-12-26T21:30Z",
-          "athleteId": "4570577",
-          "name": "Wanya Morris",
-          "team": "IND",
-          "teamId": "11",
-          "teamColor": "003b75",
-          "position": "PLAYER",
-          "number": "\u2014",
-          "headshot": null,
-          "spotlightRole": null,
-          "edgeScore": null,
-          "trackedPlayer": false,
-          "status": "Out",
-          "type": "out",
-          "details": "Coach's Decision",
-          "level": "OUT",
-          "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873147:3133487",
@@ -87068,30 +87288,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
-        },
-        {
-          "id": "401873147:4360438",
-          "gameId": "401873147",
-          "matchup": "WSH @ MIN",
-          "kickoff": "2026-12-27T01:00Z",
-          "athleteId": "4360438",
-          "name": "Brandon Aiyuk",
-          "team": "WSH",
-          "teamId": "28",
-          "teamColor": "5a1414",
-          "position": "PLAYER",
-          "number": "\u2014",
-          "headshot": null,
-          "spotlightRole": null,
-          "edgeScore": null,
-          "trackedPlayer": false,
-          "status": "Out",
-          "type": "out",
-          "details": "Not Specified",
-          "level": "OUT",
-          "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873147:3929865",
@@ -87114,7 +87311,30 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
+        },
+        {
+          "id": "401873147:5081335",
+          "gameId": "401873147",
+          "matchup": "WSH @ MIN",
+          "kickoff": "2026-12-27T01:00Z",
+          "athleteId": "5081335",
+          "name": "Drew Stevens",
+          "team": "WSH",
+          "teamId": "28",
+          "teamColor": "5a1414",
+          "position": "PLAYER",
+          "number": "\u2014",
+          "headshot": null,
+          "spotlightRole": null,
+          "edgeScore": null,
+          "trackedPlayer": false,
+          "status": "Injured Reserve",
+          "type": "Injured Reserve",
+          "details": "Strain",
+          "level": "OUT",
+          "priority": 4,
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873147:4708049",
@@ -87137,7 +87357,7 @@
           "details": "Sprain",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873147:3921690",
@@ -87160,7 +87380,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873147:16772",
@@ -87183,7 +87403,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873147:4360378",
@@ -87206,7 +87426,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873147:4567156",
@@ -87229,7 +87449,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873151:4905597",
@@ -87252,7 +87472,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873148:3925350",
@@ -87275,7 +87495,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873146:4034790",
@@ -87298,7 +87518,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873148:4698597",
@@ -87321,7 +87541,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873146:4430807",
@@ -87344,7 +87564,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873146:4431194",
@@ -87367,7 +87587,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873146:4596448",
@@ -87390,7 +87610,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873149:4876017",
@@ -87413,7 +87633,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873148:5081999",
@@ -87436,7 +87656,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873150:4241597",
@@ -87459,7 +87679,7 @@
           "details": "Soreness",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873149:3122840",
@@ -87482,7 +87702,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873144:4608004",
@@ -87505,7 +87725,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873146:4426502",
@@ -87528,7 +87748,7 @@
           "details": "Concussion",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873151:4431452",
@@ -87551,7 +87771,7 @@
           "details": "Fracture",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873150:5084965",
@@ -87574,7 +87794,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873150:4241802",
@@ -87597,7 +87817,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873144:4362847",
@@ -87620,7 +87840,7 @@
           "details": "Strain",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873148:4709718",
@@ -87643,7 +87863,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873149:3858276",
@@ -87666,7 +87886,7 @@
           "details": "Back",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873150:4819257",
@@ -87689,7 +87909,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873146:5097554",
@@ -87712,7 +87932,7 @@
           "details": "Fracture",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873148:4709695",
@@ -87735,7 +87955,7 @@
           "details": "Concussion",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873148:4428512",
@@ -87758,7 +87978,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873144:4426694",
@@ -87781,7 +88001,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873148:3116449",
@@ -87804,7 +88024,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873148:4429568",
@@ -87827,7 +88047,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873144:4368304",
@@ -87850,7 +88070,7 @@
           "details": "Dislocated",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873146:4360423",
@@ -87873,7 +88093,7 @@
           "details": "Sprain",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873149:4683188",
@@ -87896,7 +88116,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873149:4600415",
@@ -87919,7 +88139,7 @@
           "details": "Concussion",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873149:4601278",
@@ -87942,7 +88162,7 @@
           "details": "Concussion",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873144:4361411",
@@ -87965,7 +88185,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873144:4036063",
@@ -87988,7 +88208,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873151:4039505",
@@ -88011,7 +88231,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873144:3932886",
@@ -88034,7 +88254,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873150:4686612",
@@ -88057,7 +88277,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873151:4432710",
@@ -88080,7 +88300,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873146:4240589",
@@ -88103,7 +88323,7 @@
           "details": "Soreness",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873151:4692555",
@@ -88126,7 +88346,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873148:4360689",
@@ -88149,7 +88369,7 @@
           "details": "Sprain",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873149:4379397",
@@ -88172,7 +88392,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873150:3932335",
@@ -88195,7 +88415,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873152:4871023",
@@ -88218,7 +88438,7 @@
           "details": "Sprain",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873152:4875295",
@@ -88241,7 +88461,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873152:4876319",
@@ -88264,7 +88484,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873152:4043169",
@@ -88287,7 +88507,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873152:3120464",
@@ -88310,7 +88530,7 @@
           "details": "Concussion",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873152:4429086",
@@ -88333,7 +88553,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873152:4431414",
@@ -88356,7 +88576,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873152:4367828",
@@ -88379,7 +88599,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873152:4569587",
@@ -88402,7 +88622,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873153:3126486",
@@ -88425,7 +88645,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873153:4242488",
@@ -88448,7 +88668,7 @@
           "details": "Sprain",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873153:5092959",
@@ -88471,7 +88691,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873153:4612387",
@@ -88494,7 +88714,7 @@
           "details": "Dislocated",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873153:5278708",
@@ -88517,7 +88737,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873153:16737",
@@ -88540,7 +88760,7 @@
           "details": "Tendinitis",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873153:4591008",
@@ -88563,7 +88783,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873153:4362921",
@@ -88586,7 +88806,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873154:4808759",
@@ -88609,7 +88829,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873154:4035791",
@@ -88632,7 +88852,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873154:4248911",
@@ -88655,7 +88875,7 @@
           "details": "Sprain",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873154:4242355",
@@ -88678,7 +88898,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873154:4911851",
@@ -88701,7 +88921,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873154:5121433",
@@ -88724,7 +88944,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873155:4361788",
@@ -88747,7 +88967,7 @@
           "details": "Sprain",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873155:4040655",
@@ -88770,7 +88990,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873155:4428328",
@@ -88793,7 +89013,7 @@
           "details": "Concussion",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873155:4689114",
@@ -88816,7 +89036,7 @@
           "details": "Surgery",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873155:3929936",
@@ -88839,7 +89059,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873155:4242547",
@@ -88862,7 +89082,7 @@
           "details": "Not Specified",
           "level": "OUT",
           "priority": 4,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873144:2576925",
@@ -88885,7 +89105,30 @@
           "details": "Soreness",
           "level": "DOUBTFUL",
           "priority": 3,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
+        },
+        {
+          "id": "401873151:4243375",
+          "gameId": "401873151",
+          "matchup": "NE @ NYJ",
+          "kickoff": "2026-12-27T18:00Z",
+          "athleteId": "4243375",
+          "name": "Dylan Parham",
+          "team": "NYJ",
+          "teamId": "20",
+          "teamColor": "115740",
+          "position": "PLAYER",
+          "number": "\u2014",
+          "headshot": null,
+          "spotlightRole": null,
+          "edgeScore": null,
+          "trackedPlayer": false,
+          "status": "Doubtful",
+          "type": "doubtful",
+          "details": "Not Specified",
+          "level": "DOUBTFUL",
+          "priority": 3,
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873144:4695883",
@@ -88908,7 +89151,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873155:4374302",
@@ -88931,7 +89174,30 @@
           "details": "Fracture",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
+        },
+        {
+          "id": "401873145:4430957",
+          "gameId": "401873145",
+          "matchup": "CIN @ IND",
+          "kickoff": "2026-12-26T21:30Z",
+          "athleteId": "4430957",
+          "name": "Tanor Bortolini",
+          "team": "IND",
+          "teamId": "11",
+          "teamColor": "003b75",
+          "position": "PLAYER",
+          "number": "\u2014",
+          "headshot": null,
+          "spotlightRole": null,
+          "edgeScore": null,
+          "trackedPlayer": false,
+          "status": "Questionable",
+          "type": "questionable",
+          "details": "Ankle",
+          "level": "QUESTIONABLE",
+          "priority": 2,
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873147:3127273",
@@ -88954,7 +89220,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873147:4259252",
@@ -88977,7 +89243,7 @@
           "details": "Concussion",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873146:3043107",
@@ -89000,7 +89266,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873148:3918331",
@@ -89023,7 +89289,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873146:4240596",
@@ -89046,7 +89312,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873151:4686772",
@@ -89069,7 +89335,7 @@
           "details": "Illness",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873151:4685248",
@@ -89092,7 +89358,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873150:3123076",
@@ -89115,30 +89381,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
-        },
-        {
-          "id": "401873151:4243375",
-          "gameId": "401873151",
-          "matchup": "NE @ NYJ",
-          "kickoff": "2026-12-27T18:00Z",
-          "athleteId": "4243375",
-          "name": "Dylan Parham",
-          "team": "NYJ",
-          "teamId": "20",
-          "teamColor": "115740",
-          "position": "PLAYER",
-          "number": "\u2014",
-          "headshot": null,
-          "spotlightRole": null,
-          "edgeScore": null,
-          "trackedPlayer": false,
-          "status": "Questionable",
-          "type": "questionable",
-          "details": "Not Specified",
-          "level": "QUESTIONABLE",
-          "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873144:4427132",
@@ -89161,7 +89404,7 @@
           "details": "Surgery",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873151:4361372",
@@ -89184,7 +89427,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873150:4360488",
@@ -89207,7 +89450,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873150:4430968",
@@ -89230,7 +89473,7 @@
           "details": "Sprain",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873149:4575517",
@@ -89253,7 +89496,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873149:3126356",
@@ -89276,7 +89519,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873151:4569173",
@@ -89299,7 +89542,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873150:4879212",
@@ -89322,7 +89565,7 @@
           "details": "Surgery",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873149:3131498",
@@ -89345,7 +89588,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873152:3916655",
@@ -89368,7 +89611,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873153:4241385",
@@ -89391,7 +89634,7 @@
           "details": "Bruise",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873153:3916903",
@@ -89414,7 +89657,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873154:4360964",
@@ -89437,7 +89680,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873154:4367210",
@@ -89460,7 +89703,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873154:4685415",
@@ -89483,7 +89726,7 @@
           "details": "Not Specified",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873154:4429676",
@@ -89506,7 +89749,7 @@
           "details": "Sprain",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873155:4035270",
@@ -89529,7 +89772,7 @@
           "details": "Surgery",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873155:4361529",
@@ -89552,7 +89795,7 @@
           "details": "Sprain",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         },
         {
           "id": "401873155:5144894",
@@ -89575,7 +89818,7 @@
           "details": "Illness",
           "level": "QUESTIONABLE",
           "priority": 2,
-          "updatedAt": "2026-12-26T22:12:45.023Z"
+          "updatedAt": "2026-12-26T23:01:37.323Z"
         }
       ],
       "message": "120 active availability concerns; 0 involve a current QB or team-star spotlight.",
