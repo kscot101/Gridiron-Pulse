@@ -1,35 +1,23 @@
 {
-  "checkedAt": "2026-12-28T00:56:18.383086+00:00",
-  "workflowRun": "52198455528",
+  "checkedAt": "2026-12-28T07:01:35.114167+00:00",
+  "workflowRun": "52244174391",
   "ok": true,
   "refreshed": true,
   "refreshPasses": [
     {
-      "generatedAt": "2026-12-28T00:56:19.024Z",
-      "teamsWithHistory": 4,
-      "teamsMeetingSampleTarget": 3,
+      "generatedAt": "2026-12-28T07:01:35.691Z",
+      "teamsWithHistory": 2,
+      "teamsMeetingSampleTarget": 2,
       "fallbackSignalCount": 0,
-      "warnings": []
-    },
-    {
-      "generatedAt": "2026-12-28T00:57:30.280Z",
-      "teamsWithHistory": 4,
-      "teamsMeetingSampleTarget": 3,
-      "fallbackSignalCount": 0,
-      "warnings": []
-    },
-    {
-      "generatedAt": "2026-12-28T00:58:41.333Z",
-      "teamsWithHistory": 4,
-      "teamsMeetingSampleTarget": 3,
-      "fallbackSignalCount": 0,
-      "warnings": []
+      "warnings": [
+        "Current rosters were refreshed. Multi-game form and position history will warm up on scheduled refreshes."
+      ]
     }
   ],
   "expectedSeason": 2026,
   "expectedSeasonType": 2,
   "expectedWeek": 16,
-  "previousGeneratedAt": "2026-12-27T22:35:27.163Z",
+  "previousGeneratedAt": "2026-12-28T00:58:41.333Z",
   "previousSeason": {
     "year": 2026,
     "type": 2,
@@ -38,7 +26,7 @@
     "week": 16,
     "label": "2026 Regular Season \u00b7 Week 16"
   },
-  "previousResultCount": 47,
+  "previousResultCount": 55,
   "previousAnalysisInputs": {
     "historyReady": false,
     "targetRecentGamesPerTeam": 3,
@@ -61,8 +49,8 @@
     ],
     "note": "Small samples remain small samples. A missing player history is not evidence of zero production. Sample counts can include prior-season games under the existing agent policy."
   },
-  "generatedAt": "2026-12-28T00:58:41.333Z",
-  "validatedAt": "2026-12-28T00:58:47.949487+00:00",
+  "generatedAt": "2026-12-28T07:01:35.691Z",
+  "validatedAt": "2026-12-28T07:01:43.798520+00:00",
   "sourceGeneratedAt": null,
   "sourceTimestampStatus": "missing",
   "season": {
@@ -74,23 +62,21 @@
     "label": "2026 Regular Season \u00b7 Week 16"
   },
   "gameCount": 16,
-  "resultCount": 55,
+  "resultCount": 58,
   "analysisInputs": {
-    "historyReady": false,
+    "historyReady": true,
     "targetRecentGamesPerTeam": 3,
-    "pregameTeams": 4,
-    "teamsWithHistory": 4,
-    "teamsMeetingSampleTarget": 3,
+    "pregameTeams": 2,
+    "teamsWithHistory": 2,
+    "teamsMeetingSampleTarget": 2,
     "teamSamples": {
-      "JAX": 3,
-      "DAL": 2,
       "NYG": 3,
       "DET": 3
     },
-    "playerPicks": 7,
-    "picksWithGameHistory": 7,
+    "playerPicks": 4,
+    "picksWithGameHistory": 4,
     "playersWithoutGameHistory": [],
-    "signalCount": 28,
+    "signalCount": 16,
     "fallbackSignalCount": 0,
     "sampleSeasons": [
       "2026"
@@ -156,10 +142,8 @@
       ]
     }
   ],
-  "warnings": [],
-  "historyWarmupComplete": false,
-  "analysisWarning": "History warm-up is incomplete; a fresh timestamp alone does not mean complete analysis.",
-  "partialRefresh": true,
-  "refreshWarning": "Homepage source returned HTTP 503",
-  "retainedValidatedSnapshot": true
+  "warnings": [
+    "Current rosters were refreshed. Multi-game form and position history will warm up on scheduled refreshes."
+  ],
+  "historyWarmupComplete": true
 }
