@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "fetchedAt": "2026-12-28T22:37:06.844659+00:00",
+  "fetchedAt": "2026-12-29T02:19:42.757672+00:00",
   "source": "ESPN public scoreboard",
   "scoreboard": {
     "leagues": [
@@ -327,7 +327,7 @@
             "timeValid": true,
             "neutralSite": false,
             "conferenceCompetition": false,
-            "playByPlayAvailable": false,
+            "playByPlayAvailable": true,
             "recent": true,
             "venue": {
               "id": "3727",
@@ -445,11 +445,23 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/det.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/det.png"
                 },
-                "score": "0",
+                "score": "7",
+                "linescores": [
+                  {
+                    "value": 0.0,
+                    "displayValue": "0",
+                    "period": 1
+                  },
+                  {
+                    "value": 7.0,
+                    "displayValue": "7",
+                    "period": 2
+                  }
+                ],
+                "statistics": [],
                 "curatedRank": {
                   "current": 99
                 },
-                "statistics": [],
                 "records": [
                   {
                     "name": "overall",
@@ -466,128 +478,6 @@
                     "name": "Road",
                     "type": "road",
                     "summary": "4-2"
-                  }
-                ],
-                "leaders": [
-                  {
-                    "name": "passingLeader",
-                    "displayName": "Passing Leader",
-                    "shortDisplayName": "PASS",
-                    "abbreviation": "PYDS",
-                    "leaders": [
-                      {
-                        "displayValue": "312/456, 3740 YDS, 24 TD, 5 INT",
-                        "value": 3740.0,
-                        "athlete": {
-                          "id": "3046779",
-                          "fullName": "Jared Goff",
-                          "displayName": "Jared Goff",
-                          "shortName": "J. Goff",
-                          "links": [
-                            {
-                              "rel": [
-                                "playercard",
-                                "desktop",
-                                "athlete"
-                              ],
-                              "href": "https://www.espn.com/nfl/player/_/id/3046779/jared-goff"
-                            }
-                          ],
-                          "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/3046779.png",
-                          "jersey": "16",
-                          "position": {
-                            "abbreviation": "QB"
-                          },
-                          "team": {
-                            "id": "8"
-                          },
-                          "active": true
-                        },
-                        "team": {
-                          "id": "8"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "name": "rushingLeader",
-                    "displayName": "Rushing Leader",
-                    "shortDisplayName": "RUSH",
-                    "abbreviation": "RYDS",
-                    "leaders": [
-                      {
-                        "displayValue": "286 CAR, 1470 YDS, 19 TD",
-                        "value": 1470.0,
-                        "athlete": {
-                          "id": "4429795",
-                          "fullName": "Jahmyr Gibbs",
-                          "displayName": "Jahmyr Gibbs",
-                          "shortName": "J. Gibbs",
-                          "links": [
-                            {
-                              "rel": [
-                                "playercard",
-                                "desktop",
-                                "athlete"
-                              ],
-                              "href": "https://www.espn.com/nfl/player/_/id/4429795/jahmyr-gibbs"
-                            }
-                          ],
-                          "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4429795.png",
-                          "jersey": "0",
-                          "position": {
-                            "abbreviation": "RB"
-                          },
-                          "team": {
-                            "id": "8"
-                          },
-                          "active": true
-                        },
-                        "team": {
-                          "id": "8"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "name": "receivingLeader",
-                    "displayName": "Receiving Leader",
-                    "shortDisplayName": "REC",
-                    "abbreviation": "RECYDS",
-                    "leaders": [
-                      {
-                        "displayValue": "96 REC, 1125 YDS, 9 TD",
-                        "value": 1125.0,
-                        "athlete": {
-                          "id": "4374302",
-                          "fullName": "Amon-Ra St. Brown",
-                          "displayName": "Amon-Ra St. Brown",
-                          "shortName": "A. St. Brown",
-                          "links": [
-                            {
-                              "rel": [
-                                "playercard",
-                                "desktop",
-                                "athlete"
-                              ],
-                              "href": "https://www.espn.com/nfl/player/_/id/4374302/amon-ra-st-brown"
-                            }
-                          ],
-                          "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4374302.png",
-                          "jersey": "14",
-                          "position": {
-                            "abbreviation": "WR"
-                          },
-                          "team": {
-                            "id": "8"
-                          },
-                          "active": true
-                        },
-                        "team": {
-                          "id": "8"
-                        }
-                      }
-                    ]
                   }
                 ]
               },
@@ -697,10 +587,22 @@
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/nyg.png"
                 },
                 "score": "0",
+                "linescores": [
+                  {
+                    "value": 0.0,
+                    "displayValue": "0",
+                    "period": 1
+                  },
+                  {
+                    "value": 0.0,
+                    "displayValue": "0",
+                    "period": 2
+                  }
+                ],
+                "statistics": [],
                 "curatedRank": {
                   "current": 99
                 },
-                "statistics": [],
                 "records": [
                   {
                     "name": "overall",
@@ -718,144 +620,100 @@
                     "type": "road",
                     "summary": "3-2-1"
                   }
-                ],
-                "leaders": [
-                  {
-                    "name": "passingLeader",
-                    "displayName": "Passing Leader",
-                    "shortDisplayName": "PASS",
-                    "abbreviation": "PYDS",
-                    "leaders": [
-                      {
-                        "displayValue": "144/246, 1893 YDS, 8 TD, 6 INT",
-                        "value": 1893.0,
-                        "athlete": {
-                          "id": "4433970",
-                          "fullName": "J.J. McCarthy",
-                          "displayName": "J.J. McCarthy",
-                          "shortName": "J.J. McCarthy",
-                          "links": [
-                            {
-                              "rel": [
-                                "playercard",
-                                "desktop",
-                                "athlete"
-                              ],
-                              "href": "https://www.espn.com/nfl/player/_/id/4433970/jj-mccarthy"
-                            }
-                          ],
-                          "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4433970.png",
-                          "jersey": "18",
-                          "position": {
-                            "abbreviation": "QB"
-                          },
-                          "team": {
-                            "id": "19"
-                          },
-                          "active": true
-                        },
-                        "team": {
-                          "id": "19"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "name": "rushingLeader",
-                    "displayName": "Rushing Leader",
-                    "shortDisplayName": "RUSH",
-                    "abbreviation": "RYDS",
-                    "leaders": [
-                      {
-                        "displayValue": "172 CAR, 745 YDS, 5 TD",
-                        "value": 745.0,
-                        "athlete": {
-                          "id": "4696981",
-                          "fullName": "Cam Skattebo",
-                          "displayName": "Cam Skattebo",
-                          "shortName": "C. Skattebo",
-                          "links": [
-                            {
-                              "rel": [
-                                "playercard",
-                                "desktop",
-                                "athlete"
-                              ],
-                              "href": "https://www.espn.com/nfl/player/_/id/4696981/cam-skattebo"
-                            }
-                          ],
-                          "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4696981.png",
-                          "jersey": "44",
-                          "position": {
-                            "abbreviation": "RB"
-                          },
-                          "team": {
-                            "id": "19"
-                          },
-                          "active": true
-                        },
-                        "team": {
-                          "id": "19"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "name": "receivingLeader",
-                    "displayName": "Receiving Leader",
-                    "shortDisplayName": "REC",
-                    "abbreviation": "RECYDS",
-                    "leaders": [
-                      {
-                        "displayValue": "84 REC, 1011 YDS, 4 TD",
-                        "value": 1011.0,
-                        "athlete": {
-                          "id": "4595348",
-                          "fullName": "Malik Nabers",
-                          "displayName": "Malik Nabers",
-                          "shortName": "M. Nabers",
-                          "links": [
-                            {
-                              "rel": [
-                                "playercard",
-                                "desktop",
-                                "athlete"
-                              ],
-                              "href": "https://www.espn.com/nfl/player/_/id/4595348/malik-nabers"
-                            }
-                          ],
-                          "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4595348.png",
-                          "jersey": "1",
-                          "position": {
-                            "abbreviation": "WR"
-                          },
-                          "team": {
-                            "id": "19"
-                          },
-                          "active": true
-                        },
-                        "team": {
-                          "id": "19"
-                        }
-                      }
-                    ]
-                  }
                 ]
               }
             ],
             "notes": [],
+            "situation": {
+              "lastPlay": {
+                "id": "4018731551469",
+                "type": {
+                  "id": "5",
+                  "text": "Rush",
+                  "abbreviation": "RUSH"
+                },
+                "text": "T.Tracy up the middle to NYG 42 for 5 yards (T.Nowaske; K.Britt). NYG-F.Mauigoa was injured during the play.",
+                "scoreValue": 0,
+                "team": {
+                  "id": "19"
+                },
+                "probability": {
+                  "tiePercentage": 0.0,
+                  "homeWinPercentage": 0.8269,
+                  "awayWinPercentage": 0.17310000000000003,
+                  "secondsLeft": 0
+                },
+                "statYardage": 5,
+                "drive": {
+                  "description": "2 plays, 11 yards, 0:33",
+                  "start": {
+                    "yardLine": 63,
+                    "text": "NYG 37"
+                  },
+                  "timeElapsed": {
+                    "displayValue": "0:33"
+                  }
+                },
+                "start": {
+                  "yardLine": 63,
+                  "team": {
+                    "id": "19"
+                  }
+                },
+                "end": {
+                  "yardLine": 58,
+                  "team": {
+                    "id": "19"
+                  }
+                },
+                "athletesInvolved": [
+                  {
+                    "id": "4360516",
+                    "fullName": "Tyrone Tracy Jr.",
+                    "displayName": "Tyrone Tracy Jr.",
+                    "shortName": "T. Tracy Jr.",
+                    "links": [
+                      {
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/nfl/player/_/id/4360516/tyrone-tracy-jr"
+                      }
+                    ],
+                    "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4360516.png",
+                    "jersey": "29",
+                    "position": "RB",
+                    "team": {
+                      "id": "19"
+                    }
+                  }
+                ]
+              },
+              "down": 2,
+              "yardLine": 58,
+              "distance": 5,
+              "downDistanceText": "2nd & 5 at NYG 42",
+              "shortDownDistanceText": "2nd & 5",
+              "possessionText": "NYG 42",
+              "isRedZone": false,
+              "homeTimeouts": 3,
+              "awayTimeouts": 2,
+              "possession": "19"
+            },
             "status": {
-              "clock": 0.0,
-              "displayClock": "0:00",
-              "period": 0,
+              "clock": 418.0,
+              "displayClock": "6:58",
+              "period": 2,
               "type": {
-                "id": "1",
-                "name": "STATUS_SCHEDULED",
-                "state": "pre",
+                "id": "2",
+                "name": "STATUS_IN_PROGRESS",
+                "state": "in",
                 "completed": false,
-                "description": "Scheduled",
-                "detail": "Mon, December 28th at 8:15 PM EST",
-                "shortDetail": "12/28 - 8:15 PM EST"
+                "description": "In Progress",
+                "detail": "6:58 - 2nd Quarter",
+                "shortDetail": "6:58 - 2nd"
               },
               "isTBDFlex": false
             },
@@ -876,8 +734,8 @@
                 "abbreviation": "PYDS",
                 "leaders": [
                   {
-                    "displayValue": "3740 YDS, 24 TD, 5 INT",
-                    "value": 3740.0,
+                    "displayValue": "11/14, 114 YDS, 1 TD",
+                    "value": 114.0,
                     "athlete": {
                       "id": "3046779",
                       "fullName": "Jared Goff",
@@ -916,8 +774,8 @@
                 "abbreviation": "RYDS",
                 "leaders": [
                   {
-                    "displayValue": "286 CAR, 1470 YDS, 19 TD",
-                    "value": 1470.0,
+                    "displayValue": "8 CAR, 27 YDS",
+                    "value": 27.0,
                     "athlete": {
                       "id": "4429795",
                       "fullName": "Jahmyr Gibbs",
@@ -956,13 +814,13 @@
                 "abbreviation": "RECYDS",
                 "leaders": [
                   {
-                    "displayValue": "96 REC, 1125 YDS, 9 TD",
-                    "value": 1125.0,
+                    "displayValue": "3 REC, 54 YDS",
+                    "value": 54.0,
                     "athlete": {
-                      "id": "4374302",
-                      "fullName": "Amon-Ra St. Brown",
-                      "displayName": "Amon-Ra St. Brown",
-                      "shortName": "A. St. Brown",
+                      "id": "4426388",
+                      "fullName": "Jameson Williams",
+                      "displayName": "Jameson Williams",
+                      "shortName": "J. Williams",
                       "links": [
                         {
                           "rel": [
@@ -970,11 +828,11 @@
                             "desktop",
                             "athlete"
                           ],
-                          "href": "https://www.espn.com/nfl/player/_/id/4374302/amon-ra-st-brown"
+                          "href": "https://www.espn.com/nfl/player/_/id/4426388/jameson-williams"
                         }
                       ],
-                      "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4374302.png",
-                      "jersey": "14",
+                      "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4426388.png",
+                      "jersey": "1",
                       "position": {
                         "abbreviation": "WR"
                       },
@@ -998,20 +856,6 @@
                 "periods": 1
               }
             },
-            "tickets": [
-              {
-                "summary": "Tickets as low as $393",
-                "numberAvailable": 432,
-                "links": [
-                  {
-                    "href": "https://www.vividseats.com/detroit-lions-tickets-detroit-ford-field-3-8-2026/production/6489904?wsUser=717"
-                  },
-                  {
-                    "href": "https://www.vividseats.com/ford-field-tickets/venue/2387?wsUser=717"
-                  }
-                ]
-              }
-            ],
             "startDate": "2026-12-29T01:15Z",
             "broadcast": "ESPN/ABC",
             "geoBroadcasts": [
@@ -1050,307 +894,6 @@
                 "region": "us"
               }
             ],
-            "odds": [
-              {
-                "provider": {
-                  "id": "100",
-                  "name": "DraftKings",
-                  "priority": 1,
-                  "logos": [
-                    {
-                      "href": "https://a.espncdn.com/i/betting/Draftkings_Light.svg",
-                      "rel": [
-                        "light"
-                      ]
-                    },
-                    {
-                      "href": "https://a.espncdn.com/i/betting/Draftkings_Dark.svg",
-                      "rel": [
-                        "dark"
-                      ]
-                    }
-                  ],
-                  "displayName": "DraftKings"
-                },
-                "details": "DET -7",
-                "overUnder": 50.5,
-                "spread": -7.0,
-                "awayTeamOdds": {
-                  "favorite": false,
-                  "underdog": true,
-                  "team": {
-                    "id": "19",
-                    "uid": "s:20~l:28~t:19",
-                    "abbreviation": "NYG",
-                    "name": "Giants",
-                    "displayName": "New York Giants",
-                    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyg.png"
-                  },
-                  "favoriteAtOpen": false
-                },
-                "homeTeamOdds": {
-                  "favorite": true,
-                  "underdog": false,
-                  "team": {
-                    "id": "8",
-                    "uid": "s:20~l:28~t:8",
-                    "abbreviation": "DET",
-                    "name": "Lions",
-                    "displayName": "Detroit Lions",
-                    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/det.png"
-                  },
-                  "favoriteAtOpen": true
-                },
-                "moneyline": {
-                  "displayName": "Moneyline",
-                  "shortDisplayName": "ML",
-                  "home": {
-                    "close": {
-                      "odds": "-322",
-                      "link": {
-                        "language": "en-US",
-                        "rel": [
-                          "home",
-                          "desktop",
-                          "bets",
-                          "draftkings"
-                        ],
-                        "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118216%3Foutcomes%3D0ML84695649_1",
-                        "text": "Home Bet",
-                        "shortText": "Home Bet",
-                        "isExternal": true,
-                        "isPremium": false,
-                        "tracking": {
-                          "campaign": "betting-integrations",
-                          "tags": {
-                            "league": "nfl",
-                            "sport": "football",
-                            "gameId": 401873155,
-                            "betSide": "home",
-                            "betType": "straight"
-                          }
-                        }
-                      }
-                    },
-                    "open": {
-                      "odds": "-245"
-                    }
-                  },
-                  "away": {
-                    "close": {
-                      "odds": "+261",
-                      "link": {
-                        "language": "en-US",
-                        "rel": [
-                          "away",
-                          "desktop",
-                          "bets",
-                          "draftkings"
-                        ],
-                        "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118216%3Foutcomes%3D0ML84695649_3",
-                        "text": "Away Bet",
-                        "shortText": "Away Bet",
-                        "isExternal": true,
-                        "isPremium": false,
-                        "tracking": {
-                          "campaign": "betting-integrations",
-                          "tags": {
-                            "league": "nfl",
-                            "sport": "football",
-                            "gameId": 401873155,
-                            "betSide": "away",
-                            "betType": "straight"
-                          }
-                        }
-                      }
-                    },
-                    "open": {
-                      "odds": "+200"
-                    }
-                  }
-                },
-                "pointSpread": {
-                  "displayName": "Spread",
-                  "shortDisplayName": "Spread",
-                  "home": {
-                    "close": {
-                      "line": "-7",
-                      "odds": "-113",
-                      "link": {
-                        "language": "en-US",
-                        "rel": [
-                          "homeSpread",
-                          "desktop",
-                          "bets"
-                        ],
-                        "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118216%3Foutcomes%3D0HC84695649N700_1",
-                        "text": "Home Point Spread",
-                        "shortText": "Home Point Spread",
-                        "isExternal": true,
-                        "isPremium": false,
-                        "tracking": {
-                          "campaign": "betting-integrations",
-                          "tags": {
-                            "league": "nfl",
-                            "sport": "football",
-                            "gameId": 401873155,
-                            "betSide": "none",
-                            "betType": "straight",
-                            "betDetails": "Spread:DET-7"
-                          }
-                        }
-                      }
-                    },
-                    "open": {
-                      "line": "-5.5",
-                      "odds": "-110"
-                    }
-                  },
-                  "away": {
-                    "close": {
-                      "line": "+7",
-                      "odds": "-106",
-                      "link": {
-                        "language": "en-US",
-                        "rel": [
-                          "awaySpread",
-                          "desktop",
-                          "bets"
-                        ],
-                        "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118216%3Foutcomes%3D0HC84695649P700_3",
-                        "text": "Away Point Spread",
-                        "shortText": "Away Point Spread",
-                        "isExternal": true,
-                        "isPremium": false,
-                        "tracking": {
-                          "campaign": "betting-integrations",
-                          "tags": {
-                            "league": "nfl",
-                            "sport": "football",
-                            "gameId": 401873155,
-                            "betSide": "none",
-                            "betType": "straight",
-                            "betDetails": "Spread:NYG+7"
-                          }
-                        }
-                      }
-                    },
-                    "open": {
-                      "line": "+5.5",
-                      "odds": "-110"
-                    }
-                  }
-                },
-                "total": {
-                  "displayName": "Total",
-                  "shortDisplayName": "Total",
-                  "over": {
-                    "close": {
-                      "line": "o50.5",
-                      "odds": "-111",
-                      "link": {
-                        "language": "en-US",
-                        "rel": [
-                          "over",
-                          "desktop",
-                          "bets"
-                        ],
-                        "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118216%3Foutcomes%3D0OU84695649O5050_1",
-                        "text": "Over Odds",
-                        "shortText": "Over Odds",
-                        "isExternal": true,
-                        "isPremium": false,
-                        "tracking": {
-                          "campaign": "betting-integrations",
-                          "tags": {
-                            "league": "nfl",
-                            "sport": "football",
-                            "gameId": 401873155,
-                            "betSide": "over",
-                            "betType": "straight",
-                            "betDetails": "Over:50.5"
-                          }
-                        }
-                      }
-                    },
-                    "open": {
-                      "line": "o48.5",
-                      "odds": "-110"
-                    }
-                  },
-                  "under": {
-                    "close": {
-                      "line": "u50.5",
-                      "odds": "-108",
-                      "link": {
-                        "language": "en-US",
-                        "rel": [
-                          "under",
-                          "desktop",
-                          "bets"
-                        ],
-                        "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118216%3Foutcomes%3D0OU84695649U5050_3",
-                        "text": "Under Odds",
-                        "shortText": "Under Odds",
-                        "isExternal": true,
-                        "isPremium": false,
-                        "tracking": {
-                          "campaign": "betting-integrations",
-                          "tags": {
-                            "league": "nfl",
-                            "sport": "football",
-                            "gameId": 401873155,
-                            "betSide": "under",
-                            "betType": "straight",
-                            "betDetails": "Under:50.5"
-                          }
-                        }
-                      }
-                    },
-                    "open": {
-                      "line": "u48.5",
-                      "odds": "-110"
-                    }
-                  }
-                },
-                "link": {
-                  "language": "en-US",
-                  "rel": [
-                    "game",
-                    "desktop",
-                    "bets"
-                  ],
-                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118216",
-                  "text": "See More Odds",
-                  "shortText": "Game",
-                  "isExternal": true,
-                  "isPremium": false,
-                  "tracking": {
-                    "campaign": "betting-integrations",
-                    "tags": {
-                      "league": "nfl",
-                      "sport": "football",
-                      "gameId": 401873155,
-                      "betSide": "none",
-                      "betType": "straight"
-                    }
-                  }
-                },
-                "header": {
-                  "logo": {
-                    "dark": "https://a.espncdn.com/i/espnbet/dark/espn-bet-square-off.svg",
-                    "light": "https://a.espncdn.com/i/espnbet/espn-bet-square-off.svg",
-                    "exclusivesLogoDark": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg",
-                    "exclusivesLogoLight": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg"
-                  },
-                  "text": "Game Odds"
-                },
-                "showTeamLogos": true,
-                "footer": {
-                  "disclaimer": "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 1-800-MY-RESET, (800) 327-5050 or visit gamblinghelplinema.org (MA). Call 877-8-HOPENY/text HOPENY (467369) (NY). Call 888-789-7777/visit ccpg.org (CT), or visit www.mdgamblinghelp.org (MD), 1-800-981-0023 (PR). 21+ and present in most states. (18+ DC/KY/NH/PR/WY). Void in ONT. Eligibility restrictions apply. Terms: draftkings.com/sportsbook. On behalf of Boot Hill Casino (KS). Pass-thru of per wager tax may apply in IL."
-                }
-              }
-            ],
             "highlights": []
           }
         ],
@@ -1358,28 +901,66 @@
           {
             "language": "en-US",
             "rel": [
-              "summary",
+              "live",
               "desktop",
               "event"
             ],
-            "href": "https://www.espn.com/nfl/game/_/gameId/401873155/giants-lions",
+            "href": "https://www.espn.com/nfl/game?gameId=401873155",
             "text": "Gamecast",
             "shortText": "Gamecast",
+            "isExternal": false,
+            "isPremium": false
+          },
+          {
+            "language": "en-US",
+            "rel": [
+              "boxscore",
+              "desktop",
+              "event"
+            ],
+            "href": "https://www.espn.com/nfl/boxscore/_/gameId/401873155",
+            "text": "Box Score",
+            "shortText": "Box Score",
+            "isExternal": false,
+            "isPremium": false
+          },
+          {
+            "language": "en-US",
+            "rel": [
+              "highlights",
+              "desktop"
+            ],
+            "href": "https://www.espn.com/nfl/video?gameId=401873155",
+            "text": "Highlights",
+            "shortText": "Highlights",
+            "isExternal": false,
+            "isPremium": false
+          },
+          {
+            "language": "en-US",
+            "rel": [
+              "pbp",
+              "desktop",
+              "event"
+            ],
+            "href": "https://www.espn.com/nfl/playbyplay/_/gameId/401873155",
+            "text": "Play-by-Play",
+            "shortText": "Play-by-Play",
             "isExternal": false,
             "isPremium": false
           }
         ],
         "weather": {
-          "displayValue": "Clear",
-          "temperature": 35,
-          "highTemperature": 35,
-          "conditionId": "33",
+          "displayValue": "33",
+          "temperature": 34,
+          "highTemperature": 34,
+          "conditionId": "Clear",
           "link": {
             "language": "en-US",
             "rel": [
               "48226"
             ],
-            "href": "http://www.accuweather.com/en/us/ford-field-mi/48226/hourly-weather-forecast/43021_poi?day=1&hbhhour=20&lang=en-us",
+            "href": "http://www.accuweather.com/en/us/ford-field-mi/48226/current-weather/43021_poi?lang=en-us",
             "text": "Weather",
             "shortText": "Weather",
             "isExternal": true,
@@ -1387,78 +968,18 @@
           }
         },
         "status": {
-          "clock": 0.0,
-          "displayClock": "0:00",
-          "period": 0,
+          "clock": 418.0,
+          "displayClock": "6:58",
+          "period": 2,
           "type": {
-            "id": "1",
-            "name": "STATUS_SCHEDULED",
-            "state": "pre",
+            "id": "2",
+            "name": "STATUS_IN_PROGRESS",
+            "state": "in",
             "completed": false,
-            "description": "Scheduled",
-            "detail": "Mon, December 28th at 8:15 PM EST",
-            "shortDetail": "12/28 - 8:15 PM EST"
+            "description": "In Progress",
+            "detail": "6:58 - 2nd Quarter",
+            "shortDetail": "6:58 - 2nd"
           }
-        },
-        "tuneInPrompt": {
-          "id": "9f3f1452eef59",
-          "isAutomated": false,
-          "title": "Scoring Streak",
-          "description": "Tune-in Prompt 401873155",
-          "caption": "Jahmyr Gibbs has a TD in 7 straight games.",
-          "dateModified": "2026-12-28T13:00:02Z",
-          "rating": "Unrated",
-          "shortText": "Jahmyr Gibbs has a TD in 7 straight games.",
-          "longText": "Jahmyr Gibbs has a TD in 7 straight games.",
-          "images": [
-            {
-              "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4429795.png",
-              "alt": "Jahmyr Gibbs"
-            }
-          ],
-          "imageType": "playerHeadshot",
-          "backgroundImages": [
-            {
-              "href": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png",
-              "width": 500,
-              "height": 500,
-              "rel": [
-                "full",
-                "default"
-              ]
-            },
-            {
-              "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/det.png",
-              "width": 500,
-              "height": 500,
-              "rel": [
-                "full",
-                "dark"
-              ]
-            },
-            {
-              "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/det.png",
-              "width": 500,
-              "height": 500,
-              "rel": [
-                "full",
-                "scoreboard"
-              ]
-            },
-            {
-              "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/det.png",
-              "width": 500,
-              "height": 500,
-              "rel": [
-                "full",
-                "scoreboard",
-                "dark"
-              ]
-            }
-          ],
-          "color": "0076b6",
-          "alternateColor": "bbbbbb",
-          "categoryGuid": "d85aed19-e3b8-3788-935e-55f636ad86e9"
         }
       },
       {
@@ -2610,6 +2131,18 @@
             "href": "https://www.espn.com/nfl/boxscore/_/gameId/401873141",
             "text": "Box Score",
             "shortText": "Box Score",
+            "isExternal": false,
+            "isPremium": false
+          },
+          {
+            "language": "en-US",
+            "rel": [
+              "highlights",
+              "desktop"
+            ],
+            "href": "https://www.espn.com/nfl/video?gameId=401873141",
+            "text": "Highlights",
+            "shortText": "Highlights",
             "isExternal": false,
             "isPremium": false
           },
@@ -4381,229 +3914,12 @@
                 "region": "us"
               }
             ],
-            "highlights": [
-              {
-                "id": 50887739,
-                "cerebroId": "6b305f978d07663292d39c7b",
-                "source": "espn",
-                "headline": "Cincinnati Bengals vs. Indianapolis Colts: Game Highlights",
-                "description": "Cincinnati Bengals vs. Indianapolis Colts: Game Highlights",
-                "lastModified": "2026-12-27T05:36:34Z",
-                "originalPublishDate": "2026-12-27T00:45:12Z",
-                "duration": 59,
-                "timeRestrictions": {
-                  "embargoDate": "2026-12-27T00:45:10Z",
-                  "expirationDate": "2026-12-29T00:45:10Z"
-                },
-                "deviceRestrictions": {
-                  "devices": [
-                    "settop",
-                    "tablet",
-                    "handset",
-                    "ipad",
-                    "desktop"
-                  ],
-                  "type": "whitelist"
-                },
-                "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e.jpg",
-                "links": {
-                  "api": {
-                    "artwork": {
-                      "href": "https://artwork.api.espn.com/artwork/collections/media/35010d88-cdfc-4d74-bb80-3d81175fc674"
-                    },
-                    "self": {
-                      "href": "https://content.core.api.espn.com/v1/video/clips/50887739"
-                    }
-                  },
-                  "mobile": {
-                    "href": "https://watch.auth.api.espn.com/video/auth/brightcove/35010d88-cdfc-4d74-bb80-3d81175fc674/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50887739/game-highlights",
-                    "alert": {
-                      "href": "https://m.espn.com/general/video/videoAlert?vid=50887739"
-                    },
-                    "progressiveDownload": {
-                      "href": "https://watch.auth.api.espn.com/video/auth/brightcove/35010d88-cdfc-4d74-bb80-3d81175fc674/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50887739/game-highlights"
-                    },
-                    "source": {
-                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e.mp4"
-                    },
-                    "streaming": {
-                      "href": "https://watch.auth.api.espn.com/video/auth/brightcove/35010d88-cdfc-4d74-bb80-3d81175fc674/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50887739/game-highlights"
-                    }
-                  },
-                  "source": {
-                    "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e.mp4",
-                    "HD": {
-                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e.mp4"
-                    },
-                    "HLS": {
-                      "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e/playlist.m3u8",
-                      "9x16": {
-                        "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e/playlist.m3u8"
-                      },
-                      "HD": {
-                        "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e/playlist.m3u8"
-                      },
-                      "cmaf": {
-                        "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e/playlist.m3u8",
-                        "9x16": {
-                          "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e/playlist.m3u8"
-                        },
-                        "cmb": {
-                          "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e/playlist.m3u8"
-                        }
-                      },
-                      "cmb": {
-                        "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e/playlist.m3u8"
-                      },
-                      "shield": {
-                        "href": "https://watch.auth.api.espn.com/video/auth/media/35010d88-cdfc-4d74-bb80-3d81175fc674/asset"
-                      }
-                    },
-                    "flash": {
-                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e.mp4"
-                    },
-                    "full": {
-                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e.mp4"
-                    },
-                    "mezzanine": {
-                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e.mp4"
-                    }
-                  },
-                  "sportscenter": {
-                    "href": "sportscenter://x-callback-url/showVideo?videoID=50887739&videoDSI=e781c241e059d"
-                  },
-                  "web": {
-                    "href": "https://www.espn.com/video/clip/_/id/50887739/game-highlights",
-                    "self": {
-                      "href": "https://www.espn.com/video/clip/_/id/50887739/game-highlights",
-                      "dsi": {
-                        "href": "https://www.espn.com/video/clip?id=e781c241e059d"
-                      }
-                    }
-                  }
-                },
-                "ad": {
-                  "bundle": "nfl_inprogress_highlights",
-                  "sport": "nfl"
-                },
-                "tracking": {
-                  "coverageType": "Final Game Highlight",
-                  "leagueName": "NFL",
-                  "program": "espnnfl",
-                  "sportName": "football",
-                  "trackingId": "dm_20261226_NFL_cincinnati_bengals_vs_indianapolis_colts_game_highlights",
-                  "trackingName": "NFL_One-Play (Cincinnati Bengals vs. Indianapolis Colts: Game Highlights) 2026/12/26 ESHEET"
-                }
-              }
-            ],
+            "highlights": [],
             "headlines": [
               {
                 "type": "Recap",
                 "description": "\u2014 When the Cincinnati Bengals needed a boost Saturday night, Samaje Perine provided a jolt of energy.",
-                "shortLinkText": "Perine's strong running gives AFC North-leading Bengals boost in crucial 41-23 victory over Colts",
-                "video": [
-                  {
-                    "id": 50887739,
-                    "source": "espn",
-                    "headline": "Cincinnati Bengals vs. Indianapolis Colts: Game Highlights",
-                    "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e.jpg",
-                    "duration": 59,
-                    "tracking": {
-                      "coverageType": "Final Game Highlight",
-                      "leagueName": "NFL",
-                      "program": "espnnfl",
-                      "sportName": "football",
-                      "trackingId": "dm_20261226_NFL_cincinnati_bengals_vs_indianapolis_colts_game_highlights",
-                      "trackingName": "NFL_One-Play (Cincinnati Bengals vs. Indianapolis Colts: Game Highlights) 2026/12/26 ESHEET"
-                    },
-                    "deviceRestrictions": {
-                      "devices": [
-                        "settop",
-                        "tablet",
-                        "handset",
-                        "ipad",
-                        "desktop"
-                      ],
-                      "type": "whitelist"
-                    },
-                    "links": {
-                      "api": {
-                        "artwork": {
-                          "href": "https://artwork.api.espn.com/artwork/collections/media/35010d88-cdfc-4d74-bb80-3d81175fc674"
-                        },
-                        "self": {
-                          "href": "https://content.core.api.espn.com/v1/video/clips/50887739"
-                        }
-                      },
-                      "mobile": {
-                        "href": "https://watch.auth.api.espn.com/video/auth/brightcove/35010d88-cdfc-4d74-bb80-3d81175fc674/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50887739/game-highlights",
-                        "alert": {
-                          "href": "https://m.espn.com/general/video/videoAlert?vid=50887739"
-                        },
-                        "progressiveDownload": {
-                          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/35010d88-cdfc-4d74-bb80-3d81175fc674/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50887739/game-highlights"
-                        },
-                        "source": {
-                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e.mp4"
-                        },
-                        "streaming": {
-                          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/35010d88-cdfc-4d74-bb80-3d81175fc674/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50887739/game-highlights"
-                        }
-                      },
-                      "source": {
-                        "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e.mp4",
-                        "HD": {
-                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e.mp4"
-                        },
-                        "HLS": {
-                          "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e/playlist.m3u8",
-                          "9x16": {
-                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e/playlist.m3u8"
-                          },
-                          "HD": {
-                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e/playlist.m3u8"
-                          },
-                          "cmaf": {
-                            "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e/playlist.m3u8",
-                            "9x16": {
-                              "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e/playlist.m3u8"
-                            },
-                            "cmb": {
-                              "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e/playlist.m3u8"
-                            }
-                          },
-                          "cmb": {
-                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e/playlist.m3u8"
-                          },
-                          "shield": {
-                            "href": "https://watch.auth.api.espn.com/video/auth/media/35010d88-cdfc-4d74-bb80-3d81175fc674/asset"
-                          }
-                        },
-                        "flash": {
-                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e.mp4"
-                        },
-                        "full": {
-                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e.mp4"
-                        },
-                        "mezzanine": {
-                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/684b1042-0d87-4faa-ab83-d446b24b6c2e/684b1042-0d87-4faa-ab83-d446b24b6c2e.mp4"
-                        }
-                      },
-                      "sportscenter": {
-                        "href": "sportscenter://x-callback-url/showVideo?videoID=50887739&videoDSI=e781c241e059d"
-                      },
-                      "web": {
-                        "href": "https://www.espn.com/video/clip/_/id/50887739/game-highlights",
-                        "self": {
-                          "href": "https://www.espn.com/video/clip/_/id/50887739/game-highlights",
-                          "dsi": {
-                            "href": "https://www.espn.com/video/clip?id=e781c241e059d"
-                          }
-                        }
-                      }
-                    }
-                  }
-                ]
+                "shortLinkText": "Perine's strong running gives AFC North-leading Bengals boost in crucial 41-23 victory over Colts"
               }
             ]
           }
@@ -4632,18 +3948,6 @@
             "href": "https://www.espn.com/nfl/boxscore/_/gameId/401873145",
             "text": "Box Score",
             "shortText": "Box Score",
-            "isExternal": false,
-            "isPremium": false
-          },
-          {
-            "language": "en-US",
-            "rel": [
-              "highlights",
-              "desktop"
-            ],
-            "href": "https://www.espn.com/nfl/video?gameId=401873145",
-            "text": "Highlights",
-            "shortText": "Highlights",
             "isExternal": false,
             "isPremium": false
           },
@@ -7690,6 +6994,116 @@
                 "region": "us"
               }
             ],
+            "headlines": [
+              {
+                "type": "Recap",
+                "description": "\u2014 Spencer Rattler is putting a rough start to his NFL career behind him and beginning to fulfill the potential he showed while setting high school passing records in Arizona.",
+                "shortLinkText": "Spencer Rattler's 293 yards and 3 TDs lead the Saints to a 41-16 victory over the Cardinals",
+                "video": [
+                  {
+                    "id": 50894395,
+                    "source": "espn",
+                    "headline": "Saints win big over the Cardinals at home",
+                    "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f.jpg",
+                    "duration": 76,
+                    "tracking": {
+                      "coverageType": "Final Game Highlight",
+                      "leagueName": "NFL",
+                      "program": "espnnfl",
+                      "sportName": "football",
+                      "trackingId": "dm_20261227_NFL_saints_win_big_over_the_cardinals_at_home",
+                      "trackingName": "COM_NFL Highlight (Saints win big over the Cardinals at home) 2026/12/27 ESHEET"
+                    },
+                    "deviceRestrictions": {
+                      "devices": [
+                        "settop",
+                        "tablet",
+                        "handset",
+                        "ipad",
+                        "desktop"
+                      ],
+                      "type": "whitelist"
+                    },
+                    "links": {
+                      "api": {
+                        "artwork": {
+                          "href": "https://artwork.api.espn.com/artwork/collections/media/b1bfd920-2366-4af0-ab79-f5cf6193abfe"
+                        },
+                        "self": {
+                          "href": "https://content.core.api.espn.com/v1/video/clips/50894395"
+                        }
+                      },
+                      "mobile": {
+                        "href": "https://watch.auth.api.espn.com/video/auth/brightcove/b1bfd920-2366-4af0-ab79-f5cf6193abfe/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50894395/saints-win-big-cardinals-home",
+                        "alert": {
+                          "href": "https://m.espn.com/general/video/videoAlert?vid=50894395"
+                        },
+                        "progressiveDownload": {
+                          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/b1bfd920-2366-4af0-ab79-f5cf6193abfe/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50894395/saints-win-big-cardinals-home"
+                        },
+                        "source": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f.mp4"
+                        },
+                        "streaming": {
+                          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/b1bfd920-2366-4af0-ab79-f5cf6193abfe/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50894395/saints-win-big-cardinals-home"
+                        }
+                      },
+                      "source": {
+                        "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f.mp4",
+                        "HD": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f.mp4"
+                        },
+                        "HLS": {
+                          "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f/playlist.m3u8",
+                          "9x16": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f/playlist.m3u8"
+                          },
+                          "HD": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f/playlist.m3u8"
+                          },
+                          "cmaf": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f/playlist.m3u8",
+                            "9x16": {
+                              "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f/playlist.m3u8"
+                            },
+                            "cmb": {
+                              "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f/playlist.m3u8"
+                            }
+                          },
+                          "cmb": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f/playlist.m3u8"
+                          },
+                          "shield": {
+                            "href": "https://watch.auth.api.espn.com/video/auth/media/b1bfd920-2366-4af0-ab79-f5cf6193abfe/asset"
+                          }
+                        },
+                        "flash": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f.mp4"
+                        },
+                        "full": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f.mp4"
+                        },
+                        "mezzanine": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f.mp4"
+                        }
+                      },
+                      "sportscenter": {
+                        "href": "sportscenter://x-callback-url/showVideo?videoID=50894395&videoDSI=c6065b1f6e9a3"
+                      },
+                      "web": {
+                        "href": "https://www.espn.com/video/clip/_/id/50894395/saints-win-big-cardinals-home",
+                        "self": {
+                          "href": "https://www.espn.com/video/clip/_/id/50894395/saints-win-big-cardinals-home",
+                          "dsi": {
+                            "href": "https://www.espn.com/video/clip?id=c6065b1f6e9a3"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
             "highlights": [
               {
                 "id": 50894395,
@@ -7803,116 +7217,6 @@
                   "trackingId": "dm_20261227_NFL_saints_win_big_over_the_cardinals_at_home",
                   "trackingName": "COM_NFL Highlight (Saints win big over the Cardinals at home) 2026/12/27 ESHEET"
                 }
-              }
-            ],
-            "headlines": [
-              {
-                "type": "Recap",
-                "description": "\u2014 Spencer Rattler is putting a rough start to his NFL career behind him and beginning to fulfill the potential he showed while setting high school passing records in Arizona.",
-                "shortLinkText": "Spencer Rattler's 293 yards and 3 TDs lead the Saints to a 41-16 victory over the Cardinals",
-                "video": [
-                  {
-                    "id": 50894395,
-                    "source": "espn",
-                    "headline": "Saints win big over the Cardinals at home",
-                    "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f.jpg",
-                    "duration": 76,
-                    "tracking": {
-                      "coverageType": "Final Game Highlight",
-                      "leagueName": "NFL",
-                      "program": "espnnfl",
-                      "sportName": "football",
-                      "trackingId": "dm_20261227_NFL_saints_win_big_over_the_cardinals_at_home",
-                      "trackingName": "COM_NFL Highlight (Saints win big over the Cardinals at home) 2026/12/27 ESHEET"
-                    },
-                    "deviceRestrictions": {
-                      "devices": [
-                        "settop",
-                        "tablet",
-                        "handset",
-                        "ipad",
-                        "desktop"
-                      ],
-                      "type": "whitelist"
-                    },
-                    "links": {
-                      "api": {
-                        "artwork": {
-                          "href": "https://artwork.api.espn.com/artwork/collections/media/b1bfd920-2366-4af0-ab79-f5cf6193abfe"
-                        },
-                        "self": {
-                          "href": "https://content.core.api.espn.com/v1/video/clips/50894395"
-                        }
-                      },
-                      "mobile": {
-                        "href": "https://watch.auth.api.espn.com/video/auth/brightcove/b1bfd920-2366-4af0-ab79-f5cf6193abfe/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50894395/saints-win-big-cardinals-home",
-                        "alert": {
-                          "href": "https://m.espn.com/general/video/videoAlert?vid=50894395"
-                        },
-                        "progressiveDownload": {
-                          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/b1bfd920-2366-4af0-ab79-f5cf6193abfe/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50894395/saints-win-big-cardinals-home"
-                        },
-                        "source": {
-                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f.mp4"
-                        },
-                        "streaming": {
-                          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/b1bfd920-2366-4af0-ab79-f5cf6193abfe/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50894395/saints-win-big-cardinals-home"
-                        }
-                      },
-                      "source": {
-                        "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f.mp4",
-                        "HD": {
-                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f.mp4"
-                        },
-                        "HLS": {
-                          "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f/playlist.m3u8",
-                          "9x16": {
-                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f/playlist.m3u8"
-                          },
-                          "HD": {
-                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f/playlist.m3u8"
-                          },
-                          "cmaf": {
-                            "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f/playlist.m3u8",
-                            "9x16": {
-                              "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f/playlist.m3u8"
-                            },
-                            "cmb": {
-                              "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f/playlist.m3u8"
-                            }
-                          },
-                          "cmb": {
-                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f/playlist.m3u8"
-                          },
-                          "shield": {
-                            "href": "https://watch.auth.api.espn.com/video/auth/media/b1bfd920-2366-4af0-ab79-f5cf6193abfe/asset"
-                          }
-                        },
-                        "flash": {
-                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f.mp4"
-                        },
-                        "full": {
-                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f.mp4"
-                        },
-                        "mezzanine": {
-                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1227/734e0728-493d-4a32-965b-33d76892447f/734e0728-493d-4a32-965b-33d76892447f.mp4"
-                        }
-                      },
-                      "sportscenter": {
-                        "href": "sportscenter://x-callback-url/showVideo?videoID=50894395&videoDSI=c6065b1f6e9a3"
-                      },
-                      "web": {
-                        "href": "https://www.espn.com/video/clip/_/id/50894395/saints-win-big-cardinals-home",
-                        "self": {
-                          "href": "https://www.espn.com/video/clip/_/id/50894395/saints-win-big-cardinals-home",
-                          "dsi": {
-                            "href": "https://www.espn.com/video/clip?id=c6065b1f6e9a3"
-                          }
-                        }
-                      }
-                    }
-                  }
-                ]
               }
             ]
           }
@@ -12972,23 +12276,9 @@
     ],
     "provider": {
       "id": "100",
-      "name": "DraftKings",
-      "priority": 1,
-      "logos": [
-        {
-          "href": "https://a.espncdn.com/i/betting/Draftkings_Light.svg",
-          "rel": [
-            "light"
-          ]
-        },
-        {
-          "href": "https://a.espncdn.com/i/betting/Draftkings_Dark.svg",
-          "rel": [
-            "dark"
-          ]
-        }
-      ],
-      "displayName": "DraftKings"
+      "name": "Draft Kings",
+      "displayName": "Draft Kings",
+      "priority": 1
     }
   },
   "previousScoreboard": {
