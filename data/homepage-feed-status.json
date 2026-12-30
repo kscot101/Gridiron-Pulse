@@ -1,25 +1,41 @@
 {
-  "checkedAt": "2026-12-30T19:25:35.782561+00:00",
-  "workflowRun": "52822985614",
+  "checkedAt": "2026-12-30T23:42:59.607004+00:00",
+  "workflowRun": "52864182941",
   "ok": true,
   "refreshed": true,
   "refreshPasses": [
     {
-      "generatedAt": "2026-12-30T19:25:36.392Z",
+      "generatedAt": "2026-12-30T23:43:00.182Z",
       "teamsWithHistory": 32,
       "teamsMeetingSampleTarget": 30,
       "fallbackSignalCount": 3,
       "warnings": []
     },
     {
-      "generatedAt": "2026-12-30T19:26:50.485Z",
+      "generatedAt": "2026-12-30T23:44:12.265Z",
+      "teamsWithHistory": 32,
+      "teamsMeetingSampleTarget": 30,
+      "fallbackSignalCount": 3,
+      "warnings": [
+        "Current rosters were refreshed. Multi-game form and position history will warm up on scheduled refreshes."
+      ]
+    },
+    {
+      "generatedAt": "2026-12-30T23:45:24.130Z",
       "teamsWithHistory": 32,
       "teamsMeetingSampleTarget": 30,
       "fallbackSignalCount": 3,
       "warnings": []
     },
     {
-      "generatedAt": "2026-12-30T19:28:04.285Z",
+      "generatedAt": "2026-12-30T23:46:35.666Z",
+      "teamsWithHistory": 32,
+      "teamsMeetingSampleTarget": 30,
+      "fallbackSignalCount": 3,
+      "warnings": []
+    },
+    {
+      "generatedAt": "2026-12-30T23:47:53.323Z",
       "teamsWithHistory": 32,
       "teamsMeetingSampleTarget": 30,
       "fallbackSignalCount": 3,
@@ -29,7 +45,7 @@
   "expectedSeason": 2026,
   "expectedSeasonType": 2,
   "expectedWeek": 17,
-  "previousGeneratedAt": "2026-12-30T17:48:50.429Z",
+  "previousGeneratedAt": "2026-12-30T19:28:04.285Z",
   "previousSeason": {
     "year": 2026,
     "type": 2,
@@ -89,8 +105,8 @@
     ],
     "note": "Small samples remain small samples. A missing player history is not evidence of zero production. Sample counts can include prior-season games under the existing agent policy."
   },
-  "generatedAt": "2026-12-30T19:28:04.285Z",
-  "validatedAt": "2026-12-30T19:28:12.882141+00:00",
+  "generatedAt": "2026-12-30T23:47:53.323Z",
+  "validatedAt": "2026-12-30T23:48:00.887991+00:00",
   "sourceGeneratedAt": null,
   "sourceTimestampStatus": "missing",
   "season": {
@@ -143,10 +159,10 @@
       "HOU": 3,
       "GB": 3
     },
-    "playerPicks": 62,
-    "picksWithGameHistory": 62,
+    "playerPicks": 61,
+    "picksWithGameHistory": 61,
     "playersWithoutGameHistory": [],
-    "signalCount": 248,
+    "signalCount": 244,
     "fallbackSignalCount": 3,
     "sampleSeasons": [
       "2026"
@@ -271,8 +287,5 @@
   ],
   "warnings": [],
   "historyWarmupComplete": false,
-  "analysisWarning": "History warm-up is incomplete; a fresh timestamp alone does not mean complete analysis.",
-  "partialRefresh": true,
-  "refreshWarning": "Homepage source returned HTTP 503",
-  "retainedValidatedSnapshot": true
+  "analysisWarning": "History warm-up is incomplete; a fresh timestamp alone does not mean complete analysis."
 }
