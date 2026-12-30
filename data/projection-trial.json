@@ -1,6 +1,6 @@
 {
   "version": "workload-trial-1",
-  "generatedAt": "2026-12-30T08:30:15.642902+00:00",
+  "generatedAt": "2026-12-30T09:28:21.179962+00:00",
   "analysisGeneratedAt": "2026-12-30T06:59:04.165Z",
   "analysisSourceGeneratedAt": "2026-12-30T06:59:04.165Z",
   "season": 2026,
@@ -8,16 +8,12 @@
   "trialOnly": true,
   "autoPromoted": false,
   "newCaptures": 0,
-  "baselineFresh": false,
+  "baselineFresh": true,
   "warnings": [
-    "Existing v2.1 feed stale or missing; no new v2.1 comparisons captured this run."
+    "Current analysis failed freshness/slate validation. No new forecasts captured; existing records still evaluated.",
+    "No eligible upcoming players; existing forecasts will still be graded."
   ],
-  "skipped": [
-    {
-      "name": "T.J. Watt",
-      "reason": "Unresolved athlete ID/position"
-    }
-  ],
+  "skipped": [],
   "calibration": {
     "version": "workload-trial-1",
     "parameters": {
