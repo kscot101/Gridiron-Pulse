@@ -1,15 +1,17 @@
 {
   "version": "workload-trial-1",
-  "generatedAt": "2027-01-02T09:52:54.177877+00:00",
-  "analysisGeneratedAt": "2027-01-02T07:54:16.100Z",
-  "analysisSourceGeneratedAt": "2027-01-02T07:54:16.100Z",
+  "generatedAt": "2027-01-02T10:55:19.427617+00:00",
+  "analysisGeneratedAt": "2027-01-02T10:53:32.513Z",
+  "analysisSourceGeneratedAt": "2027-01-02T10:53:32.513Z",
   "season": 2026,
   "week": 17,
   "trialOnly": true,
   "autoPromoted": false,
   "newCaptures": 0,
-  "baselineFresh": true,
-  "warnings": [],
+  "baselineFresh": false,
+  "warnings": [
+    "Existing v2.1 feed stale or missing; no new v2.1 comparisons captured this run."
+  ],
   "skipped": [],
   "calibration": {
     "version": "workload-trial-1",
@@ -75442,22 +75444,22 @@
     },
     "401873099|4036378|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2027-01-02T09:52:11.824610+00:00",
-      "actualSourceHash": "39b303f91268770b54367f9f6f72935c53be02d343a8ac514cb946c9818a6e37",
+      "evaluatedAt": "2027-01-02T10:54:23.831319+00:00",
+      "actualSourceHash": "1e7a13d4d401e7ff809a7e1e3ba40d373cb3a3e0f971447f7b5594b53ca6cd00",
       "metrics": {
         "passing_yards": {
           "prediction": 267.8,
-          "actual": null,
-          "error": null,
-          "absoluteError": null,
-          "status": "NO_DATA"
+          "actual": 344.0,
+          "error": 76.2,
+          "absoluteError": 76.2,
+          "status": "GRADED"
         },
         "passing_tds": {
           "prediction": 1.73,
-          "actual": null,
-          "error": null,
-          "absoluteError": null,
-          "status": "NO_DATA"
+          "actual": 3.0,
+          "error": 1.27,
+          "absoluteError": 1.27,
+          "status": "GRADED"
         },
         "rushing_yards": {
           "prediction": 6.0,
@@ -75470,36 +75472,36 @@
     },
     "401873099|4361370|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2027-01-02T09:52:11.824610+00:00",
-      "actualSourceHash": "39b303f91268770b54367f9f6f72935c53be02d343a8ac514cb946c9818a6e37",
+      "evaluatedAt": "2027-01-02T10:54:23.831319+00:00",
+      "actualSourceHash": "1e7a13d4d401e7ff809a7e1e3ba40d373cb3a3e0f971447f7b5594b53ca6cd00",
       "metrics": {
         "targets": {
           "prediction": 9.6,
-          "actual": null,
-          "error": null,
-          "absoluteError": null,
-          "status": "NO_DATA"
+          "actual": 7.0,
+          "error": -2.6,
+          "absoluteError": 2.6,
+          "status": "GRADED"
         },
         "receptions": {
           "prediction": 6.0,
-          "actual": null,
-          "error": null,
-          "absoluteError": null,
-          "status": "NO_DATA"
+          "actual": 1.0,
+          "error": -5.0,
+          "absoluteError": 5.0,
+          "status": "GRADED"
         },
         "receiving_yards": {
           "prediction": 77.1,
-          "actual": null,
-          "error": null,
-          "absoluteError": null,
-          "status": "NO_DATA"
+          "actual": 9.0,
+          "error": -68.1,
+          "absoluteError": 68.1,
+          "status": "GRADED"
         },
         "receiving_tds": {
           "prediction": 0.31,
-          "actual": null,
-          "error": null,
-          "absoluteError": null,
-          "status": "NO_DATA"
+          "actual": 0.0,
+          "error": -0.31,
+          "absoluteError": 0.31,
+          "status": "GRADED"
         }
       }
     },
@@ -75890,36 +75892,36 @@
     },
     "401873099|4248528|workload-trial-1": {
       "status": "FINAL",
-      "evaluatedAt": "2027-01-02T09:52:11.824610+00:00",
-      "actualSourceHash": "39b303f91268770b54367f9f6f72935c53be02d343a8ac514cb946c9818a6e37",
+      "evaluatedAt": "2027-01-02T10:54:23.831319+00:00",
+      "actualSourceHash": "1e7a13d4d401e7ff809a7e1e3ba40d373cb3a3e0f971447f7b5594b53ca6cd00",
       "metrics": {
         "targets": {
           "prediction": 6.8,
-          "actual": null,
-          "error": null,
-          "absoluteError": null,
-          "status": "NO_DATA"
+          "actual": 7.0,
+          "error": 0.2,
+          "absoluteError": 0.2,
+          "status": "GRADED"
         },
         "receptions": {
           "prediction": 4.6,
-          "actual": null,
-          "error": null,
-          "absoluteError": null,
-          "status": "NO_DATA"
+          "actual": 4.0,
+          "error": -0.6,
+          "absoluteError": 0.6,
+          "status": "GRADED"
         },
         "receiving_yards": {
           "prediction": 69.5,
-          "actual": null,
-          "error": null,
-          "absoluteError": null,
-          "status": "NO_DATA"
+          "actual": 103.0,
+          "error": 33.5,
+          "absoluteError": 33.5,
+          "status": "GRADED"
         },
         "receiving_tds": {
           "prediction": 0.37,
-          "actual": null,
-          "error": null,
-          "absoluteError": null,
-          "status": "NO_DATA"
+          "actual": 1.0,
+          "error": 0.63,
+          "absoluteError": 0.63,
+          "status": "GRADED"
         }
       }
     },
@@ -76205,64 +76207,64 @@
     },
     "401873099|4036378|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2027-01-02T09:52:11.824610+00:00",
-      "actualSourceHash": "39b303f91268770b54367f9f6f72935c53be02d343a8ac514cb946c9818a6e37",
+      "evaluatedAt": "2027-01-02T10:54:23.831319+00:00",
+      "actualSourceHash": "1e7a13d4d401e7ff809a7e1e3ba40d373cb3a3e0f971447f7b5594b53ca6cd00",
       "metrics": {
         "passing_yards": {
           "prediction": 219.0,
-          "actual": null,
-          "error": null,
-          "absoluteError": null,
-          "status": "NO_DATA"
+          "actual": 344.0,
+          "error": 125.0,
+          "absoluteError": 125.0,
+          "status": "GRADED"
         },
         "passing_tds": {
           "prediction": 1.5,
-          "actual": null,
-          "error": null,
-          "absoluteError": null,
-          "status": "NO_DATA"
+          "actual": 3.0,
+          "error": 1.5,
+          "absoluteError": 1.5,
+          "status": "GRADED"
         }
       }
     },
     "401873099|4248528|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2027-01-02T09:52:11.824610+00:00",
-      "actualSourceHash": "39b303f91268770b54367f9f6f72935c53be02d343a8ac514cb946c9818a6e37",
+      "evaluatedAt": "2027-01-02T10:54:23.831319+00:00",
+      "actualSourceHash": "1e7a13d4d401e7ff809a7e1e3ba40d373cb3a3e0f971447f7b5594b53ca6cd00",
       "metrics": {
         "receiving_yards": {
           "prediction": 57.0,
-          "actual": null,
-          "error": null,
-          "absoluteError": null,
-          "status": "NO_DATA"
+          "actual": 103.0,
+          "error": 46.0,
+          "absoluteError": 46.0,
+          "status": "GRADED"
         },
         "receiving_tds": {
           "prediction": 0.6,
-          "actual": null,
-          "error": null,
-          "absoluteError": null,
-          "status": "NO_DATA"
+          "actual": 1.0,
+          "error": 0.4,
+          "absoluteError": 0.4,
+          "status": "GRADED"
         }
       }
     },
     "401873099|4361370|v2.1-tracked-1": {
       "status": "FINAL",
-      "evaluatedAt": "2027-01-02T09:52:11.824610+00:00",
-      "actualSourceHash": "39b303f91268770b54367f9f6f72935c53be02d343a8ac514cb946c9818a6e37",
+      "evaluatedAt": "2027-01-02T10:54:23.831319+00:00",
+      "actualSourceHash": "1e7a13d4d401e7ff809a7e1e3ba40d373cb3a3e0f971447f7b5594b53ca6cd00",
       "metrics": {
         "receiving_yards": {
           "prediction": 70.0,
-          "actual": null,
-          "error": null,
-          "absoluteError": null,
-          "status": "NO_DATA"
+          "actual": 9.0,
+          "error": -61.0,
+          "absoluteError": 61.0,
+          "status": "GRADED"
         },
         "receiving_tds": {
           "prediction": 0.5,
-          "actual": null,
-          "error": null,
-          "absoluteError": null,
-          "status": "NO_DATA"
+          "actual": 0.0,
+          "error": -0.5,
+          "absoluteError": 0.5,
+          "status": "GRADED"
         }
       }
     },
@@ -89166,19 +89168,19 @@
       "model": "v2.1-tracked-1",
       "position": "QB",
       "metric": "passing_yards",
-      "graded": 231,
-      "mae": 55.77056277056277,
-      "biasActualMinusPredicted": 3.6666666666666665,
-      "noData": 12
+      "graded": 232,
+      "mae": 56.06896551724138,
+      "biasActualMinusPredicted": 4.189655172413793,
+      "noData": 11
     },
     {
       "model": "v2.1-tracked-1",
       "position": "QB",
       "metric": "passing_tds",
-      "graded": 312,
-      "mae": 0.9721153846153846,
-      "biasActualMinusPredicted": 0.08685897435897434,
-      "noData": 34
+      "graded": 313,
+      "mae": 0.9738019169329072,
+      "biasActualMinusPredicted": 0.0913738019169329,
+      "noData": 33
     },
     {
       "model": "v2.1-tracked-1",
@@ -89202,19 +89204,19 @@
       "model": "v2.1-tracked-1",
       "position": "WR",
       "metric": "receiving_yards",
-      "graded": 164,
-      "mae": 34.51219512195122,
-      "biasActualMinusPredicted": 4.378048780487805,
-      "noData": 11
+      "graded": 166,
+      "mae": 34.74096385542169,
+      "biasActualMinusPredicted": 4.234939759036145,
+      "noData": 9
     },
     {
       "model": "v2.1-tracked-1",
       "position": "WR",
       "metric": "receiving_tds",
-      "graded": 182,
-      "mae": 0.4961538461538462,
-      "biasActualMinusPredicted": -0.007142857142857145,
-      "noData": 11
+      "graded": 184,
+      "mae": 0.4956521739130434,
+      "biasActualMinusPredicted": -0.007608695652173918,
+      "noData": 9
     },
     {
       "model": "v2.1-tracked-1",
@@ -89238,19 +89240,19 @@
       "model": "workload-trial-1",
       "position": "QB",
       "metric": "passing_yards",
-      "graded": 362,
-      "mae": 64.2878453038674,
-      "biasActualMinusPredicted": 10.892817679558013,
-      "noData": 51
+      "graded": 363,
+      "mae": 64.3206611570248,
+      "biasActualMinusPredicted": 11.072727272727272,
+      "noData": 50
     },
     {
       "model": "workload-trial-1",
       "position": "QB",
       "metric": "passing_tds",
-      "graded": 362,
-      "mae": 0.9503591160220993,
-      "biasActualMinusPredicted": 0.1180939226519337,
-      "noData": 51
+      "graded": 363,
+      "mae": 0.9512396694214876,
+      "biasActualMinusPredicted": 0.12126721763085398,
+      "noData": 50
     },
     {
       "model": "workload-trial-1",
@@ -89319,37 +89321,37 @@
       "model": "workload-trial-1",
       "position": "WR",
       "metric": "targets",
-      "graded": 218,
-      "mae": 2.9655963302752295,
-      "biasActualMinusPredicted": -0.2821100917431193,
-      "noData": 14
+      "graded": 220,
+      "mae": 2.951363636363636,
+      "biasActualMinusPredicted": -0.29045454545454547,
+      "noData": 12
     },
     {
       "model": "workload-trial-1",
       "position": "WR",
       "metric": "receptions",
-      "graded": 218,
-      "mae": 2.134862385321101,
-      "biasActualMinusPredicted": -0.12660550458715597,
-      "noData": 14
+      "graded": 220,
+      "mae": 2.140909090909091,
+      "biasActualMinusPredicted": -0.15090909090909088,
+      "noData": 12
     },
     {
       "model": "workload-trial-1",
       "position": "WR",
       "metric": "receiving_yards",
-      "graded": 218,
-      "mae": 35.36284403669725,
-      "biasActualMinusPredicted": -0.9802752293577984,
-      "noData": 14
+      "graded": 220,
+      "mae": 35.503181818181815,
+      "biasActualMinusPredicted": -1.1286363636363637,
+      "noData": 12
     },
     {
       "model": "workload-trial-1",
       "position": "WR",
       "metric": "receiving_tds",
-      "graded": 218,
-      "mae": 0.47811926605504584,
-      "biasActualMinusPredicted": -0.012064220183486242,
-      "noData": 14
+      "graded": 220,
+      "mae": 0.4780454545454545,
+      "biasActualMinusPredicted": -0.0105,
+      "noData": 12
     },
     {
       "model": "workload-trial-1",
